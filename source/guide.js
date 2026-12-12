@@ -10,7 +10,7 @@ const people='민준은 짧은 검은 머리에 회색 후드티를 입고 차�
 const script4='제목: 발표 전에 확인하기\n가로 16:9. 햇살이 드는 교실 창가. 민준은 짧은 검은 머리와 회색 후드티, 서윤은 단발머리와 노란 스웨터 차림이다. 인물과 목소리를 유지한다. 한국어 대사만 넣고 배경음악과 자막은 넣지 않는다.\n\n장면 1 (8초) 두 학생을 함께 비춘다. 민준이 노트북을 가리킨다.\n민준: 이 답을 그대로 써도 될까?\n\n장면 2 (8초) 서윤이 책상 위 과학 활동지를 펼친다.\n서윤: 여기랑 비교해 보자.\n\n장면 3 (8초) 민준이 활동지에 적힌 숫자에 밑줄을 긋는다. 연필 끝을 가까이 보여 준다.\n민준: 이 숫자가 다르네!\n\n장면 4 (8초) 서윤이 발표 노트를 고치고 두 사람이 미소 짓는다.\n서윤: 근거도 적어 두자.'
 function reviewScript(){show('리믹스용 4장면 대본','<textarea aria-label="대본 수정"></textarea>'+copyBtn('대본 복사',"$('textarea').value")+link('강사 리믹스'));$('textarea').value=script4}
 function fullShot(id){show('강사 제공 화면　'+title(find(id)),'<img class="whole" src="'+screens[steps[id].key]+'" alt="강사 리믹스 전체 화면">');box.className='big'}
-const ids=[9,11,16,18,22,43,51,46],drafts={},copyBtn=(label,expr)=>button(label,'copy('+expr+',this)','gold')
+const ids=[11,13,18,20,24,47,55,50],drafts={},copyBtn=(label,expr)=>button(label,'copy('+expr+',this)','gold')
 function edit(n,raw=false){
 let i=n-1
 show('P0'+n+'　'+names[i],'<p class="guideTo">붙여 넣을 곳　'+where[i]+'</p><div class="row">'+button('연습 예시','edit('+n+')',raw?'':'selected')+button('교안 원문','edit('+n+',true)',raw?'selected':'')+button('해당 단계로','go('+ids[i]+')','link')+'</div><p>'+(raw?'중괄호 안의 항목을 내 수업 내용으로 바꾸세요.':'예시를 그대로 복사하거나 아래 내용을 직접 수정하세요.')+' 수정본은 이 창에서 복사하세요.</p><textarea aria-label="전체 프롬프트"></textarea><div class="row">'+copyBtn('전체 복사',"$('textarea').value")+link(which[i])+button('수정 초기화','resetDraft('+n+','+raw+')','link')+'</div>')
@@ -34,19 +34,19 @@ function zoom(id){let s=steps[id];show(title(find(id)),'<div class="zoomed">'+sc
 window.addEventListener('resize',()=>{if(steps[cur[0]]){sizeShot(cur[0],main);if(box.open)sizeShot(cur[0],box)}})
 function enhance(id){
 let guide=steps[id],stage=$('.stage'),buttons=$('.buttons'),act=$('.actions'),label=$('.label'),pr=ids.indexOf(id)+1
-const isPrompt=!!pr||[38,12,62,44,34].includes(id)
+const isPrompt=!!pr||[41,14,66,48,37].includes(id)
 main.classList.toggle('has-prompt',isPrompt)
 $('.panel').classList.add(isPrompt?'prompt-strip':'note-strip')
 if(!isPrompt&&guide)label.textContent='확인'
 if(pr){buttons.innerHTML=copyBtn('프롬프트 복사','filled['+(pr-1)+']')+button('전체 보기 · 수정','edit('+pr+')','link');label.textContent='P0'+pr+'　연습 예시';$('.panel p').title=filled[pr-1]}
-if(id===3)buttons.innerHTML=button('복사 연습','go(4)','gold')
+if(id===4)buttons.innerHTML=button('복사 연습','go(5)','gold')
 
-if([25,28,31,33,36,38,39].includes(id)){act.insertAdjacentHTML('afterbegin',link('강사 리믹스'));if([25,28].includes(id))buttons.innerHTML='<a target="_blank" rel="noopener noreferrer" class="gold" href="'+remix+'">리믹스 열기 ↗</a>'}
-if(id===55){$('.grid').innerHTML=names.map((t,i)=>'<div class="pick">'+button('<b>P0'+(i+1)+'</b>'+t,'edit('+(i+1)+')')+copyBtn('복사','filled['+i+']')+'</div>').join('')}
-if(id==25)buttons.innerHTML=button('대본 입력 안내','go(26)','gold')+button('접속이 안 돼요','go(59)','link')
-if(id==36)buttons.innerHTML=button('생성 방법','go(37)','gold')
-if(id===38){label.textContent='수정 프롬프트';buttons.innerHTML=copyBtn('수정 예시 복사','revise')}
-if(id==55)act.insertAdjacentHTML('afterbegin',button('리믹스 대본','reviewScript()'))
+if([28,31,34,36,39,41,42].includes(id)){act.insertAdjacentHTML('afterbegin',link('강사 리믹스'));if([28,31].includes(id))buttons.innerHTML='<a target="_blank" rel="noopener noreferrer" class="gold" href="'+remix+'">리믹스 열기 ↗</a>'}
+if(id===59){$('.grid').innerHTML=names.map((t,i)=>'<div class="pick">'+button('<b>P0'+(i+1)+'</b>'+t,'edit('+(i+1)+')')+copyBtn('복사','filled['+i+']')+'</div>').join('')}
+if(id==28)buttons.innerHTML=button('대본 입력 안내','go(29)','gold')+button('접속이 안 돼요','go(63)','link')
+if(id==39)buttons.innerHTML=button('생성 방법','go(40)','gold')
+if(id===41){label.textContent='수정 프롬프트';buttons.innerHTML=copyBtn('수정 예시 복사','revise')}
+if(id==59)act.insertAdjacentHTML('afterbegin',button('리믹스 대본','reviewScript()'))
 if(!guide)return
 let {key,lines,tool,url}=guide
 stage.className='stage lesson'
@@ -54,22 +54,22 @@ act.insertAdjacentHTML('afterbegin',link(tool))
 let media=screens[key]?'<figure><button class="photo" onclick="zoom('+id+')" aria-label="화면 확대">'+screen(id)+'</button><figcaption>'+button('화면 확대','zoom('+id+')','link')+'<a target="_blank" rel="noopener noreferrer" href="'+url+'">캡처 출처 ↗</a></figcaption></figure>':key==='practice'?'<div class="sample"><b>복사할 연습 원문</b><p>'+sample.replaceAll('\n','<br>')+'</p></div>':key==='observe'?'<div class="art" style="background-position:1% 50%"></div>':'<div class="sample"><b>음악 설정 예시</b><p>길이　37초 (본편 32초 + 엔딩 5초)<br>보컬　가사 없는 연주<br>악기　피아노와 현악기</p><small>음악이 너무 크면 학생의 마지막 말이 또렷하게 들릴 때까지 낮추세요.</small></div>'
 stage.innerHTML='<div><h1>'+title(cur)+'</h1><ol>'+lines.map(t=>'<li>'+t+'</li>').join('')+'</ol></div>'+media
 buttons.innerHTML=''
-if(id===4||id===7)buttons.innerHTML=copyBtn('연습 원문 복사','sample')+(id===4?button('입력 연습','practice()','link'):button('원문 보기','practice()','link'))
-if(id===12||id===44){let n=id===12?2:6;buttons.innerHTML=copyBtn('P0'+n+' 복사','filled['+(n-1)+']')+button('전체 보기 · 수정','edit('+n+')','link')}
-if(id===63){buttons.innerHTML='<div class="cliprow">'+clips.map((_,i)=>button((i+1)+'장면','clipEdit('+i+')','gold')).join('')+'</div>';label.textContent='장면별 프롬프트'}
-if(id===59)buttons.innerHTML=button('열렸어요　058','go(26)','gold')+button('일반 Flow 안내','go(60)','link')
-if(id===62)buttons.innerHTML=copyBtn('첫 장면 복사','clips[0]')+button('전체 보기','clipEdit(0)','link')
-if(id===64)buttons.innerHTML=button('편집 시작','go(40)','gold')
+if(id===5||id===9)buttons.innerHTML=copyBtn('연습 원문 복사','sample')+(id===5?button('입력 연습','practice()','link'):button('원문 보기','practice()','link'))
+if(id===14||id===48){let n=id===14?2:6;buttons.innerHTML=copyBtn('P0'+n+' 복사','filled['+(n-1)+']')+button('전체 보기 · 수정','edit('+n+')','link')}
+if(id===67){buttons.innerHTML='<div class="cliprow">'+clips.map((_,i)=>button((i+1)+'장면','clipEdit('+i+')','gold')).join('')+'</div>';label.textContent='장면별 프롬프트'}
+if(id===63)buttons.innerHTML=button('열렸어요　058','go(29)','gold')+button('일반 Flow 안내','go(64)','link')
+if(id===66)buttons.innerHTML=copyBtn('첫 장면 복사','clips[0]')+button('전체 보기','clipEdit(0)','link')
+if(id===68)buttons.innerHTML=button('편집 시작','go(44)','gold')
 if(key.startsWith('seo')){
 $('figcaption').innerHTML=button('부분 확대','zoom('+id+')','link')+button('전체 화면 보기','fullShot('+id+')','link')+'　강사 제공'
-if(id===26)buttons.innerHTML=copyBtn('4장면 대본 복사','script4')+button('전체 보기 · 수정','reviewScript()','link')
-if(id===34)buttons.innerHTML=copyBtn('인물 설명 복사','people')
+if(id===29)buttons.innerHTML=copyBtn('4장면 대본 복사','script4')+button('전체 보기 · 수정','reviewScript()','link')
+if(id===37)buttons.innerHTML=copyBtn('인물 설명 복사','people')
 }
-if(id===14)buttons.innerHTML=button('P03 수정','edit(3,true)','gold')
-if(id===60)label.textContent='일반 Flow 대체 경로'
-if(id===44){label.textContent='P06  음악';act.insertAdjacentHTML('afterbegin','<a target="_blank" rel="noopener noreferrer" href="https://support.google.com/docs/answer/16855124">음악 도움말 ↗</a>')}
-if(id===12)label.textContent='P02  슬라이드'
-if(id===62)label.textContent='장면 프롬프트'
-if(id===34)label.textContent='인물 프롬프트'
+if(id===16)buttons.innerHTML=button('P03 수정','edit(3,true)','gold')
+if(id===64)label.textContent='일반 Flow 대체 경로'
+if(id===48){label.textContent='P06  음악';act.insertAdjacentHTML('afterbegin','<a target="_blank" rel="noopener noreferrer" href="https://support.google.com/docs/answer/16855124">음악 도움말 ↗</a>')}
+if(id===14)label.textContent='P02  슬라이드'
+if(id===66)label.textContent='장면 프롬프트'
+if(id===37)label.textContent='인물 프롬프트'
 sizeShot(id,main)
 }
