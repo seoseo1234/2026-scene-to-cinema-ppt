@@ -1,0 +1,12 @@
+{
+  "name": "scene-to-cinema-ppt",
+  "private": true,
+  "scripts": {
+    "build": "node source/build.cjs",
+    "test": "node source/test.cjs && node source/verify.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0",
+    "sharp": "^0.35.6"
+  }
+}
