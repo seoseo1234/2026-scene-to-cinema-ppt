@@ -27,6 +27,11 @@ Object.assign(data,{screens,steps,remix})
 // 연수 보조 장(069, 073, 074)과 강사 메모·도움말을 더한다. 이 장들은 화면 순서와 별개인 고유 번호를 쓴다.
 require('./workshop.cjs')(data)
 require('./compact.cjs')(data)
+// 스킬은 Gemini에게 부탁해 만든다: 014 영상 찾기 → 016 스킬이란 → 017 Gemini로 만들기 열기 → 015 P01 붙여 넣기 → 018 초안 확인·저장
+{const at=n=>data.slides.find(s=>+s[0]===n),move=(n,after)=>{const s=at(n);data.slides.splice(data.slides.indexOf(s),1);data.slides.splice(data.slides.indexOf(at(after))+1,0,s)}
+ move(16,14);move(17,16);move(15,17)
+ Object.assign(at(17),{3:'Gemini에게 스킬~만들기 부탁하기',4:'맞춤설정 → 스킬 → 만들기 → Gemini로 만들기 순서로 엽니다.',9:'맞춤설정, 스킬, 만들기, Gemini로 만들기를 순서대로 시연합니다. 대화창이 열리면 다음 장의 P01을 붙여 넣습니다.'})
+ Object.assign(at(18),{3:'스킬 초안을~확인하고 저장해요',4:'Gemini가 채운 이름과 지침을 읽어 본 뒤 저장합니다.',5:'① 이름=‘flow-storyboard’인지 봅니다. 다르면 이름 칸에서 직접 고칩니다.;② 지침=장면 번호와 길이, 줄글 지문, 인물 유지 규칙이 들어 있는지 읽어 봅니다.;③ 저장=‘만들기’ 또는 ‘저장’을 누르고 스킬 목록에서 flow-storyboard를 확인합니다.',6:'빠졌다면',7:'같은 대화에 아래 보완 요청을 보내고 다시 확인하세요.',8:'Gemini',9:'초안의 지침을 소리 내어 한 줄 읽게 합니다. 줄글 규칙이 없으면 보완 요청을 같은 대화에 보냅니다. 영상 분석이 끝나지 않은 분은 예시 지침으로 저장해도 됩니다.'})}
 // NotebookLM으로 만든 슬라이드 예시(「학생을 위한 AI·에듀테크 활용 가이드라인」 13장). 013번에는 그중 한 컷을 보여 준다.
 data.examples=Array.from({length:13},(_,i)=>'data:image/jpeg;base64,'+fs.readFileSync('source/notebooklm/slide-'+String(i+1).padStart(2,'0')+'.jpg').toString('base64'))
 data.screens.nlm=data.examples[4]

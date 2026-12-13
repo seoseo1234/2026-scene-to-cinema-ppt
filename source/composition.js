@@ -39,12 +39,12 @@ function composeSlide(id){
  if(steps[id])sizeShot(id,main)
 }
 
-const skillFields=['flow-storyboard','슬라이드 이미지 한 장을 첨부하고 영상 대본을 요청할 때 Google Flow용 스토리보드 스크립트를 작성합니다.',ruleExample]
+const skillFields=['flow-storyboard','첨부한 자료 한 장을 짧은 영화의 스토리보드 스크립트로 바꿔 장면마다 줄글로 씁니다.',ruleExample]
 const skillPath=[
  ['personalize','맞춤설정','왼쪽 메뉴에서 맞춤설정을 누릅니다.',[12,236,338,40,1460,655]],
  ['skills','스킬','위쪽 탭에서 스킬을 선택합니다.',[878,13,85,51,1620,480]],
  ['create','만들기','검색창 오른쪽 만들기 ▾를 누릅니다.',[779,150,121,50,960,450]],
- ['manual','수동으로 만들기','펼친 메뉴에서 두 번째 항목을 고릅니다.',[219,136,180,42,470,268]]
+ ['manual','Gemini로 만들기','펼친 메뉴에서 첫 번째 항목을 고릅니다.',[214,88,186,44,470,268]]
 ]
 function markedCapture(key,label,rect){
  const [x,y,a,b,w,h]=rect
@@ -64,7 +64,7 @@ function manualSkill(st,id){
  $('.actions').insertAdjacentHTML('afterbegin',link('Gemini'))
  st.className='stage skillGuide'
  if(id===17){
- st.innerHTML='<div><h1>스킬 수동으로 만들기</h1><p>P01 답변은 열어 두고 위쪽 Gemini 링크를 눌러 새 탭을 여세요.</p><div class="skillPath">'+skillPath.map((s,i)=>'<button onclick="skillStep('+i+')"><b>'+(i+1)+'　'+s[1]+'</b>'+s[2]+'</button>').join('')+'</div></div><div class="skillPicture"></div>'
+ st.innerHTML='<div><h1>Gemini에게 스킬 만들기 부탁하기</h1><p>위쪽 Gemini 링크를 눌러 새 탭을 여세요. 네 번째 단계에서 ‘Gemini로 만들기’를 누르면 스킬을 만들어 주는 대화창이 열립니다.</p><div class="skillPath">'+skillPath.map((s,i)=>'<button onclick="skillStep('+i+')"><b>'+(i+1)+'　'+s[1]+'</b>'+s[2]+'</button>').join('')+'</div></div><div class="skillPicture"></div>'
  skillStep(0)
  }else{
  st.classList.add('skillForm')

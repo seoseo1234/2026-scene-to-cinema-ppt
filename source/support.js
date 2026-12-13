@@ -6,7 +6,9 @@ function saveNotes(){
 save('강사 진행 메모','상상을 장면으로, 장면을 영화로\n\n숫자는 슬라이드 주소입니다. 아래 순서대로 진행하세요.\n058번에서 본 수업을 마치고 이후 자료는 필요할 때만 사용합니다.\n\n'+S.map((s,i)=>(i===0||S[i-1][1]!==s[1]?'\n'+groups[+s[1]]+'\n\n':'')+pad(s[0])+'　'+title(s)+'\n'+s[9]).join('\n\n'))
 }
 let custom=false
-const ruleExample='교육 내용은 첨부한 한 컷에서만 가져옵니다. 화면이 읽히지 않으면 다시 요청하세요. 눈높이에서 넓은 샷으로 시작하고 손의 동작에 천천히 다가가세요. 차분한 관찰 다큐 분위기와 담담한 톤을 유지하세요. 참고 영상의 인물과 사건은 넣지 마세요. 각 장면의 번호, 시간, 행동, 촬영 지시와 한국어 대사를 분리해 Flow에 넣을 일반 텍스트만 작성하세요.'
+// Gemini가 만든 스킬 초안에 필요한 규칙이 빠졌을 때 같은 대화에 보내는 문장
+const skillFix='방금 만든 스킬의 지침에 다음 규칙이 빠져 있다면 넣어서 다시 보여 줘. 장면마다 첫 줄에 장면 번호와 길이(5초, 8초, 10초 중 하나)를 쓰고, 그 아래는 항목을 나누지 않고 영화 시나리오의 지문처럼 줄글로 쓴다. 인물의 이름, 옷차림, 외모와 장소는 모든 장면에서 똑같이 유지한다. 제목, 표, 해설 없이 스크립트 본문만 출력한다.'
+const ruleExample='너는 짧은 교육 영화의 스토리보드 작가다. 사용자가 첨부한 자료 한 장에서만 전할 내용을 가져오고 원문의 사실과 조건은 바꾸지 마라. 이미지가 흐리면 다시 요청하라. 자료의 핵심을 한 학생이 겪는 작은 사건으로 바꿔, 처음에는 망설이거나 실수하고 중간에 갈등을 겪다가 마지막에 스스로 깨닫는 흐름으로 만든다. 연출은 잔잔한 성장 드라마로 한다. 창으로 들어오는 오후 햇살과 부드러운 색감을 쓰고, 넓은 샷으로 공간을 먼저 보여 준 뒤 인물의 손과 표정으로 천천히 다가간다. 감정이 바뀌는 순간에는 클로즈업으로, 깨닫는 순간에는 카메라를 멈추고 잠시 정적을 둔다. 컷은 차분하게 넘기고 연필 소리, 의자 끄는 소리, 바람 소리처럼 교실의 작은 소리를 살린다. 장면마다 첫 줄에 장면 번호와 길이(5초, 8초, 10초 중 하나)를 쓰고, 그 아래는 항목을 나누지 않고 영화 시나리오의 지문처럼 줄글로 쓴다. 장소와 시간, 빛, 카메라가 보여 주는 것, 인물의 행동과 표정, 들리는 소리를 이어서 묘사하고 대사는 인물 이름 뒤 따옴표 안에 짧게 넣는다. 인물의 이름, 나이, 옷차림, 외모와 장소는 모든 장면에서 똑같이 유지한다. 제목, 표, 해설 없이 장면 1부터 마지막 장면까지 스크립트 본문만 출력한다.'
 const settings=['학교급','대상','활용 장면','주제','실제 사용한 자료 목록','음악 정보']
 function currentText(i){return accepted[i]??filled[i]}
 function setting(){
@@ -72,7 +74,7 @@ function wifiForm(){let e=$('.stage .entry');if(!e)return;let w=JSON.parse(local
 e.innerHTML='<b>1. 와이파이 연결하기</b><div class="wifi"><label>네트워크 이름<input name="ssid" placeholder="앞의 화면에서 표시" autocomplete="off"></label><label>비밀번호<input name="pass" placeholder="앞의 화면에서 표시" autocomplete="off"></label></div>'
 e.querySelectorAll('input').forEach(i=>{i.value=w[i.name]||'';i.oninput=()=>{w[i.name]=i.value;localStorage.setItem('wifi',JSON.stringify(w))}})}
 // 화면 구성: 내용 성격에 따라 장마다 다른 배치를 쓴다(따라 하기 장은 같은 틀 유지).
-const layouts={center:[75],compare:[76,33,36,41,49,52],grid:[77,34,61,62],flow:[78],paper:[28,50],check:[69,42,73],record:[74,56],quote:[79],media:[80],flip:[39,47,57]}
+const layouts={center:[75],compare:[76,33,36,41,49,52],grid:[77,34,61,62],flow:[78],paper:[28,50],check:[69,42,73,18],record:[74,56],quote:[79],media:[80],flip:[39,47,57]}
 const full=['center','compare','grid','flow','timeline','story']
 function layout(id){let st=$('.stage');if(!st)return;for(const [k,list] of Object.entries(layouts))if(list.includes(id)){st.classList.add('L-'+k);if(full.includes(k))st.classList.add('full')}}
 function trimNotes(id){
@@ -146,7 +148,8 @@ function lessonOne(id){
  const st=$('.stage'),strip=$('.panel')
  if([7,14,22].includes(id))strip.hidden=true
  if(id===9)st.querySelector('h1').insertAdjacentHTML('afterend','<div class="guideDownload"><button type="button" onclick="downloadGuide()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>학생용 가이드라인 PDF 다운로드<small>30쪽　·　1.48 MB</small></span></button></div>')
- if(id===17||id===18)manualSkill(st,id)
+ if(id===17)manualSkill(st,id)
+ if(id===18){$('.buttons').innerHTML=copyBtn('보완 요청 복사','skillFix')+button('예시 지침 보기','rule()','link');$('.label').textContent='빠졌다면'}
  if(id===7){
  st.classList.add('route')
  st.querySelectorAll('.entry').forEach((e,i)=>{

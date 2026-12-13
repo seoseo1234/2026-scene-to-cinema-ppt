@@ -15,7 +15,7 @@ for(const [group,count] of [[1,13],[2,8],[3,8],[6,5],[0,8]]){
 }
 assert.deepEqual(await p.evaluate(()=>S.filter(s=>+s[1]===0).map(s=>+s[0])),[69,1,75,76,77,78,79,80])
 assert.ok(!(await p.locator('nav').innerText()).includes('undefined'))
-assert.deepEqual(await p.evaluate(()=>S.filter(s=>+s[1]===1).map(s=>+s[0])),[7,8,9,11,14,15,16,17,18,13,19,21,22])
+assert.deepEqual(await p.evaluate(()=>S.filter(s=>+s[1]===1).map(s=>+s[0])),[7,8,9,11,14,16,17,15,18,13,19,21,22])
 let goto=i=>p.evaluate(i=>go(i),i)
 for(let i of [69,7,8,9,14,15,16,19,22,11,21]){await goto(i);await sharp(await p.screenshot()).resize(760).toFile('source/x'+i+'.jpg')}
 await p.click('.actions button:has-text("내 수업")')
@@ -27,7 +27,7 @@ await p.click('.buttons .link');await p.fill('textarea','수정한 고유 문장
 await goto(9);const pdfDownload=p.waitForEvent('download');await p.click('.guideDownload button');const pdf=await pdfDownload;assert.ok(fs.readFileSync(await pdf.path()).equals(fs.readFileSync('source/student-guide.pdf')))
 await goto(59);await p.locator('.pick .gold').nth(1).click();assert.equal(await p.evaluate(()=>copied),'수정한 고유 문장')
 await goto(21);await p.click('.buttons .gold');assert.equal(await p.evaluate(()=>copied),'수정한 고유 문장')
-await goto(14);assert.equal(await p.locator('main input').count(),0);assert.equal(await p.locator('.chapter .row').count(),0);await p.evaluate(()=>step(1))
+await goto(14);assert.equal(await p.locator('main input').count(),0);assert.equal(await p.locator('.chapter .row').count(),0);await goto(15)
 await p.click('.buttons .gold');let prompt=await p.evaluate(()=>copied);assert.ok(prompt.startsWith('참고할 유튜브 영상: (유튜브 주소)'))
 await p.click('.buttons .link');assert.equal(await p.locator('dialog textarea').inputValue(),prompt);await p.keyboard.press('Escape')
 await goto(59);await p.locator('.pick .gold').first().click();assert.equal(await p.evaluate(()=>copied),prompt)

@@ -2,7 +2,7 @@ const sample='연수용 가상 자료 「발표 전에 확인하기」\n1항. AI
 const vals={'학교급':'초등학교','대상':'초등학교 5학년 학생','활용 장면':'과학 발표 수업 도입','주제':'AI 답변을 수업 자료와 비교하고 근거를 확인하기','씬 개수':'4개, 각 8초 안팎','3D 애니메이션 / 2D 만화 / 실사 시네마틱':'3D 애니메이션','분위기':'궁금증에서 시작해 차분하게 마무리','길이':'37초 (본편 32초와 엔딩 5초)','악기':'잔잔한 피아노와 가벼운 현악기','실제 사용한 자료 목록':'연수용 가상 자료 「발표 전에 확인하기」 1항과 2항. 별도 발행 기관이나 연도 없음','음악 정보':'연습용 예시. 실제 사용 음원은 교사가 확인 후 기록'}
 const fillPrompt=(t,v)=>t.replace(/{{(.*?)}}/g,(_,k)=>v[k]||k),filled=P.map(t=>fillPrompt(t,vals))
 const clips=['민준이 노트북을 가리키며 한국어로 “이 답을 그대로 써도 될까?”라고 묻는다. 두 학생을 함께 보여 준다.','서윤이 과학 활동지를 펴며 한국어로 “여기랑 비교해 보자.”라고 말한다. 카메라가 책상으로 다가간다.','민준이 종이에 적힌 숫자에 밑줄을 그으며 한국어로 “이 숫자가 다르네!”라고 말한다. 연필 끝을 가까이 보여 준다.','서윤이 발표 노트를 고치며 한국어로 “근거도 적어 두자.”라고 말한다. 두 학생이 미소 짓는 모습으로 마무리한다.'].map(t=>'3D 애니메이션, 가로 16:9. 햇빛이 드는 교실 창가에 짧은 검은 머리와 회색 후드티의 민준, 단발머리와 노란 스웨터의 서윤이 앉아 있다. '+t+' 자연스러운 한국어 대사만 들리고 배경음악과 자막은 없다.')
-const where=['Gemini 새 대화에서 (유튜브 주소)를 링크로 교체','이미지와 스킬을 선택한 대화','Vids 음악 설명','원문과 영상을 첨부한 Gemini 채팅','Gemini 채팅']
+const where=['스킬 만들기의 ‘Gemini로 만들기’ 입력칸','이미지와 스킬을 선택한 대화','Vids 음악 설명','원문과 영상을 첨부한 Gemini 채팅','Gemini 채팅']
 const revise='이전 장면의 인물과 배경, 목소리, 한국어 대사를 유지해 주세요. 민준이 연필을 쥔 오른손으로 활동지에 밑줄을 긋는 동작만 자연스럽게 이어 주세요.'
 const people='민준은 짧은 검은 머리에 회색 후드티를 입고 차분한 목소리로 말한다. 서윤은 단발머리에 노란 스웨터를 입고 밝고 또렷한 목소리로 말한다.'
 const script4="장면 1 (8초)\n햇살이 드는 교실 창가에서 회색 후드티를 입은 민준이 노트북을 가리킨다. 옆에는 노란 스웨터를 입은 서윤이 앉아 있다.\n가로 16:9. 눈높이에서 교실을 넓게 담고 카메라는 고정한다. 차분한 관찰 다큐 톤으로 배경음악 없이 한국어로 말한다.\n민준 “그대로 써도 될까?”\n\n장면 2 (8초)\n서윤이 노트북 옆에 과학 활동지를 펼친다.\n눈높이에서 두 사람의 허리 위가 보이도록 천천히 다가간다.\n서윤 “자료랑 비교해 보자.”\n\n장면 3 (8초)\n민준이 활동지 속 숫자에 연필로 밑줄을 긋는다.\n책상 위를 비스듬히 내려다보며 연필 끝이 화면을 채울 때까지 다가간다.\n민준 “여기 숫자가 다르네!”\n\n장면 4 (8초)\n서윤이 발표 노트의 숫자를 고치고 옆에 활동지 제목을 적는다.\n바로 위에서 노트를 가까이 잡고 손이 멈출 때까지 카메라를 고정한다.\n서윤 “근거도 적어 두자.”"
@@ -20,7 +20,7 @@ show('P0'+n+'　'+names[i],'<p class="guideTo">붙여 넣을 곳　'+where[i]+'<
 let key=n+'-'+raw,area=$('#box textarea');area.value=drafts[key]??(raw?P[i]:filled[i]);area.oninput=()=>drafts[key]=area.value
 }
 function resetDraft(n,raw){delete drafts[n+'-'+raw];delete accepted[n-1];delete draftKeys[n-1];refreshLabels();edit(n,raw)}
-function savePrompts(){save('연수 실습 프롬프트','1차시 준비물　「에듀테크 공교육 도입 가이드라인」 전체 PDF와 참고 유튜브 주소\n\n수동으로 만들기\n이름　'+skillFields[0]+'\n설명　'+skillFields[1]+'\n요청 사항　P01 답변의 세 번째 블록을 사용합니다.\n예시 요청 사항　'+skillFields[2]+'\n\n2차시 대체 예시 대본\n'+script4+'\n\n'+P.map((p,i)=>'P0'+(i+1)+' '+names[i]+'　'+where[i]+'\n\n현재 적용본\n'+currentText(i)+'\n\n교안 원문\n'+p).join('\n\n')+'\n\n'+clips.map((s,i)=>'Flow 장면 '+(i+1)+'\n'+s).join('\n\n'))}
+function savePrompts(){save('연수 실습 프롬프트','1차시 준비물　「에듀테크 공교육 도입 가이드라인」 전체 PDF와 참고 유튜브 주소\n\n스킬 만들기　맞춤설정 → 스킬 → 만들기 → Gemini로 만들기에 P01을 붙여 넣습니다. 이름은 '+skillFields[0]+'입니다.\n보완 요청　'+skillFix+'\n예시 지침　'+skillFields[2]+'\n\n2차시 대체 예시 대본\n'+script4+'\n\n'+P.map((p,i)=>'P0'+(i+1)+' '+names[i]+'　'+where[i]+'\n\n현재 적용본\n'+currentText(i)+'\n\n교안 원문\n'+p).join('\n\n')+'\n\n'+clips.map((s,i)=>'Flow 장면 '+(i+1)+'\n'+s).join('\n\n'))}
 function clipEdit(i){show('Flow 장면 '+(i+1),'<textarea aria-label="장면 설명"></textarea><div class="row">'+copyBtn('장면 복사',"$('#box textarea').value")+link('강사 리믹스')+link('Flow')+'</div>');$('#box textarea').value=clips[i]}
 function practice(){show('붙여넣기 연습','<p>아래 칸을 누르고 Ctrl + V를 눌러 보세요.</p><textarea placeholder="이곳에 붙여 넣기" aria-label="연습 칸"></textarea><p id="result" role="status"></p>'+copyBtn('다시 복사','sample'));$('#box textarea').oninput=e=>$('#result').textContent=e.target.value.trim()===sample?'✓ 성공했습니다. 창을 닫고 다음 장으로 이동하세요.':'교안의 연습 원문을 복사해 다시 붙여 넣으세요.'}
 function screen(id){
