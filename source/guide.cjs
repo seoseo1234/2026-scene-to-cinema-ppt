@@ -54,6 +54,10 @@ require('./compact.cjs')(data)
  at(50)[4]='1차시 원문 검증에서 적어 둔 출처 줄을 확인하고 실제 자료의 제목과 발행 기관을 씁니다.'
  at(60)[7]=at(60)[7].replace('검증 스킬','원문 대조표')
  data.steps[53].hint='파일을 내보낼 수 없다면 자막과 시간대별 행동을 메모해 최종 확인에 사용합니다.';at(53)[7]=data.steps[53].hint
+ // 021: 이미지·스킬·한 줄 요청이 함께 들어간 입력칸 캡처(계정 이름·대화 주소 제외)
+ {const lines=['019에서 이미지와 flow-storyboard를 넣어 둔 입력칸을 그대로 씁니다.','아래 프롬프트2 한 줄을 직접 입력하거나 붙여 넣습니다.','이미지, 스킬, 한 줄 요청이 모두 보이면 전송합니다.']
+ data.steps[21]={key:'request',tool:'Gemini',url:'https://gemini.google.com/app?hl=ko',lines,hint:at(21)[7],area:[0,0,900,360],focus:[55,170,690,90],caption:'이미지·스킬·한 줄 요청을 함께 보내기'}
+ Object.assign(at(21),{4:lines.join(' '),5:'walk'})}
  Object.assign(data.steps[19],{key:'chat',caption:'한 컷 첨부 후 스킬 호출하기',area:[360,180,1260,400],focus:[742,430,50,50]})}
 // NotebookLM으로 만든 슬라이드 예시(「학생을 위한 AI·에듀테크 활용 가이드라인」 13장). 013번에는 그중 한 컷을 보여 준다.
 data.examples=Array.from({length:13},(_,i)=>'data:image/jpeg;base64,'+fs.readFileSync('source/notebooklm/slide-'+String(i+1).padStart(2,'0')+'.jpg').toString('base64'))

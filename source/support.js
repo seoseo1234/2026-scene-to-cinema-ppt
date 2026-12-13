@@ -124,6 +124,9 @@ if(id===59||ids.slice(1).includes(id))$('.actions').insertAdjacentHTML('afterbeg
 
 if(id===60)$('.grid')?.insertAdjacentHTML('beforeend',button('NotebookLM 슬라이드 예시','exampleSlides()'))
 promptPanel(id)
+// 021은 캡처 장이 되었으므로 프롬프트2 복사 버튼을 다시 달고, 겹친 도구 링크는 하나만 남긴다.
+if(id===21){const bx=$('.buttons');if(bx)bx.innerHTML=copyBtn('프롬프트 복사','currentText(1)')+button('전체 보기 · 수정','edit(2)','link')}
+{const seen=new Set();document.querySelectorAll('.actions a').forEach(x=>{if(seen.has(x.href))x.remove();else seen.add(x.href)})}
 refreshLabels()
 trimNotes(id)
 const extra={13:[12,'전체 화면'],19:[20,'스킬 목록'],40:[38,'영상 설정'],45:[46,'재생 위치'],65:[64,'프로젝트']}

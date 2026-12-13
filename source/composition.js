@@ -1,6 +1,6 @@
 // 캡처의 비율과 실습 동작에 따라 화면을 배치한다.
 const compositions={
-  skillIntro:[16],routeArt:[7],chapter:[14],sequence:[21],glossary:[15],editor:[22],
+  skillIntro:[16],routeArt:[7],chapter:[14],sequence:[],glossary:[15],editor:[22],
   reverse:[9,29,35,45,51,66,68],panorama:[8,13,19,30,37,53,65],
   spotlight:[11,40,58,63],journal:[32,67],illustrated:[42,47,55],
   credits:[50],ledger:[74],directory:[59,60]
