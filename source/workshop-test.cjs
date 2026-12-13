@@ -13,6 +13,9 @@ for(const [group,count] of [[1,14],[2,7],[3,6],[4,2],[5,6],[6,4],[0,8]]){
  await p.locator('nav .child').last().click()
  assert.equal(await p.locator('nav .child').count(),count)
 }
+await p.evaluate(()=>go(80,false))
+assert.equal(await p.locator('.trailer .poster').getAttribute('href'),'https://www.youtube.com/watch?v=57AGOY2StAo')
+assert.equal(await p.locator('.trailer .poster').getAttribute('target'),'_blank')
 assert.deepEqual(await p.evaluate(()=>S.filter(s=>+s[1]===0).map(s=>+s[0])),[69,1,75,76,77,78,79,80])
 assert.ok(!(await p.locator('nav').innerText()).includes('undefined'))
 assert.deepEqual(await p.evaluate(()=>S.filter(s=>+s[1]===1).map(s=>+s[0])),[7,8,9,11,14,16,17,15,18,13,19,21,55,74])

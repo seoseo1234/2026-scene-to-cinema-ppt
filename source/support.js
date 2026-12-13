@@ -68,7 +68,7 @@ let [_,q,a,n,t]=helpSets.find(g=>g[0].includes(+cur[0]))||helpSets[0]
 show('지금 단계에서 막혔나요?','<h3>'+q+'</h3><p>'+a+'</p>'+button(t,'go('+n+')','gold')+'<h3>다시 합류하기</h3><div class="row">'+button('번호로 찾기','search()','link')+button('PDF 등록','go(9)','link')+button('예시 지침','rule()','link')+button('4장면 대본','reviewScript()','link')+button('내 수업 설정','setting()','link')+'</div><p>원래 화면으로 돌아가려면 창을 닫으세요. 다른 장으로 이동했다면 브라우저의 뒤로 가기를 누르세요.</p>')
 }
 const trailer='57AGOY2StAo'
-function playTrailer(el){const fig=el.closest('figure');if(app.classList.contains('present')&&fig?.requestFullscreen&&!document.fullscreenElement)fig.requestFullscreen().catch(()=>{});el.outerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+trailer+'?autoplay=1&rel=0" title="라파엘 메인 예고편" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'}
+const trailerUrl='https://www.youtube.com/watch?v='+trailer
 // 복사 버튼이 있는 장: 어떤 상황에 쓰는지(위)와 복사되는 원문(아래)을 패널에 함께 보여 준다.
 const promptOf=id=>{let n=ids.indexOf(id)+1||({48:3})[id];if(n)return{text:()=>currentText(n-1),where:where[n-1]};return({29:{text:()=>savedScript.trim()?savedScript:script4,where:'강사 리믹스 1단계 대본 입력칸'},37:{text:()=>people,where:'강사 리믹스 인물 설명 입력칸'},41:{text:()=>revise,where:'연결이 어색한 장면의 영상 수정 요청'},66:{text:()=>clips[0],where:'일반 Flow 동영상 입력칸'}})[id]}
 function promptPanel(id){let q=promptOf(id),p=$('.panel p');if(!q||!p)return
@@ -127,7 +127,7 @@ $('.actions').insertAdjacentHTML('afterbegin',button('도움말','help()','link'
 if(id===1)buttons.innerHTML=button('연수 시작','go(75)','gold')
 if(id===1)$('.stage .desc')?.insertAdjacentHTML('afterend','<div class="speaker"><span class="speakerTag">강사</span><div><b>윤서희</b><small>서울잠동초등학교 교사</small><small>서울특별시교육청 제2호 교사 개발자</small></div></div>')
 for(const [n,next,label] of [[75,76,'다음'],[76,77,'다음'],[77,78,'다음'],[78,79,'다음'],[79,80,'예고편 보기']])if(id===n)buttons.innerHTML=button(label,'go('+next+')','gold')
-if(id===80){$('.stage').insertAdjacentHTML('beforeend','<figure class="trailer"><button class="poster" onclick="playTrailer(this)" aria-label="라파엘 메인 예고편 재생" style="background-image:url(https://i.ytimg.com/vi/'+trailer+'/maxresdefault.jpg)"><span>▶</span></button><figcaption><span>출처　Mateo AI Studio 공식 채널</span><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v='+trailer+'">YouTube에서 보기 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.hankookilbo.com/news/article/A2026111016360000753">근거: 한국일보 2026.11.16 ↗</a></figcaption></figure>');buttons.innerHTML=button('연수 시작','go(7)','gold')}
+if(id===80){$('.stage').insertAdjacentHTML('beforeend','<figure class="trailer"><a class="poster" href="'+trailerUrl+'" target="_blank" rel="noopener noreferrer" aria-label="라파엘 메인 예고편 YouTube 새 탭에서 보기" style="background-image:url(https://i.ytimg.com/vi/'+trailer+'/maxresdefault.jpg)"><span>▶</span></a><figcaption><span>출처　Mateo AI Studio 공식 채널</span><a target="_blank" rel="noopener noreferrer" href="'+trailerUrl+'">YouTube 새 탭에서 보기 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.hankookilbo.com/news/article/A2026111016360000753">근거: 한국일보 2026.11.16 ↗</a></figcaption></figure>');buttons.innerHTML=button('연수 시작','go(7)','gold')}
 if(id===69){wifiForm();$('.stage .desc')?.remove()}
 if(id===73)buttons.innerHTML=button('편집 시작','go(44)','gold')
 if(id===74)buttons.innerHTML=button('수정 요청문','fixScene()','selected')+button('검증 기록 작성','record()','gold')
