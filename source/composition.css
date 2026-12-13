@@ -127,7 +127,7 @@
 .stage.spotlight[data-page="11"] .photo{background:#fafafa}
 .stage.panorama[data-page="8"] .photo{background:#faf9fa}
 @media(min-width:601px) and (orientation:landscape),(min-width:801px){
-nav .group:has(.child:nth-child(12)) .child{padding-block:.115em}
+nav .group:has(.child:nth-child(11)) .child{padding-block:.115em}
 }
 
 mark{background:#ffdf65;color:#092747;padding:0 .2em;border-radius:.2em}.stage.chapter .row{margin-top:1em;flex-wrap:wrap}.stage.glossary .desc{margin-top:1.25em}
@@ -154,7 +154,7 @@ mark{background:#ffdf65;color:#092747;padding:0 .2em;border-radius:.2em}.stage.c
 }
 
 @media(min-width:601px) and (orientation:landscape),(min-width:801px){
- nav .group:has(.child:nth-child(13)) .child{padding-block:.05em}
+ nav .group:has(.child:nth-child(13)) .child{padding-block:.05em;line-height:1.2}
 }
 @media(max-width:800px) and (orientation:portrait),(max-width:600px){
 }
@@ -185,3 +185,7 @@ mark{background:#ffdf65;color:#092747;padding:0 .2em;border-radius:.2em}.stage.c
  .stage.skillIntro .desc{font-size:1.22em}
 }
 .present .stage.illustrated .art.still{aspect-ratio:2.9;margin-bottom:.9em}
+
+.stage.skillIntro .entry:nth-child(1){background:#f3f5f8;color:#5b6678;border-radius:.6em;padding-left:.8em}
+.stage.skillIntro .entry:nth-child(1) b{color:#7a8597}
+.stage.skillIntro .entry:nth-child(2){background:#fff6cc;border-radius:.6em;padding-left:.8em;margin-top:.35em}

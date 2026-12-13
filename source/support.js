@@ -37,24 +37,24 @@ function refreshLabels(){
 let id=+cur[0],n=ids.indexOf(id)+1||({48:3})[id]
 if(n){
 let tag=accepted[n-1]?'수정본':n<=2?'실습':custom?'내 수업':'연습 예시'
-$('.panel .label').textContent='P0'+n+'　'+tag
+$('.panel .label').textContent='프롬프트'+n+'　'+tag
 let src=$('.panel .src');if(src)src.textContent=currentText(n-1);else $('.panel p').title=currentText(n-1)
 }
-if(id===59)document.querySelectorAll('.pick b').forEach((b,i)=>b.textContent='P0'+(i+1)+(accepted[i]?' 수정':''))
+if(id===59)document.querySelectorAll('.pick b').forEach((b,i)=>b.textContent='프롬프트'+(i+1)+(accepted[i]?' 수정':''))
 }
 function useSample(){show('연수용 가상 원문','<p class="excerpt"></p>'+copyBtn('원문 복사','sample')+button('원문 파일 저장','save("발표 전에 확인하기",sample)','link'));$('.excerpt').textContent=sample}
 function rule(){show('연출 스킬 지침 예시','<p>'+ruleExample+'</p>'+copyBtn('지침 복사','ruleExample')+link('Gemini'))}
 function record(){
-show('검증 기록 한 건 작성하기','<p>실제 영상을 멈춘 시각과 원문 위치를 적으세요. 아래 회색 글씨는 가상 예시입니다.</p><form id="record">'+['영상 시간','원문 위치','대사와 화면의 차이','수정 내용','교사 재확인'].map((k,i)=>'<label>'+k+'<input required placeholder="'+['00:16~00:24','자료명, 1쪽, 두 번째 문단','대사 5일, 자막 3일','자막을 5일로 수정','다시 재생해 일치 확인 또는 보류'][i]+'"></label>').join('')+'<label>첫 판정　<select><option>일치</option><option selected>일부 불일치</option><option>불일치</option><option>확인 불가</option></select></label><p>창을 닫기 전에 기록을 저장하세요.</p><button type="submit" class="gold">검증 기록 저장</button></form>')
+show('스크립트 검증 기록 작성하기','<p>NotebookLM 판정을 보고 장면 하나씩 적으세요. 아래 회색 글씨는 가상 예시입니다.</p><form id="record">'+['장면 번호','원문 근거','원문과 다른 점','고친 내용 또는 출처 줄','교사 확인'].map((k,i)=>'<label>'+k+'<input required placeholder="'+['장면 2','가이드라인, ○쪽, AI 활용 전-중-후 3단계','원문은 ‘검증 후 제출’인데 스크립트는 바로 제출','Gemini에 다시 요청해 원문대로 고침','근거 문장을 직접 읽고 일치 확인'][i]+'"></label>').join('')+'<label>첫 판정　<select><option>일치</option><option selected>불일치</option><option>원문에 없음</option></select></label><p>창을 닫기 전에 기록을 저장하세요.</p><button type="submit" class="gold">검증 기록 저장</button></form>')
 $('#record').onsubmit=e=>{e.preventDefault();save('검증기록',Array.from(e.target.querySelectorAll('label')).map(l=>l.firstChild.textContent+'　'+l.lastElementChild.value).join('\n'))}
 }
 const helpSets=[
 [[69,1,75,76,77,78,79,80],'슬라이드 번호와 진행 순서가 달라요','슬라이드 번호는 강사가 불러 주는 주소입니다. 다음 장은 오른쪽 화살표로 넘기세요. 교안을 다시 찾으려면 브라우저에서 제목이 ‘상상을 장면으로’인 탭을 선택하세요.',7,'1차시 시작'],
 [[7,8,9,10,11],'슬라이드가 아직 생성 중이에요','생성을 한 번 시작했다면 바로 유튜브에서 참고 영상을 찾으세요. 스킬을 저장한 후 다시 돌아옵니다.',14,'유튜브 참고 영상 찾기'],
 [[12,13],'이미지 파일이 없어요','선택한 한 장을 크게 열고 캡처합니다. Windows에서는 캡처 알림을 누른 뒤 Ctrl + S로 저장할 폴더를 고르세요.',13,'한 컷 저장'],
-[[16],'스킬을 언제 다시 쓰나요?','다른 수업의 슬라이드로 같은 연출을 쓰고 싶을 때 새 대화에서 저장한 스킬을 선택하세요. 지금은 P01 답변을 세 칸에 옮겨 저장할 차례입니다.',17,'스킬 만들기'],
-[[14,15,17,18],'영상이 분석되지 않아요','직접 영상을 보며 카메라 높이와 거리, 움직임, 분위기와 말투를 적고 같은 대화로 보내세요. Gemini가 쓴 지침만 스킬에 저장합니다.',14,'참고 영상 찾기'],
-[[19,20,21,22],'스킬이 보이지 않아요','입력칸에 / 또는 @를 입력하세요. 스킬을 사용할 수 없다면 저장해 둔 지침을 이미지와 함께 넣고 P02를 이어 붙인 뒤 전송하세요.',19,'이미지 첨부'],
+[[16],'스킬을 언제 다시 쓰나요?','다른 수업의 슬라이드로 같은 연출을 쓰고 싶을 때 새 대화에서 저장한 스킬을 선택하세요. 지금은 프롬프트1 답변을 세 칸에 옮겨 저장할 차례입니다.',17,'스킬 만들기'],
+[[14,15,17],'영상이 분석되지 않아요','직접 영상을 보며 카메라 높이와 거리, 움직임, 분위기와 말투를 적고 같은 대화로 보내세요. Gemini가 쓴 지침만 스킬에 저장합니다.',14,'참고 영상 찾기'],
+[[19,20,21,22],'스킬이 보이지 않아요','입력칸에 / 또는 @를 입력하세요. 스킬을 사용할 수 없다면 저장해 둔 지침을 이미지와 함께 넣고 프롬프트2를 이어 붙인 뒤 전송하세요.',19,'이미지 첨부'],
 [[28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,73],'리믹스 도구가 열리지 않거나 생성이 멈췄어요','공유 링크 오류는 063번을 확인하세요. 열렸다면 1단계에 장면이 있는지, 2단계에 인물과 배경이 있는지 확인합니다. 생성 중에는 버튼을 반복해서 누르지 마세요.',63,'접속 오류 해결'],
 [[64,65,66,67,68,63],'일반 Flow에서는 어떻게 이어 가나요?','한 번에 한 장면씩 만듭니다. 첫 번째는 066번에서 복사하고 나머지는 067번에서 따로 복사하세요. 파일은 장면 순서대로 저장합니다.',67,'장면별 설명 열기'],
 [[44,45,46,47,48,49,50,51,52,53],'음악 메뉴가 보이지 않아요','사용 권한이 있는 음원이 있으면 업로드로 넣으세요. 없으면 대사를 유지한 채 엔딩부터 만드세요. 원본 영상은 별도로 보관하세요.',50,'엔딩부터 만들기'],
@@ -74,7 +74,7 @@ function wifiForm(){let e=$('.stage .entry');if(!e)return;let w=JSON.parse(local
 e.innerHTML='<b>1. 와이파이 연결하기</b><div class="wifi"><label>네트워크 이름<input name="ssid" placeholder="앞의 화면에서 표시" autocomplete="off"></label><label>비밀번호<input name="pass" placeholder="앞의 화면에서 표시" autocomplete="off"></label></div>'
 e.querySelectorAll('input').forEach(i=>{i.value=w[i.name]||'';i.oninput=()=>{w[i.name]=i.value;localStorage.setItem('wifi',JSON.stringify(w))}})}
 // 화면 구성: 내용 성격에 따라 장마다 다른 배치를 쓴다(따라 하기 장은 같은 틀 유지).
-const layouts={center:[75],compare:[76,33,36,41,49,52],grid:[77,34,61,62],flow:[78],paper:[28,50],check:[69,42,73,18],record:[74,56],quote:[79],media:[80],flip:[39,47,57]}
+const layouts={center:[75],compare:[76,33,36,41,49,52],grid:[77,34,61,62],flow:[78],paper:[28,50],check:[69,42,73],record:[74,56],quote:[79],media:[80],flip:[39,47,57]}
 const full=['center','compare','grid','flow','timeline','story']
 function layout(id){let st=$('.stage');if(!st)return;for(const [k,list] of Object.entries(layouts))if(list.includes(id)){st.classList.add('L-'+k);if(full.includes(k))st.classList.add('full')}}
 function trimNotes(id){
@@ -110,15 +110,15 @@ function exampleLinks(id){if(id!==11&&id!==13)return;const cap=$('.stage figcapt
 function support(id){
 layout(id)
 if(id>=7&&id<=22)lessonOne(id)
+if(id===81||id===83){const bx=$('.buttons');if(bx)bx.innerHTML=copyBtn('제작 프롬프트 복사','remixPrompt')+button('전체 보기','remixPromptView()','link');const l=$('.label');if(l)l.textContent='제작 프롬프트'}
 let buttons=$('.buttons')
 $('.actions').insertAdjacentHTML('afterbegin',button('도움말','help()','link'))
-if(id===29&&savedScript.trim()){$('.lesson li:last-child').textContent='022번에서 보관한 대본은 아래 ‘내 스크립트 복사’로 다시 복사할 수 있습니다.';buttons.innerHTML=copyBtn('내 스크립트 복사','savedScript')+button('보기 · 수정','scriptSave()','link')}
 if(id===1)buttons.innerHTML=button('연수 시작','go(75)','gold')
 for(const [n,next,label] of [[75,76,'다음'],[76,77,'다음'],[77,78,'다음'],[78,79,'다음'],[79,80,'예고편 보기']])if(id===n)buttons.innerHTML=button(label,'go('+next+')','gold')
 if(id===80){$('.stage').insertAdjacentHTML('beforeend','<figure class="trailer"><button class="poster" onclick="playTrailer(this)" aria-label="라파엘 메인 예고편 재생" style="background-image:url(https://i.ytimg.com/vi/'+trailer+'/maxresdefault.jpg)"><span>▶</span></button><figcaption><span>출처　Mateo AI Studio 공식 채널</span><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v='+trailer+'">YouTube에서 보기 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.hankookilbo.com/news/article/A2026111016360000753">근거: 한국일보 2026.11.16 ↗</a></figcaption></figure>');buttons.innerHTML=button('연수 시작','go(7)','gold')}
 if(id===69){wifiForm();$('.stage .desc')?.remove()}
 if(id===73)buttons.innerHTML=button('편집 시작','go(44)','gold')
-if(id===74)buttons.innerHTML=button('기록 작성','record()','gold')
+if(id===74)buttons.innerHTML=button('검증 기록 작성','record()','gold')
 if(id===54)buttons.innerHTML=button('원문 등록 안내','go(9)','link')
 if(id===59||ids.slice(1).includes(id))$('.actions').insertAdjacentHTML('afterbegin',button('내 수업','setting()','link'))
 
@@ -126,7 +126,7 @@ if(id===60)$('.grid')?.insertAdjacentHTML('beforeend',button('NotebookLM 슬라�
 promptPanel(id)
 refreshLabels()
 trimNotes(id)
-const extra={13:[12,'전체 화면'],19:[20,'스킬 목록'],40:[38,'영상 설정'],45:[46,'재생 위치'],55:[54,'첨부 방법'],65:[64,'프로젝트']}
+const extra={13:[12,'전체 화면'],19:[20,'스킬 목록'],40:[38,'영상 설정'],45:[46,'재생 위치'],65:[64,'프로젝트']}
 if(extra[id]){
  const [n,name]=extra[id]
  const caption=$('.stage figcaption')
@@ -144,12 +144,12 @@ function scriptSave(){show('Flow 스크립트 보관','<p>Gemini가 쓴 장면 �
 let a=$('#box textarea');a.value=savedScript;a.oninput=()=>{savedScript=a.value;box.querySelectorAll('.row button').forEach(b=>b.disabled=!savedScript.trim())};a.oninput()}
 function saveScriptFile(){if(savedScript.trim())save('Flow_스크립트',savedScript)}
 
+function remixPromptView(){show('리믹스 도구 제작 프롬프트','<p>Storyboard Studio 템플릿의 ‘수정’ 입력칸에 그대로 붙여 넣은 프롬프트입니다.</p><textarea readonly aria-label="제작 프롬프트"></textarea><div class="row">'+copyBtn('프롬프트 복사','remixPrompt')+'</div>');$('#box textarea').value=remixPrompt}
 function lessonOne(id){
  const st=$('.stage'),strip=$('.panel')
  if([7,14,22].includes(id))strip.hidden=true
  if(id===9)st.querySelector('h1').insertAdjacentHTML('afterend','<div class="guideDownload"><button type="button" onclick="downloadGuide()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>학생용 가이드라인 PDF 다운로드<small>30쪽　·　1.48 MB</small></span></button></div>')
  if(id===17)manualSkill(st,id)
- if(id===18){$('.buttons').innerHTML=copyBtn('보완 요청 복사','skillFix')+button('예시 지침 보기','rule()','link');$('.label').textContent='빠졌다면'}
  if(id===7){
  st.classList.add('route')
  st.querySelectorAll('.entry').forEach((e,i)=>{

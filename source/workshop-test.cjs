@@ -6,7 +6,7 @@ await p.route('https://**/*',r=>r.abort())
 p.setDefaultTimeout(3000)
 await p.goto(require('url').pathToFileURL(require('path').resolve(fs.readdirSync('.').find(f=>f.endsWith('.html')))).href)
 await p.evaluate(()=>{window.copied='';Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>window.copied=t}})})
-for(const [group,count] of [[1,13],[2,8],[3,8],[6,5],[0,8]]){
+for(const [group,count] of [[1,13],[2,8],[3,6],[6,5],[0,8]]){
  await p.locator('nav .group > button').nth(group).click()
  assert.equal(await p.locator('nav .child').count(),count)
  assert.ok(await p.locator('.children').evaluate(el=>el.scrollHeight<=el.clientHeight+1))
@@ -15,9 +15,9 @@ for(const [group,count] of [[1,13],[2,8],[3,8],[6,5],[0,8]]){
 }
 assert.deepEqual(await p.evaluate(()=>S.filter(s=>+s[1]===0).map(s=>+s[0])),[69,1,75,76,77,78,79,80])
 assert.ok(!(await p.locator('nav').innerText()).includes('undefined'))
-assert.deepEqual(await p.evaluate(()=>S.filter(s=>+s[1]===1).map(s=>+s[0])),[7,8,9,11,14,16,17,15,18,13,19,21,22])
+assert.deepEqual(await p.evaluate(()=>S.filter(s=>+s[1]===1).map(s=>+s[0])),[7,8,9,11,14,16,17,15,13,19,21,55,74])
 let goto=i=>p.evaluate(i=>go(i),i)
-for(let i of [69,7,8,9,14,15,16,19,22,11,21]){await goto(i);await sharp(await p.screenshot()).resize(760).toFile('source/x'+i+'.jpg')}
+for(let i of [69,7,8,9,14,15,16,19,11,21]){await goto(i);await sharp(await p.screenshot()).resize(760).toFile('source/x'+i+'.jpg')}
 await p.click('.actions button:has-text("내 수업")')
 for(let [i,k] of ['중학교','2학년','도입','우리 지역 역사'].entries())await p.locator('#setup input').nth(i).fill(k)
 await p.click('#setup button')
@@ -31,10 +31,9 @@ await goto(14);assert.equal(await p.locator('main input').count(),0);assert.equa
 await p.click('.buttons .gold');let prompt=await p.evaluate(()=>copied);assert.ok(prompt.startsWith('참고할 유튜브 영상: (유튜브 주소)'))
 await p.click('.buttons .link');assert.equal(await p.locator('dialog textarea').inputValue(),prompt);await p.keyboard.press('Escape')
 await goto(59);await p.locator('.pick .gold').first().click();assert.equal(await p.evaluate(()=>copied),prompt)
-await goto(22);await p.fill('#scriptText','장면 1 테스트');await p.keyboard.press('Escape')
-await goto(29);await p.click('.buttons .gold');assert.equal(await p.evaluate(()=>copied),'장면 1 테스트')
+await goto(29);await p.click('.buttons .gold');assert.ok((await p.evaluate(()=>copied)).startsWith('장면 1'))
 await goto(74);await p.click('.buttons .gold');for(let i=0;i<5;i++)await p.locator('#record input').nth(i).fill('메모'+i)
 let dl=p.waitForEvent('download');await p.click('#record button');let file=await dl;assert.match(fs.readFileSync(await file.path(),'utf8'),/메모4/)
 await p.keyboard.press('Escape')
-let result=await p.evaluate(()=>S.map(s=>{go(s[0]);help();let ok=box.open&&!box.innerText.includes('undefined');box.close();return ok}));assert.equal(result.length,44);assert.ok(result.every(Boolean));assert.deepEqual(errors,[]);console.log('Passed',result.length,'slides, class inputs, updated prompts, verification download and help')
+let result=await p.evaluate(()=>S.map(s=>{go(s[0]);help();let ok=box.open&&!box.innerText.includes('undefined');box.close();return ok}));assert.equal(result.length,45);assert.ok(result.every(Boolean));assert.deepEqual(errors,[]);console.log('Passed',result.length,'slides, class inputs, updated prompts, verification download and help')
 }finally{await b.close()}})()

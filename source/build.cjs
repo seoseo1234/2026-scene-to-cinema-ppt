@@ -9,7 +9,7 @@ const data={slides,prompts,studentGuide:fs.readFileSync('source/student-guide.pd
 // 교안에 쓰는 캡처는 계정 이름과 브라우저 탭을 잘라 낸 source/captures/ 파일만 쓴다(원본 '자료 캡쳐/'는 저장소에 올리지 않는다).
 async function build(){
  data.captures={}
- for(const key of ['loaded','options','personalize','skills','create','manual','form'])data.captures[key]=img('source/captures/'+key+'.png')
+ for(const key of ['loaded','options','personalize','skills','create','manual','form','chat','templates','remixtool'])data.captures[key]=img('source/captures/'+key+'.png')
  fs.writeFileSync('상상을 장면으로, 장면을 영화로.html',require('./guide.cjs')(data,read('source/template.html')))
 }
 build().catch(error=>{console.error(error);process.exitCode=1})
