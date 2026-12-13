@@ -14,7 +14,7 @@
 .stage .shot{border-radius:.48em;outline:1px solid #16345818;outline-offset:-1px}
 .stage .photo:focus-visible{outline-offset:-3px}
 .stage figcaption{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.2em}
-@media(min-width:601px) and (orientation:landscape),(min-width:801px){
+@media(min-width:933px) and (orientation:landscape),(min-width:1025px){
 .stage.routeArt,.stage.sequence,.stage.editor,.stage.ledger{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:1.6em}
 .stage.routeArt>div:first-child,.stage.sequence>div:first-child,.stage.editor>div:first-child,.stage.ledger>div:first-child{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:2em}
 .stage:is(.routeArt,.sequence,.editor,.ledger) .desc{margin:0;font-size:1.13em}
@@ -101,7 +101,7 @@
 .stage.journal li:before{color:#885e00}
 .stage.journal .step-hint,.stage.spotlight .step-hint{margin-left:0}
 }
-@media(max-width:800px) and (orientation:portrait),(max-width:600px){
+@media(max-width:932px),(max-width:1024px) and (orientation:portrait){
 .stage.routeArt .rows{display:block}
 .stage.routeArt .rows button{margin:.5em 0}
 .stage .art.still{max-height:none}
@@ -116,7 +116,7 @@
 .stage.lesson:is(.reverse,.journal,.spotlight,.panorama) figcaption{flex:none}
 .stage.spotlight .shot{border-radius:0}
 .stage.spotlight[data-page="58"] .shot{border-radius:.6em}
-@media(max-width:800px) and (orientation:portrait),(max-width:600px){
+@media(max-width:932px),(max-width:1024px) and (orientation:portrait){
 .stage.L-media .trailer{height:auto;grid-template-rows:auto auto}
 .stage.lesson:is(.reverse,.journal,.spotlight,.panorama) figure{height:auto;min-height:0}
 .stage.lesson:is(.reverse,.journal,.spotlight,.panorama) .photo{height:56vw}
@@ -126,7 +126,7 @@
 .notebookOverview{position:relative;width:fit-content;margin:auto}
 .stage.spotlight[data-page="11"] .photo{background:#fafafa}
 .stage.panorama[data-page="8"] .photo{background:#faf9fa}
-@media(min-width:601px) and (orientation:landscape),(min-width:801px){
+@media(min-width:933px) and (orientation:landscape),(min-width:1025px){
 nav .group:has(.child:nth-child(11)) .child{padding-block:.115em}
 }
 
@@ -149,14 +149,14 @@ mark{background:#ffdf65;color:#092747;padding:0 .2em;border-radius:.2em}.stage.c
 .skillPicture .whole{width:100%;height:auto;border-radius:.5em;box-shadow:0 .4em 1.6em #0c33531c}
 .skillPicture small{display:block;margin-top:1.4em;color:#476685}
 .skillPicture .clickTarget{outline-width:2px;outline-offset:1px}
-@media(max-width:800px) and (orientation:portrait),(max-width:600px){
+@media(max-width:932px),(max-width:1024px) and (orientation:portrait){
 .skillGuide .skillPicture{margin:1em auto}.skillGuide .skillPath{grid-template-columns:1fr 1fr}.skillField{font-size:.92em}
 }
 
-@media(min-width:601px) and (orientation:landscape),(min-width:801px){
+@media(min-width:933px) and (orientation:landscape),(min-width:1025px){
  nav .group:has(.child:nth-child(13)) .child{padding-block:.05em;line-height:1.2}
 }
-@media(max-width:800px) and (orientation:portrait),(max-width:600px){
+@media(max-width:932px),(max-width:1024px) and (orientation:portrait){
 }
 
 .guideDownload{margin:1em 0 1.2em}
@@ -178,7 +178,7 @@ mark{background:#ffdf65;color:#092747;padding:0 .2em;border-radius:.2em}.stage.c
 .skillIntro mark{background:linear-gradient(transparent 60%,#ffe479 60%);padding:0}
 .stage.skillIntro .entry{display:grid;grid-template-columns:28% 1fr;gap:1.1em;align-items:baseline;padding:.88em .2em;font-size:1.11em}
 .stage.skillIntro .entry b{font-size:1em;color:#0066ad}
-@media(max-width:800px) and (orientation:portrait),(max-width:600px){
+@media(max-width:932px),(max-width:1024px) and (orientation:portrait){
  .stage.skillIntro,.stage.skillIntro .entry{display:block}
  .stage.skillIntro .rows{margin-top:1.4em}
  .stage.skillIntro h1{font-size:2em}

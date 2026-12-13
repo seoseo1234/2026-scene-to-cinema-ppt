@@ -41,12 +41,13 @@ require('./compact.cjs')(data)
  // 부록: 강사 리믹스 도구를 만든 과정(나중에 선생님들이 직접 만들 때 참고)
  const flow='https://labs.google/fx/tools/flow',G=7
  const walk=(id,tag,title,lines,hint,note,key,area,focus)=>{data.slides.push([String(id),String(G),tag,title,lines.join(' '),'walk','확인하기',hint,'Flow',note]);data.steps[id]={key,tool:'Flow',url:flow,lines,hint,area,focus,caption:title.replace('~',' ')}}
- data.slides.push(['81',String(G),'부록 · 리믹스 도구','강사 리믹스는~이렇게 만들었어요','Flow의 Storyboard Studio 템플릿을 프롬프트 한 번으로 고쳐 3단계 제작 도구로 만들었습니다.','사용 환경=Chrome에서 Google 계정에 로그인한 상태로 엽니다. 다른 브라우저나 로그아웃 상태에서는 열리지 않을 수 있어요.;출발점=Flow → 도구 → 템플릿 → Storyboard Studio;고치는 방법=도구 위쪽 ‘수정’을 누르거나, 왼쪽 ‘도구’ 목록에서 내 리믹스 도구를 누른 뒤 프롬프트를 입력합니다.;바꾼 내용=한국어 화면, 씬별 화자·대사(75자), 길이 자동 추천, 인물 유지, 장면 연결','참고','다음 장에서 실제 화면으로 따라가 봅니다.','','연수 뒤 선생님들이 직접 도구를 만들어 보실 때 참고하는 부록입니다. 연수 시간에는 소개만 하고 넘어가도 됩니다.'])
+ data.slides.push(['81',String(G),'부록 · 리믹스 도구','강사 리믹스는~이렇게 만들었어요','Flow의 Storyboard Studio 템플릿을 두 번에 나눠 수정해 3단계 제작 도구로 만들었습니다.','사용 환경=Chrome에서 Google 계정에 로그인한 상태로 엽니다. 다른 브라우저나 로그아웃 상태에서는 열리지 않을 수 있어요.;출발점=Flow → 도구 → 템플릿 → Storyboard Studio;고치는 방법=도구 위쪽 ‘수정’을 누르거나, 왼쪽 ‘도구’ 목록에서 내 리믹스 도구를 누른 뒤 프롬프트를 입력합니다.;바꾼 내용=한국어 화면, 씬별 화자·대사(75자), 길이 자동 추천, 인물 유지, 장면 연결','참고','먼저 대본과 에셋을 설정하고, 다음으로 영상 생성을 연결합니다.','','연수 뒤 선생님들이 직접 도구를 만들어 보실 때 참고하는 부록입니다. 연수 시간에는 소개만 하고 넘어가도 됩니다.'])
  // 원본 Storyboard Studio에 요청해 더한 점(강사가 리믹스 때 요청한 내용 정리)
- data.slides.push(['84',String(G),'부록 · 리믹스 도구','원본보다 무엇이~좋아졌나요?','원본 Storyboard Studio를 수업용으로 고치며 요청한 내용입니다.','한국어로=화면·버튼·대본·대사가 모두 한국어;여러 명이 대화=한 씬에 대사 여러 줄, 화자는 따로 선택, 씬당 75자;길이 자동 추천=대사량에 맞춰 5·8·10초, 멈춘 화면 없이;같은 얼굴과 목소리=공식 캐릭터로 등록, 말하는 사람만 입이 움직임;에셋 보존=‘다시 생성’ 전까지 인물·배경이 그대로;자연스러운 연결=연장·장소 전환 선택, 이어붙일 영상 지정;한 씬만 수정=수정 요청을 적고 그 씬만 다시 생성;맑은 색감=노란끼 없는 자연광, 필요한 인물·배경만','제작 프롬프트','이 내용을 영어 프롬프트로 정리해 ‘수정’ 입력칸에 넣었습니다.','','원본 템플릿과 바뀐 점을 짚어 주면, 선생님들이 자기 수업에 맞게 다시 요청할 때 무엇을 바꿀 수 있는지 감을 잡습니다. 한국 인물 설정과 색감 보정은 화면에 보이지 않게 내부 규칙으로만 넣었습니다.'])
- walk(82,'부록 · 리믹스 도구','템플릿에서~Storyboard Studio 열기',['Chrome에서 Google 계정으로 로그인하고 Flow 프로젝트를 엽니다.','왼쪽 ‘도구’를 누르고 위쪽 ‘템플릿’ 탭을 고릅니다.','‘Storyboard Studio’를 눌러 엽니다.'],'처음 열면 영어 화면입니다. 다음 장에서 프롬프트로 한국어 3단계 도구로 바꿉니다.','템플릿 원본을 그대로 쓰지 않고, 열어서 수정하면 내 도구 목록에 리믹스로 저장됩니다.','templates',[300,20,1620,700],[1370,545,500,125])
- walk(83,'부록 · 리믹스 도구','‘수정’을 눌러~프롬프트 입력하기',['도구 화면 위쪽의 ‘수정’을 누릅니다.','프롬프트 입력칸에 아래 ‘제작 프롬프트’를 붙여 넣고 보냅니다.','완성되면 ‘도구’ 탭에서 화면을 확인하고 오른쪽 위 ‘완료’를 누릅니다.'],'이미 만든 도구는 왼쪽 ‘도구’ 목록에서 눌러 같은 방법으로 다시 고칠 수 있습니다.','고치고 싶은 점이 생기면 같은 자리에 한국어로 짧게 요청해도 됩니다. 예: “3단계 카드에 씬 번호를 크게 보여 줘.”','remixtool',[0,0,1920,760],[945,22,115,50])
- data.remixPrompt=fs.readFileSync('source/remix-prompt.txt','utf8').trim()
+ data.slides.push(['84',String(G),'부록 · 리믹스 도구','원본보다 무엇이~좋아졌나요?','원본 Storyboard Studio를 수업용으로 고치며 요청한 내용입니다.','한국어로=화면·버튼·대본·대사가 모두 한국어;여러 명이 대화=한 씬에 대사 여러 줄, 화자는 따로 선택, 씬당 75자;길이 자동 추천=대사량에 맞춰 5·8·10초, 멈춘 화면 없이;같은 얼굴과 목소리=공식 캐릭터로 등록, 말하는 사람만 입이 움직임;에셋 보존=‘다시 생성’ 전까지 인물·배경이 그대로;자연스러운 연결=연장·장소 전환 선택, 이어붙일 영상 지정;한 씬만 수정=수정 요청을 적고 그 씬만 다시 생성;맑은 색감=노란끼 없는 자연광, 필요한 인물·배경만','제작 프롬프트','두 요청을 같은 도구의 ‘수정’ 입력칸에 차례로 보냅니다.','','원본 템플릿과 바뀐 점을 짚어 주면, 선생님들이 자기 수업에 맞게 다시 요청할 때 무엇을 바꿀 수 있는지 감을 잡습니다. 한국 인물 설정과 색감 보정은 화면에 보이지 않게 내부 규칙으로만 넣었습니다.'])
+ walk(82,'부록 · 리믹스 도구','템플릿에서~Storyboard Studio 열기',['Chrome에서 Google 계정으로 로그인하고 Flow 프로젝트를 엽니다.','왼쪽 ‘도구’를 누르고 위쪽 ‘템플릿’ 탭을 고릅니다.','‘Storyboard Studio’를 눌러 엽니다.'],'처음 열면 영어 화면입니다. 다음 장에서 두 번에 나눠 한국어 3단계 도구로 바꿉니다.','템플릿 원본을 그대로 쓰지 않고, 열어서 수정하면 내 도구 목록에 리믹스로 저장됩니다.','templates',[300,20,1620,700],[1370,545,500,125])
+ walk(83,'부록 · 리믹스 도구','‘수정’에서 두 번 나눠 보내기',['‘수정’을 열고 ①을 복사해 붙여 넣은 뒤 전송합니다.','작업이 끝나면 ‘도구’에서 대본 입력칸과 캐릭터·배경 탭을 확인합니다.','같은 도구의 ‘수정’에 ②를 보내세요. 3단계 영상 생성 화면이 생기면 ‘완료’를 누릅니다.'],'①의 수정이 끝난 뒤 같은 도구에 ②를 보내세요.','두 요청을 합치지 않습니다. 첫 결과에서 대본과 에셋 탭을 확인하고 같은 도구에 두 번째 요청을 보냅니다. 영상 생성은 기능 확인 후에 진행합니다.','remixtool',[0,0,1920,760],[945,22,115,50])
+ data.remixPrompt=fs.readFileSync('source/remix-prompt.txt','utf8').trim().split(/\r?\n---\r?\n/)
+ if(data.remixPrompt.length!==2||data.remixPrompt.some(s=>!s.trim()))throw Error('부록 프롬프트 두 개를 확인하세요.')
  // 원문 검증은 영상 제작 전에 한다: 021에서 스크립트를 완성하면 바로 NotebookLM 원문과 대조한다(055 → 074).
  {const moved=[55,74].map(at);for(const m of moved){data.slides.splice(data.slides.indexOf(m),1);m[1]='1'}
  data.slides.splice(data.slides.indexOf(at(21))+1,0,...moved)}
@@ -93,8 +94,9 @@ data.screens.nlm=data.examples[4]
 Object.assign(data.steps[13],{key:'nlm',url:'https://notebooklm.google.com/',caption:'NotebookLM 슬라이드 예시 5번째 장'});delete data.steps[13].area;delete data.steps[13].focus
 const ids=new Set(data.slides.map(s=>+s[0]))
 for(const s of data.slides)for(const f of s)for(const [,n] of String(f).matchAll(/(\d{3})번/g))if(!ids.has(+n))throw Error('없는 슬라이드 참조: '+n+'번')
+require('./follow.cjs')(data)
 const out=template.replace('/*DATA*/',()=>JSON.stringify(data))
-  .replace('</style>',()=>read('guide.css')+read('composition.css')+read('motion.css')+'</style>')
+  .replace('</style>',()=>read('guide.css')+read('composition.css')+read('motion.css')+read('mobile.css')+'</style>')
   .replace('window.onpopstate=load;load()',()=>read('guide.js')+'\n'+read('support.js')+'\n'+read('composition.js')+'\n'+read('motion.js')+'\nwindow.onpopstate=load;load()')
   .replace(/function note\(\)\{show\('강사 메모　'\+pad\(cur\[0\]\),.*\r?\n/,'')
   .replace('studentGuide,remix}=','studentGuide,remix,examples,remixPrompt,badge}=')

@@ -1,70 +1,32 @@
-Rebuild this Storyboard tool from the ground up into a 3-step Korean video production workflow with the exact UI structure, state management, and backend rules specified below.
+현재 Storyboard Studio를 한국어 교육영상 제작 도구로 수정해 줘. 두 번에 나눠 요청할 거야. 이번에는 대본과 인물·배경을 구현하고, 영상 생성은 다음 요청에서 연결할 수 있도록 3단계 탭과 데이터만 준비해 줘.
 
-==================================================
-[GLOBAL RULES & VISUAL STYLE SYSTEM]
-==================================================
-1. Language & UI:
-   - All visible UI labels, buttons, instructions, scene breakdowns, and generated dialogues MUST be written in natural Korean (한국어).
-   - NEVER display the words "한국인" or "Korean" in any visible UI label, title, or placeholder.
-2. Hidden Korean & Color Grading System Rules (Inject into ALL Step 2 & Step 3 backend prompts):
-   - Always generate Korean people (natural Korean appearances, outfits) and Korean settings/backgrounds.
-   - Enforce a crisp, clean natural daylight white balance (5500K neutral white) with true-to-life skin tones. Strictly forbid yellow tint, warm amber filters, golden hour casts, or sepia tones.
-3. Visual Style Selector (Match Original Storyboard Dropdown):
-   - Place a global Visual Style dropdown menu at the top of Step 1.
-   - At the top of the dropdown menu, place "+ Create custom style (커스텀 스타일 만들기)", which opens a clean inline form/modal to enter a custom style title and prompt description, saving it into the dropdown list.
-   - Below a divider line, provide these exact 5 built-in presets (with "Realistic" checked/selected as the default):
-     1. `3D-Animation`
-     2. `Charcoal`
-     3. `Claymation`
-     4. `Concept-Sketch`
-     5. `Realistic` (Default selected)
-   - Automatically apply the active style (selected preset or saved custom style) consistently across both Step 2 asset generation and Step 3 video generation.
+화면과 공통 설정
+- 상단에 ‘1단계 대본 및 대사 / 2단계 캐릭터 및 배경 / 3단계 영상 생성’ 탭을 둬. 안내와 버튼, 대사는 자연스러운 한국어로 써 줘.
+- 1단계 위쪽 ‘비주얼 스타일 선택’에 Realistic을 기본으로 두고 3D-Animation, Charcoal, Claymation, Concept-Sketch를 제공해 줘. 목록 맨 위 ‘커스텀 스타일 만들기’에서 이름과 설명을 저장하게 해 줘.
+- 선택한 스타일은 인물·배경과 영상에 공통 적용해 줘. 내부 생성 지시에는 한국 인물과 배경, 중립적인 5500K 자연광, 자연스러운 피부색을 사용하고 노란색·세피아 필터를 제외해 줘. 화면에는 ‘한국인’이나 ‘Korean’ 표기를 넣지 마.
 
-==================================================
-[STEP 1: KOREAN SCRIPT, MULTI-SPEAKER DIALOGUE & PACING]
-==================================================
-1. Inputs:
-   - "대본 입력 (Script Input)": Text area for pasting a draft story/script.
-   - "씬 개수 설정 (Number of Scenes)": Number input/selector allowing the user to define the exact number of scenes.
-2. Multi-Speaker Dialogue Rows & 75-Character Hard Cap:
-   - Analyze the script and split it into the exact requested number of scenes.
-   - Allow multiple back-and-forth dialogue turns (1 to 3 lines) between different characters within a single scene (`+ 대사 줄 추가` button).
-   - For each dialogue row, separate the `화자 선택 (Speaker)` dropdown from the pure spoken Korean dialogue input box. NEVER put bracketed speaker names or appearance descriptions inside the dialogue text box.
-   - Enforce a strict maximum limit of **75 Korean characters (including spaces)** combined across all dialogue lines in a single scene. Display a live counter (`OO / 75자`) that counts ONLY the pure spoken text.
-3. AI Clip Duration Recommendation (Prevent Dead Air):
-   - Automatically analyze each scene's total spoken character count and recommend/pre-select the ideal clip duration (`5초`, `8초`, or `10초`) on both Step 1 and Step 3 cards (allowing manual override):
-     - 1–28 characters -> `5초`
-     - 29–52 characters -> `8초`
-     - 53–75 characters -> `10초`
+1단계 대본 및 대사
+- ‘대본 입력’과 ‘씬 개수 설정’을 두고 ‘대본 분석 및 씬 구성’을 누르면 지정한 개수로 나눠 줘.
+- 씬마다 제목, 장면 묘사, 화자 선택과 대사 입력칸을 구분해 줘. ‘+ 대사 줄 추가’로 1~3줄의 대화를 허용해 줘.
+- 화자명과 지문을 제외한 실제 대사만 공백 포함 씬당 총 75자로 제한하고 글자 수를 실시간 표시해 줘. 1~28자는 5초, 29~52자는 8초, 53~75자는 10초로 추천하되 직접 변경할 수 있게 해 줘.
 
-==================================================
-[STEP 2: NATIVE FLOW CHARACTERS & PERSISTENT ASSETS]
-==================================================
-1. Native Google Flow "Characters" Tab Integration:
-   - Create and register all characters directly as native Google Flow Project Characters (binding a persistent native Character ID, visual portrait, and locked voice profile in the project's Characters tab) rather than plain static images, so character faces and voices stay identical across every scene.
-2. Custom Character Creator:
-   - Provide a `+ 새 캐릭터 직접 만들기 (Create Custom Character)` button and form where users can enter `캐릭터 이름`, `외모 및 복장 설명`, and `목소리 설정`, generating and registering the character into the same persistent list.
-3. Strict State Persistence & Sequential Batch Generation:
-   - Lock all generated character and background assets in persistent state so they NEVER disappear or reset when moving to Step 3 or editing other fields. Only update an asset when the user clicks its individual `다시 생성 (Regenerate)` button.
-   - Execute "전체 이미지 에셋 일괄 생성 (Generate All Assets)" as a strict sequential queue (one asset at a time using functional state merging) and skip slots that already have a generated image so parallel race conditions never wipe out completed assets.
+2단계 캐릭터 및 배경
+- 대본에서 인물과 장소를 추출해 줘. ‘+ 새 캐릭터 직접 만들기’에서 이름·외모·복장·목소리를 설정하게 해 줘. Flow 프로젝트의 캐릭터 ID와 인물 이미지, 음성 설정을 연결해 씬마다 재사용해 줘.
+- ‘전체 이미지 에셋 일괄 생성’은 비어 있는 항목만 하나씩 순서대로 처리해 줘. 완료된 결과는 기존 목록에 합쳐 저장하고, ‘다시 생성’을 누른 항목만 바꿔 줘.
+- 탭을 이동하거나 다른 항목을 편집해도 대본, 씬별 길이, 선택한 스타일과 생성된 에셋을 유지해 줘. 아직 영상은 생성하지 마.
+---
+방금 수정한 같은 Storyboard Studio에서 이어서 작업해 줘. 1·2단계 화면, 입력값, 캐릭터 ID와 음성, 인물·배경 에셋을 유지하고 ‘3단계 영상 생성’을 연결해 줘. 기존 도구를 처음부터 다시 만들지 마.
 
-==================================================
-[STEP 3: SEAMLESS VIDEO GENERATION & CONTINUITY]
-==================================================
-1. Locked Video Parameters & In-Card Video Sync:
-   - Lock Aspect Ratio to **16:9**, Resolution to **360p**, and use each scene's selected Duration (**5s, 8s, or 10s**).
-   - Properly await async video generation jobs, bind the output video URL directly to the scene state, automatically switch status from "영상 미생성" to "생성 완료" with an embedded video player right inside the Step 3 scene card, and include a manual `상태 새로고침 (Sync Video)` button.
-2. Strict Turn-by-Turn Speaker Lip-Sync & Brisk Pacing:
-   - Bind each speaking character's native Flow Character Asset ID and visual appearance traits in the backend prompt in chronological turn order (`TURN 1: Only [Speaker A - Appearance] speaks: "[Line 1]"`, etc.).
-   - Enforce that ONLY the active speaker moves their mouth while all other visible characters remain silent with closed mouths and listen attentively.
-   - Start speech within 0.2 seconds of clip start at a clear, brisk conversational tempo so up to 75 Korean characters finish cleanly at least 0.8 seconds before the clip ends without clipping the final syllable.
-3. Selective Asset Inclusion & Spatial Auto-Correction:
-   - Include ONLY the characters and background elements relevant to that specific scene's action (do NOT force every Step 2 asset into every frame).
-   - Treat Step 2 assets as visual identity references, not rigid layout blueprints. If an asset has an illogical physical arrangement (e.g., a classroom blackboard behind seated students), automatically adjust camera angles and spatial layout to look realistic while keeping character appearances intact.
-4. Manual Source Clip Dropdown & Extend / Location Shift Modes:
-   - Provide a two-way interactive toggle (`연장 (Extend)` | `장소 전환 (Location Shift)`) on every scene card from Scene 2 onward so users can freely switch back and forth at any time:
-     - `연장 (Extend)`: Continues directly from the previous clip's final video frame, pose, and camera trajectory as a seamless take.
-     - `장소 전환 (Location Shift)`: Flows continuously as a cohesive narrative/match-cut carrying over character outfits, emotional momentum, and tone into a new background setting without a disconnected cold start.
-   - To prevent backend chain-skipping bugs, add an explicit `"이어붙일 기준 영상 (Source Video)"` dropdown on each card (from Scene 2 onward) listing `"연결 안 함"` and all previously generated scene videos (defaulting to the immediately preceding scene `N - 1`), and pass the exact selected dropdown video file into the extension input.
-5. Per-Scene Modification Prompt & Individual Regeneration:
-   - Include a `"영상 수정 요청 (선택 사항)"` text input (blank by default) and an `"이 씬 영상 다시 생성"` button on every Step 3 scene card. Clicking it regenerates ONLY that specific scene (without affecting other scenes or Step 2 assets), prioritizing the user's custom modification text alongside all existing scene rules, and updates the in-card video player upon completion.
+씬별 설정과 생성
+- 1단계의 대본과 대화 순서, 선택한 스타일과 씬별 추천 길이를 불러와. 가로 16:9, 360p로 고정하고 각 카드에서 5초·8초·10초 중 길이를 바꿀 수 있게 해 줘.
+- 2단계의 인물·장소와 색감 규칙을 이어받고, 해당 씬에 필요한 인물과 배경만 사용해 줘. 얼굴·복장과 목소리는 유지하되 가구 위치 등 어색한 공간 배치는 자연스럽게 조정해 줘.
+- 각 대사에 화자 ID와 외모를 순서대로 연결해 줘. 말하는 인물만 입을 움직이고 나머지는 조용히 듣게 해 줘. 첫 대사는 시작 후 0.2초 이내에 시작하고 마지막 음절이 끝나도록 종료 0.8초 전까지 마치게 해 줘.
+
+장면 연결
+- 두 번째 씬부터 ‘연장’과 ‘장소 전환’을 자유롭게 변경할 수 있게 해 줘. 연장은 이전 영상의 마지막 화면·자세·카메라 움직임을 잇고, 장소 전환은 인물의 옷차림과 감정, 분위기를 유지하며 새 배경으로 넘어가게 해 줘.
+- ‘이어붙일 기준 영상’에는 ‘연결 안 함’과 앞서 생성한 영상을 모두 표시해 줘. 기본값은 직전 씬이고, 사용자가 선택한 실제 영상 파일을 연결에 사용해 줘.
+
+결과와 수정
+- 전체 생성은 순서대로 진행하고, 각 영상 작업이 끝날 때마다 해당 카드에 결과 URL을 저장해 줘. ‘영상 미생성 → 생성 중 → 생성 완료’ 상태와 재생기, ‘상태 새로고침’ 버튼을 제공해 줘.
+- 카드마다 빈 ‘영상 수정 요청(선택 사항)’ 칸과 ‘이 씬 영상 다시 생성’ 버튼을 둬. 수정 요청을 우선 반영하고 해당 영상만 교체해 줘. 다른 씬과 2단계 에셋은 그대로 유지해 줘.
+- 이번에는 기능만 구현해 줘. 사용자가 생성 버튼을 누르기 전에 영상 생성 작업을 실행하지 마.

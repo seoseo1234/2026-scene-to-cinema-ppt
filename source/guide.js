@@ -36,13 +36,14 @@ return '<div class="shot">'+mark+'<img alt="'+(steps[id].caption||title(find(id)
 function sizeShot(id,root){
 let img=root.querySelector('.shot img');if(!img)return
 function fit(){let [x,y,w,h]=steps[id].area||[0,0,img.naturalWidth,img.naturalHeight],r=img.parentElement,frame=r.parentElement,fig=frame.closest("figure"),compact=fig&&fig.closest(".reverse,.journal,.spotlight,.panorama");
-if(compact)frame.style.height="";
+if(fig)frame.style.height="";
 let scale=Math.min(frame.clientWidth/w,frame.clientHeight/h);
-if(compact)frame.style.height=Math.min(frame.clientHeight,h*scale+(fig.closest(".spotlight")?40:0))+"px";
+if(frame.classList.contains('magnified')&&getComputedStyle(frame).overflow==='auto')scale*=2.5;
+if(compact||(fig&&getComputedStyle(fig).display==="flex"))frame.style.height=Math.min(frame.clientHeight,h*scale+(fig.closest(".spotlight")?40:0))+"px";
 r.style.width=w*scale+'px';r.style.height=h*scale+'px';img.style.width=img.naturalWidth*scale+'px';img.style.left=-x*scale+'px';img.style.top=-y*scale+'px'}
 img.onload=fit;if(img.naturalWidth)fit()
 }
-function zoom(id){let s=steps[id];box.dataset.shot=id;show((steps[id].caption||title(find(id))),'<div class="zoomed">'+screen(id)+'</div><p>'+s.lines.join(' ')+'</p><a class="link" target="_blank" rel="noopener noreferrer" href="'+s.url+'">'+(s.key.startsWith('seo')?'강사 리믹스 열기':'한국어 화면 출처 열기')+' ↗</a>');if(s.focus)box.querySelector('a').textContent=(s.tool||'NotebookLM')+' 열기 ↗';box.className='big';sizeShot(id,box)}
+function zoom(id){let s=steps[id];box.dataset.shot=id;show((steps[id].caption||title(find(id))),'<div class="zoomed">'+screen(id)+'</div><button class="phoneZoom" aria-pressed="false" onclick="phoneZoom(this)">더 크게 보기</button><p>'+s.lines.join(' ')+'</p><a class="link" target="_blank" rel="noopener noreferrer" href="'+s.url+'">'+(s.key.startsWith('seo')?'강사 리믹스 열기':'한국어 화면 출처 열기')+' ↗</a>');if(s.focus)box.querySelector('a').textContent=(s.tool||'NotebookLM')+' 열기 ↗';box.className='big';sizeShot(id,box)}
 window.addEventListener('resize',()=>{if(steps[cur[0]])sizeShot(cur[0],main);if(box.open&&box.dataset.shot)sizeShot(box.dataset.shot,box)})
 function enhance(id){
 let guide=steps[id],stage=$('.stage'),buttons=$('.buttons'),act=$('.actions'),label=$('.label'),pr=ids.indexOf(id)+1
@@ -92,4 +93,18 @@ function notebookView(id){
  const [x,y,a,b]=s.focus
  show(s.caption,'<div class="notebookOverview"><img class="whole" alt="Gemini Notebook 전체 화면" src="'+screens[s.key]+'"><span class="clickTarget" style="left:'+100*x/w+'%;top:'+100*y/h+'%;width:'+100*a/w+'%;height:'+100*b/h+'%"></span></div>')
  box.className='big'
+}
+
+function phoneZoom(el){
+ const frame=box.querySelector('.zoomed')
+ const large=frame.classList.toggle('magnified')
+ el.setAttribute('aria-pressed',String(large))
+ el.textContent=large?'화면에 맞추기':'더 크게 보기'
+ sizeShot(box.dataset.shot,box)
+ if(large){
+ const marker=frame.querySelector('.clickTarget')||frame.querySelector('.shot')
+ const r=marker.getBoundingClientRect(),v=frame.getBoundingClientRect()
+ frame.scrollLeft+=r.left-v.left+(r.width-v.width)/2
+ frame.scrollTop+=r.top-v.top+(r.height-v.height)/2
+ }
 }

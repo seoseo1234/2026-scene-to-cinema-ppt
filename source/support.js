@@ -1,9 +1,10 @@
 const personal={},accepted={},draftKeys={}
+const pageOf=id=>S.indexOf(find(id))+1
 function note(){
-show('강사 메모　'+pad(cur[0])+'　'+title(cur),'<p>'+cur[9]+'</p><p class="guideTo">다음 화면　'+(S[idx+1]?pad(S[idx+1][0])+'　'+title(S[idx+1]):'마지막 화면')+'</p>'+button('전체 강사 메모 저장','saveNotes()','gold'))
+show('강사 메모　'+(idx+1)+'　'+title(cur),'<p>'+cur[9]+'</p><p class="guideTo">다음 화면　'+(S[idx+1]?(idx+2)+'　'+title(S[idx+1]):'마지막 화면')+'</p>'+button('전체 강사 메모 저장','saveNotes()','gold'))
 }
 function saveNotes(){
-save('강사 진행 메모','상상을 장면으로, 장면을 영화로\n\n숫자는 슬라이드 주소입니다. 아래 순서대로 진행하세요.\n058번에서 본 수업을 마치고 이후 자료는 필요할 때만 사용합니다.\n\n'+S.map((s,i)=>(i===0||S[i-1][1]!==s[1]?'\n'+groups[+s[1]]+'\n\n':'')+pad(s[0])+'　'+title(s)+'\n'+s[9]).join('\n\n'))
+save('강사 진행 메모','상상을 장면으로, 장면을 영화로\n\n목차와 같은 번호 순서로 진행하세요.\n'+pageOf(58)+'번에서 본 수업을 마치고 이후 자료는 필요할 때만 사용합니다.\n\n'+S.map((s,i)=>(i===0||S[i-1][1]!==s[1]?'\n'+groups[+s[1]]+'\n\n':'')+(i+1)+'　'+title(s)+'\n'+s[9]).join('\n\n'))
 }
 let custom=false
 // Gemini가 만든 스킬 초안에 필요한 규칙이 빠졌을 때 같은 대화에 보내는 문장
@@ -49,14 +50,17 @@ show('스크립트 검증 기록 작성하기','<p>NotebookLM 판정을 보고 �
 $('#record').onsubmit=e=>{e.preventDefault();save('검증기록',Array.from(e.target.querySelectorAll('label')).map(l=>l.firstChild.textContent+'　'+l.lastElementChild.value).join('\n'))}
 }
 const helpSets=[
-[[69,1,75,76,77,78,79,80],'슬라이드 번호와 진행 순서가 달라요','슬라이드 번호는 강사가 불러 주는 주소입니다. 다음 장은 오른쪽 화살표로 넘기세요. 교안을 다시 찾으려면 브라우저에서 제목이 ‘상상을 장면으로’인 탭을 선택하세요.',7,'1차시 시작'],
+[[69,1,75,76,77,78,79,80],'원하는 슬라이드를 어떻게 찾나요?','메뉴에서 차시를 열고 화면 하단과 같은 번호를 찾으세요. 번호로 찾기에 숫자를 입력해도 됩니다.',7,'1차시 시작'],
 [[7,8,9,10,11],'슬라이드가 아직 생성 중이에요','생성을 한 번 시작했다면 바로 유튜브에서 참고 영상을 찾으세요. 스킬을 저장한 후 다시 돌아옵니다.',14,'유튜브 참고 영상 찾기'],
 [[12,13],'이미지 파일이 없어요','선택한 한 장을 크게 열고 캡처합니다. Windows에서는 캡처 알림을 누른 뒤 Ctrl + S로 저장할 폴더를 고르세요.',13,'한 컷 저장'],
-[[16],'스킬을 언제 다시 쓰나요?','다른 수업의 슬라이드로 같은 연출을 쓰고 싶을 때 새 대화에서 저장한 스킬을 선택하세요. 지금은 프롬프트1 답변을 세 칸에 옮겨 저장할 차례입니다.',17,'스킬 만들기'],
-[[14,15,17],'영상이 분석되지 않아요','직접 영상을 보며 카메라 높이와 거리, 움직임, 분위기와 말투를 적고 같은 대화로 보내세요. Gemini가 쓴 지침만 스킬에 저장합니다.',14,'참고 영상 찾기'],
+[[16],'스킬을 언제 다시 쓰나요?','다른 수업의 슬라이드로 같은 연출을 쓰고 싶을 때 새 대화에서 저장한 스킬을 선택하세요. 지금은 ‘Gemini로 만들기’에서 스킬을 만들 차례입니다.',17,'스킬 만들기'],
+[[14,15,17],'영상이 분석되지 않아요','직접 영상을 보며 카메라 높이와 거리, 움직임, 분위기와 말투를 적고 같은 대화로 보내세요. 같은 대화에서 스킬 작성을 마치세요.',14,'참고 영상 찾기'],
+[[18],'저장한 스킬이 보이지 않아요','스킬을 만든 Google 계정으로 로그인했는지 확인하세요. 만들던 대화를 다시 열어 저장을 마친 뒤 새 채팅에서 @를 입력하세요.',17,'스킬 메뉴 찾기'],
+[[51,85],'출처가 틀리거나 읽기 어려워요','수정 전 영상을 열고 텍스트 상자로 직접 입력하세요. 마지막 두 초를 재생하며 배지와 겹치지 않는지 봅니다.',85,'출처 직접 넣기'],
+[[55,74],'원문과 다른 장면이 있어요','수정 요청문에 장면 번호와 원문 근거를 넣고 대본을 만든 Gemini 대화에 보내세요. 수정된 전체 대본은 프롬프트4로 다시 대조하세요.',74,'대본 수정하기'],
 [[19,20,21,22],'스킬이 보이지 않아요','입력칸에 / 또는 @를 입력하세요. 스킬을 사용할 수 없다면 저장해 둔 지침을 이미지와 함께 넣고 프롬프트2를 이어 붙인 뒤 전송하세요.',19,'이미지 첨부'],
-[[28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,73],'리믹스 도구가 열리지 않거나 생성이 멈췄어요','공유 링크 오류는 063번을 확인하세요. 열렸다면 1단계에 장면이 있는지, 2단계에 인물과 배경이 있는지 확인합니다. 생성 중에는 버튼을 반복해서 누르지 마세요.',63,'접속 오류 해결'],
-[[64,65,66,67,68,63],'일반 Flow에서는 어떻게 이어 가나요?','한 번에 한 장면씩 만듭니다. 첫 번째는 066번에서 복사하고 나머지는 067번에서 따로 복사하세요. 파일은 장면 순서대로 저장합니다.',67,'장면별 설명 열기'],
+[[28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,73],'리믹스 도구가 열리지 않거나 생성이 멈췄어요','공유 링크 오류는 '+pageOf(63)+'번을 확인하세요. 열렸다면 1단계에 장면이 있는지, 2단계에 인물과 배경이 있는지 확인합니다. 생성 중에는 버튼을 반복해서 누르지 마세요.',63,'접속 오류 해결'],
+[[64,65,66,67,68,63],'일반 Flow에서는 어떻게 이어 가나요?','한 번에 한 장면씩 만듭니다. 첫 번째는 '+pageOf(66)+'번에서 복사하고 나머지는 '+pageOf(67)+'번에서 따로 복사하세요. 파일은 장면 순서대로 저장합니다.',67,'장면별 설명 열기'],
 [[44,45,46,47,48,49,50,51,52,53],'음악 메뉴가 보이지 않아요','사용 권한이 있는 음원이 있으면 업로드로 넣으세요. 없으면 대사를 유지한 채 엔딩부터 만드세요. 원본 영상은 별도로 보관하세요.',50,'엔딩부터 만들기'],
 [[54,55,56,74,58,57],'영상 파일을 첨부할 수 없어요','시간과 대사, 화면 속 행동을 메모해 원문과 함께 보냅니다. 실제로 보지 못한 화면은 교사가 재생해 확인하세요. 수정했다면 최종본 링크를 다시 확인하세요.',74,'검증 기록 작성']]
 function help(){
@@ -110,7 +114,14 @@ function exampleLinks(id){if(id!==11&&id!==13)return;const cap=$('.stage figcapt
 function support(id){
 layout(id)
 if(id>=7&&id<=22)lessonOne(id)
-if(id===81||id===83||id===84){const bx=$('.buttons');if(bx)bx.innerHTML=copyBtn('제작 프롬프트 복사','remixPrompt')+button('전체 보기','remixPromptView()','link');const l=$('.label');if(l)l.textContent='제작 프롬프트'}
+if([81,83,84].includes(id)){
+ const strip=$('.panel')
+ strip.classList.remove('note-strip')
+ strip.classList.add('prompt-strip','remixPair')
+ $('.label').textContent='Flow 수정'
+ $('.panel p').textContent='①이 끝나면 같은 도구에 ②를 보내세요.'
+ $('.buttons').innerHTML=copyBtn('① 대본·에셋 복사','remixPrompt[0]')+copyBtn('② 영상 생성 복사','remixPrompt[1]')+button('내용 보기','remixPromptView()','link')
+}
 let buttons=$('.buttons')
 $('.actions').insertAdjacentHTML('afterbegin',button('도움말','help()','link'))
 if(id===1)buttons.innerHTML=button('연수 시작','go(75)','gold')
@@ -119,7 +130,10 @@ for(const [n,next,label] of [[75,76,'다음'],[76,77,'다음'],[77,78,'다음'],
 if(id===80){$('.stage').insertAdjacentHTML('beforeend','<figure class="trailer"><button class="poster" onclick="playTrailer(this)" aria-label="라파엘 메인 예고편 재생" style="background-image:url(https://i.ytimg.com/vi/'+trailer+'/maxresdefault.jpg)"><span>▶</span></button><figcaption><span>출처　Mateo AI Studio 공식 채널</span><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v='+trailer+'">YouTube에서 보기 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.hankookilbo.com/news/article/A2026111016360000753">근거: 한국일보 2026.11.16 ↗</a></figcaption></figure>');buttons.innerHTML=button('연수 시작','go(7)','gold')}
 if(id===69){wifiForm();$('.stage .desc')?.remove()}
 if(id===73)buttons.innerHTML=button('편집 시작','go(44)','gold')
-if(id===74)buttons.innerHTML=button('검증 기록 작성','record()','gold')
+if(id===74)buttons.innerHTML=button('수정 요청문','fixScene()','selected')+button('검증 기록 작성','record()','gold')
+if(id===29)$('.actions').insertAdjacentHTML('afterbegin',button('복사 범위 보기','copyRange()','link'))
+if(id===85)buttons.innerHTML=button('출처 문구 복사','sourceLine()','gold')+button('내보내기로','go(53)','link')
+if(id===51)$('.actions').insertAdjacentHTML('afterbegin',button('출처 직접 넣기','go(85)','link'))
 if(id===54)buttons.innerHTML=button('원문 등록 안내','go(9)','link')
 if(id===59||ids.slice(1).includes(id))$('.actions').insertAdjacentHTML('afterbegin',button('내 수업','setting()','link'))
 
@@ -157,7 +171,10 @@ let a=$('#box textarea');a.value=savedScript;a.oninput=()=>{savedScript=a.value;
 function saveScriptFile(){if(savedScript.trim())save('Flow_스크립트',savedScript)}
 
 function remixShift(){show('장면 전환 방식과 영상 수정 요청',markedCapture('seo9','장면 전환 방식과 영상 수정 요청',[435,612,1335,170,1920,905]));box.className='big'}
-function remixPromptView(){show('리믹스 도구 제작 프롬프트','<p>Storyboard Studio 템플릿의 ‘수정’ 입력칸에 그대로 붙여 넣은 프롬프트입니다.</p><textarea readonly aria-label="제작 프롬프트"></textarea><div class="row">'+copyBtn('프롬프트 복사','remixPrompt')+'</div>');$('#box textarea').value=remixPrompt}
+function remixPromptView(i=0){
+ show('Flow 수정 요청 '+(i+1)+' / 2','<div class="row">'+['① 대본·에셋','② 영상 생성'].map((t,n)=>button(t,'remixPromptView('+n+')',n===i?'selected':'')).join('')+'</div><p>'+(i?'①의 수정이 끝난 같은 도구에서 보내세요. 기존 대본과 인물 설정을 유지하면서 영상 생성을 연결합니다.':'Storyboard Studio의 수정 입력칸에 보내세요. 대본 입력칸과 캐릭터·배경 탭이 만들어지면 ②로 넘어갑니다.')+'</p><textarea readonly aria-label="수정 요청 내용"></textarea>'+copyBtn((i?'②':'①')+' 복사','remixPrompt['+i+']'))
+ $('#box textarea').value=remixPrompt[i]
+}
 function lessonOne(id){
  const st=$('.stage'),strip=$('.panel')
  if([7,14,22].includes(id))strip.hidden=true
@@ -202,3 +219,22 @@ function vidsEdit(){show('AI로 장면 고치기 (Vids 동영상 수정)','<p>�
 function vidsStart(){show('Vids 처음 접속하기','<p>① Google에서 ‘구글 비즈’를 검색해 docs.google.com의 ‘Google Vids’를 엽니다. 위쪽 ‘Vids ↗’ 링크를 눌러도 됩니다.</p>'+markedCapture('vids-search','Google Vids 검색 결과',[18,455,410,92,860,800])+'<p>② 시작 화면에서 ‘가로 모드’를 확인하고 ‘업로드’로 저장한 영상을 엽니다.</p>'+markedCapture('vids-start','Vids 시작 화면',[390,0,150,50,1245,660]));box.className='big'}
 function badgeDone(){show('배지를 넣은 모습',markedCapture('vids-badge','오른쪽 아래 배지와 끝까지 늘린 배지 줄',[860,468,176,66,1400,885]));box.className='big'}
 function vidsSegment(){show('마지막 10초 구간 고르기','<p>‘동영상 추가’를 누르면 열리는 창에서 파란 틀을 맨 끝으로 옮긴 뒤 ‘선택’을 누릅니다.</p>'+markedCapture('vids-segment','10초 구간 선택',[377,703,325,93,1919,899]));box.className='big'}
+
+function fixScene(){
+ show('원문에 맞게 대본 수정하기','<p>아래 두 칸을 채운 뒤 요청문을 복사해 대본을 만든 Gemini 대화에 붙여 넣으세요.</p><label>고칠 장면<input id="repairScene" placeholder="예) 장면 2"></label><label>원문 근거와 고칠 점<textarea id="repairReason" style="height:6em" placeholder="원문 문장과 잘못된 내용을 적으세요. 근거가 없으면 삭제할 내용을 적으세요."></textarea></label><p id="repairPreview" style="white-space:pre-wrap"></p>'+copyBtn('수정 요청문 복사','document.getElementById(&quot;repairPreview&quot;).textContent')+button('다시 검증하기','go(55)','link'))
+ const scene=$('#repairScene'),reason=$('#repairReason'),preview=$('#repairPreview')
+ function fill(){
+ preview.textContent='앞서 만든 대본에서 '+(scene.value.trim()||'[장면 번호]')+'만 수정해 줘.\n원문 근거와 고칠 점: '+(reason.value.trim()||'[원문과 다른 부분]')+'\n원문에 없는 주장은 빼고, 수정한 장면의 영어 묘사와 한글 번역, 한국어 대사가 서로 일치하게 해 줘. 나머지 장면과 순서, 연출 방식은 유지해 줘. 설명 없이 수정된 전체 대본을 기존 형식으로 다시 써 줘.'
+ box.querySelector('.gold').disabled=!scene.value.trim()||!reason.value.trim()
+ }
+ scene.oninput=reason.oninput=fill;fill()
+}
+function copyRange(){
+ show('장면마다 여기까지 복사하세요','<p>장면 번호부터 영어 묘사 끝까지 선택하세요. 따옴표 안의 한국어 대사도 함께 복사합니다.</p><section class="rangeKeep"><b>Flow에 붙여 넣을 부분</b><p>장면 1 (8초)<br>Minjun points at the laptop and asks, “이 답을 그대로 써도 될까?”</p></section><section class="rangeSkip"><b>읽기용 · 복사하지 않음</b><p>[한글 번역] 민준이 노트북을 가리키며 묻는다. “이 답을 그대로 써도 될까?”<br>출처: 자료명과 쪽수</p></section><p>다음 장면도 같은 방식으로 이어 붙이세요. 마지막에 장면 수를 확인합니다.</p>')
+}
+function sourceLine(){
+ show('출처 문구 만들기','<p>검증할 때 기록한 내용으로 바꿔 주세요. 복사한 문구를 Vids 텍스트 상자에 붙여 넣으세요.</p><label>자료명<input id="refTitle" value="AI·에듀테크 공교육 도입 및 활용 가이드라인(학생용)"></label><label>발행 기관<input id="refOrg" value="서울특별시교육청"></label><label>발행 연도<input id="refYear" placeholder="원문에 적힌 발행 연도"></label><p id="refLine"></p>'+copyBtn('출처 복사','document.getElementById(&quot;refLine&quot;).textContent'))
+ const fields=[...box.querySelectorAll('input')]
+ function fill(){const parts=fields.map(f=>f.value.trim());$('#refLine').textContent='출처: '+parts.join(' · ');box.querySelector('.gold').disabled=parts.some(t=>!t)}
+ fields.forEach(f=>f.oninput=fill);fill()
+}

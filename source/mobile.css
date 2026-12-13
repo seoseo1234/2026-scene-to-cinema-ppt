@@ -1,0 +1,92 @@
+/* White in the navigation wordmark blends into the sidebar. Badge imagery stays untouched. */
+aside .eduLogo{mix-blend-mode:multiply}
+.remixPair .buttons{display:flex;gap:.45em;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.remixPair .buttons .gold{font-size:.93em;white-space:nowrap;padding:.65em .9em}
+.remixPair .buttons .link{font-size:.91em}
+.remixPair .buttons .gold:nth-child(2){background:#13579e;color:white}
+@media(max-width:932px),(max-width:1024px) and (orientation:portrait){
+ body{font-size:16px;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+ body:has(#app.open){overflow:hidden}
+ main,.present main{width:min(100%,730px);margin:auto;min-height:100dvh;display:flex;flex-direction:column;padding:10px clamp(14px,4vw,28px) 0}
+ main>*{width:100%;min-width:0}
+ main header{gap:4px;align-items:center;flex-wrap:wrap}
+ header .mobile,aside .mobile,dialog .close{min-width:44px;min-height:44px;padding:5px 10px;background:#eff6fb}
+ header .mobile{font-size:1.23em}
+ header .tag{white-space:normal;max-width:calc(100% - 52px);font-size:.86em}
+ header .actions{margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0;font-size:.87em}
+ header .actions button,header .actions a{padding:.45em .6em;min-height:40px;display:inline-flex;align-items:center}
+ header .actions a{background:#eaf5ff;border-radius:.6em}
+ main .stage{padding:1.3em 0;flex:none}
+ main .stage.full .rows{font-size:1em}
+ .stage.full .entry,.stage.full .entry:last-child{padding:1em}
+ main .stage h1,main .stage.full h1,.present main .stage h1{font-size:clamp(26px,7.6vw,36px)!important;line-height:1.27}
+ .stage .desc,.present .stage .desc{margin:1em 0;font-size:1.04em}
+ .stage .speaker{padding:.85em;gap:.7em}
+ .stage.lesson ol{font-size:1em;margin-top:1em}
+ .stage.lesson li{padding-left:2em}
+ .stage.lesson .step-hint{margin:.95em 0 0}
+ .stage.lesson figure{display:flex;flex-direction:column;height:auto;margin:1em auto 0}
+ .stage.lesson figure .photo{width:100%;height:min(60vw,380px);flex:none}
+ .stage .art.still,.stage .art{max-width:100%}
+ .stage .photo img{touch-action:pinch-zoom pan-y}
+ .stage figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;font-size:.87em;white-space:normal}
+ .stage figcaption button,.stage figcaption a{min-height:40px;display:inline-flex;align-items:center;padding:.4em .65em}
+ .panel:not([hidden]){display:block;max-height:none;margin-bottom:1em}
+ .panel .buttons,.panel.remixPair .buttons{display:flex;align-items:center;flex-direction:row;flex-wrap:wrap;gap:.5em;justify-content:flex-start;margin-top:.65em}
+ .panel .buttons button,.panel .buttons a,.pick button,.grid>a,.grid>button,.guideDownload button,.skillPath button,dialog button,dialog a.link{min-height:44px}
+ .panel .buttons .gold,.panel .buttons .link{font-size:.94em}
+ .panel .buttons .gold{flex:1 1 auto}
+ .panel.remixPair .buttons .gold{flex:1 1 100%}
+ .panel .preview .src{font-size:.92em;max-height:8.8em;white-space:pre-wrap;overflow-wrap:anywhere}
+ .stage.wide .grid{grid-template-columns:minmax(0,1fr)}
+ .stage .pick{min-width:0}
+ .stage .pick button{white-space:normal}
+ main>footer{position:sticky;bottom:0;z-index:5;margin-top:auto;display:flex;align-items:center;justify-content:space-between;background:white;padding:7px 0 max(7px,env(safe-area-inset-bottom));border-top:1px solid #d7e4ef;font-size:.86em;flex-wrap:nowrap}
+ footer button{min-height:44px;padding:.4em .6em}
+ footer .row{gap:.25em;white-space:nowrap}
+ footer .row:nth-child(2){flex:1;justify-content:space-between}
+ footer .row:nth-child(2) button{background:#eaf5ff;color:#065490;font-weight:800}
+ footer .row:nth-child(2) button:last-child{background:#0955ad;color:white}
+ #app.open aside{width:min(88vw,355px);padding:8px 12px max(8px,env(safe-area-inset-bottom));box-shadow:0 0 0 100vmax #08233e66;overflow:auto}
+ #app.open aside .brand{margin:.4em 0 .7em}
+ #app.open .sidefoot{display:flex;justify-content:space-between;font-size:.9em}
+ #app.open nav{display:block;overflow-y:auto;min-height:9em;overscroll-behavior:contain}
+ #app.open nav .children{overflow:visible}
+ #app.open nav .group>button,#app.open nav .child{min-height:44px;white-space:normal;padding:8px 10px;font-size:.96em}
+ #app.open nav .child{font-size:.93em}
+ #app.open nav .child span{overflow:visible}
+ #app.open nav .group:has(.children){min-height:0;display:block}
+ #app.open nav .navBottom{min-height:auto}
+ #app.open .eduLogo{width:130px}
+ dialog,dialog.big{width:96vw;max-width:96vw;max-height:92dvh;padding:16px;border-radius:15px;overscroll-behavior:contain}
+ dialog h2{font-size:1.2em}
+ dialog .row{gap:.35em;flex-wrap:wrap}
+ dialog textarea,input,select{font-size:16px}
+ dialog .zoomed{height:min(65vw,65dvh)}
+ .msg{bottom:calc(74px + env(safe-area-inset-bottom));width:max-content;max-width:90vw}
+}
+@media(max-width:390px){
+ footer>.row:first-child{display:none}
+ .stage.remixGain .rows{grid-template-columns:1fr!important}
+}
+@media(max-height:520px) and (max-width:932px){
+ #app.open aside .brand,#app.open .sidefoot,#app.open .eduLogo{display:none}
+ main>footer{padding-block:3px}
+}
+
+.phoneZoom{display:none}
+@media(max-width:932px),(max-width:1024px) and (orientation:portrait){
+ dialog .phoneZoom{display:block;margin:.6em auto;background:#eaf5ff;color:#0a5189}
+ dialog .zoomed.magnified{overflow:auto;justify-content:safe center;align-items:safe center;overscroll-behavior:contain;cursor:grab}
+ html{scroll-padding-bottom:78px}
+ footer .row strong{font-size:.95em}
+}
+
+.rangeKeep,.rangeSkip{padding:1em;border-radius:.65em;line-height:1.55;margin-bottom:.7em}
+.rangeKeep{background:#e5f7f1;color:#085b49;border-left:4px solid #16966b}
+.rangeSkip{background:#f1f3f6;color:#435465}
+.rangeKeep p,.rangeSkip p{margin:.4em 0 0}
+#repairPreview,#refLine{padding:1em;background:#f2f6fa;border-radius:.6em}
+dialog label input,dialog label textarea{margin:.35em 0 .7em}
+
+@media (min-width:933px) and (orientation:landscape),(min-width:1025px){nav .group:has(.child:nth-child(14)) .child{padding-block:0;line-height:1.2}}
