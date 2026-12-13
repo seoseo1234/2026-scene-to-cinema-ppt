@@ -1,6 +1,6 @@
 // 따라하기 장(steps.txt)을 본 슬라이드 뒤에 끼워 넣고, 화면 캡처와 함께 템플릿에 담는다.
 const fs=require('fs'),read=f=>fs.readFileSync('source/'+f,'utf8')
-const remix='https://flow.google.com/shared/tool/5ecee390-9031-416a-a65f-662950c9d429'
+const remix='https://flow.google.com/shared/tool/c8c661d0-a538-41a8-b5bc-41f738bd35ef'
 const urls=require('./ko.json'),web={web1:'https://gemini.google.com/app?hl=ko',web2:'https://labs.google/fx/tools/flow',web3:'https://notebooklm.google.com/',remix}
 // steps.txt 열: 앞 슬라이드|번호|태그|제목|1단계|2단계|3단계|도움말|도구|화면 키|확대 영역(x,y,w,h)
 module.exports=(data,template)=>{
@@ -37,12 +37,13 @@ require('./compact.cjs')(data)
  data.slides.splice(data.slides.indexOf(at(22)),1);data.merge[22]=29
  // 019는 새 대화 화면 캡처(계정 이름·브라우저 탭 제외)로 바꾸고 ＋ 버튼을 표시한다.
  // 강사 리믹스는 Chrome + Google 로그인 상태에서 연다.
- data.steps[29].lines[0]='Chrome에서 Google 계정에 로그인한 상태로 상단의 ‘강사 리믹스’를 열고 ‘1단계: 대본 & 씬 분할’을 선택합니다.';at(29)[4]=data.steps[29].lines.join(' ')
  Object.assign(data.steps[63],{lines:['Chrome에서 Google 계정에 로그인한 뒤 오른쪽 위 ‘강사 리믹스’를 누릅니다.','열리면 029번으로 이동해 대본을 붙여 넣습니다.','아래와 같은 오류가 뜨면 로그인 상태를 확인하고 링크를 다시 여세요.']});at(63)[4]=data.steps[63].lines.join(' ')
  // 부록: 강사 리믹스 도구를 만든 과정(나중에 선생님들이 직접 만들 때 참고)
  const flow='https://labs.google/fx/tools/flow',G=7
  const walk=(id,tag,title,lines,hint,note,key,area,focus)=>{data.slides.push([String(id),String(G),tag,title,lines.join(' '),'walk','확인하기',hint,'Flow',note]);data.steps[id]={key,tool:'Flow',url:flow,lines,hint,area,focus,caption:title.replace('~',' ')}}
  data.slides.push(['81',String(G),'부록 · 리믹스 도구','강사 리믹스는~이렇게 만들었어요','Flow의 Storyboard Studio 템플릿을 프롬프트 한 번으로 고쳐 3단계 제작 도구로 만들었습니다.','사용 환경=Chrome에서 Google 계정에 로그인한 상태로 엽니다. 다른 브라우저나 로그아웃 상태에서는 열리지 않을 수 있어요.;출발점=Flow → 도구 → 템플릿 → Storyboard Studio;고치는 방법=도구 위쪽 ‘수정’을 누르거나, 왼쪽 ‘도구’ 목록에서 내 리믹스 도구를 누른 뒤 프롬프트를 입력합니다.;바꾼 내용=한국어 화면, 씬별 화자·대사(75자), 길이 자동 추천, 인물 유지, 장면 연결','참고','다음 장에서 실제 화면으로 따라가 봅니다.','','연수 뒤 선생님들이 직접 도구를 만들어 보실 때 참고하는 부록입니다. 연수 시간에는 소개만 하고 넘어가도 됩니다.'])
+ // 원본 Storyboard Studio에 요청해 더한 점(강사가 리믹스 때 요청한 내용 정리)
+ data.slides.push(['84',String(G),'부록 · 리믹스 도구','원본보다 무엇이~좋아졌나요?','원본 Storyboard Studio를 수업용으로 고치며 요청한 내용입니다.','한국어로=화면·버튼·대본·대사가 모두 한국어;여러 명이 대화=한 씬에 대사 여러 줄, 화자는 따로 선택, 씬당 75자;길이 자동 추천=대사량에 맞춰 5·8·10초, 멈춘 화면 없이;같은 얼굴과 목소리=공식 캐릭터로 등록, 말하는 사람만 입이 움직임;에셋 보존=‘다시 생성’ 전까지 인물·배경이 그대로;자연스러운 연결=연장·장소 전환 선택, 이어붙일 영상 지정;한 씬만 수정=수정 요청을 적고 그 씬만 다시 생성;맑은 색감=노란끼 없는 자연광, 필요한 인물·배경만','제작 프롬프트','이 내용을 영어 프롬프트로 정리해 ‘수정’ 입력칸에 넣었습니다.','','원본 템플릿과 바뀐 점을 짚어 주면, 선생님들이 자기 수업에 맞게 다시 요청할 때 무엇을 바꿀 수 있는지 감을 잡습니다. 한국 인물 설정과 색감 보정은 화면에 보이지 않게 내부 규칙으로만 넣었습니다.'])
  walk(82,'부록 · 리믹스 도구','템플릿에서~Storyboard Studio 열기',['Chrome에서 Google 계정으로 로그인하고 Flow 프로젝트를 엽니다.','왼쪽 ‘도구’를 누르고 위쪽 ‘템플릿’ 탭을 고릅니다.','‘Storyboard Studio’를 눌러 엽니다.'],'처음 열면 영어 화면입니다. 다음 장에서 프롬프트로 한국어 3단계 도구로 바꿉니다.','템플릿 원본을 그대로 쓰지 않고, 열어서 수정하면 내 도구 목록에 리믹스로 저장됩니다.','templates',[300,20,1620,700],[1370,545,500,125])
  walk(83,'부록 · 리믹스 도구','‘수정’을 눌러~프롬프트 입력하기',['도구 화면 위쪽의 ‘수정’을 누릅니다.','프롬프트 입력칸에 아래 ‘제작 프롬프트’를 붙여 넣고 보냅니다.','완성되면 ‘도구’ 탭에서 화면을 확인하고 오른쪽 위 ‘완료’를 누릅니다.'],'이미 만든 도구는 왼쪽 ‘도구’ 목록에서 눌러 같은 방법으로 다시 고칠 수 있습니다.','고치고 싶은 점이 생기면 같은 자리에 한국어로 짧게 요청해도 됩니다. 예: “3단계 카드에 씬 번호를 크게 보여 줘.”','remixtool',[0,0,1920,760],[945,22,115,50])
  data.remixPrompt=fs.readFileSync('source/remix-prompt.txt','utf8').trim()
@@ -58,6 +59,27 @@ require('./compact.cjs')(data)
  {const lines=['019에서 이미지와 flow-storyboard를 넣어 둔 입력칸을 그대로 씁니다.','아래 프롬프트2 한 줄을 직접 입력하거나 붙여 넣습니다.','이미지, 스킬, 한 줄 요청이 모두 보이면 전송합니다.']
  data.steps[21]={key:'request',tool:'Gemini',url:'https://gemini.google.com/app?hl=ko',lines,hint:at(21)[7],area:[0,0,900,360],focus:[55,170,690,90],caption:'이미지·스킬·한 줄 요청을 함께 보내기'}
  Object.assign(at(21),{4:lines.join(' '),5:'walk'})}
+ // 새 강사 리믹스(1단계 대본 및 대사 → 2단계 캐릭터 및 배경 → 3단계 영상 생성) 캡처로 2차시 따라 하기를 바꾼다.
+ for(const k of ['seo5','seo7','seo9'])data.screens[k]='data:image/png;base64,'+fs.readFileSync('source/screens/'+k+'.png').toString('base64')
+ const remixStep=(id,lines,hint,key,area,focus)=>{Object.assign(data.steps[id],{lines,hint,key,area,focus});Object.assign(at(id),{4:lines.join(' '),7:hint})}
+ remixStep(29,['Chrome에서 Google 계정에 로그인한 상태로 상단의 ‘강사 리믹스’를 열고 ‘1단계: 대본 및 대사’를 누릅니다.','‘비주얼 스타일 선택’은 Realistic 그대로 두거나 우리 반에 맞는 스타일로 바꿉니다.','1차시 Gemini 답변에서 장면 1부터 마지막 장면까지 복사해 ‘대본 입력’에 붙여 넣습니다.'],'출처 줄은 빼고 붙여 넣으세요. 대본이 없다면 아래 예시 대본을 복사해 연습하세요.','seo4',[400,90,1400,450],[425,340,1350,200])
+ remixStep(30,['‘대본 입력’ 아래 ‘씬 개수 설정’에 내 대본의 장면 수를 입력합니다. 예시 대본은 4입니다.','오른쪽 ‘대본 분석 및 씬 구성’을 누릅니다.','아래 ‘씬별 대사 및 길이 구성’에 씬 카드가 생기면 다음 장으로 넘어갑니다.'],'씬 개수는 대본의 장면 번호 개수와 같게 맞추세요.','seo4',[400,540,1400,220],[1520,585,250,60])
+ remixStep(32,['씬 카드마다 제목, 장면 묘사, 화자와 대사를 대본과 비교합니다.','대사 칸에는 말할 문장만 두고, 다른 인물이 말하면 ‘+ 대사 줄 추가’로 줄을 나눕니다.','오른쪽 글자 수(최대 75자)와 추천 길이(5·8·10초)를 확인하고 ‘2단계로 이동’을 누릅니다.'],'글자 수가 75자를 넘으면 대사를 줄이세요. 길이는 추천값 대신 직접 골라도 됩니다.','seo5',[400,110,1400,600],[1540,195,230,55])
+ remixStep(35,['‘2단계: 캐릭터 및 배경’에서 적용 스타일이 맞는지 확인합니다.','오른쪽 ‘전체 이미지 에셋 일괄 생성’을 한 번 누릅니다.','대본에 나오는 인물과 배경 장소 이미지가 모두 만들어질 때까지 기다립니다.'],'생성된 에셋은 자동 보관됩니다. 생성 중에는 버튼을 반복해서 누르지 마세요.','seo6',[400,100,1400,800],[1515,125,260,55])
+ remixStep(37,['인물이 빠졌을 때만 위쪽 ‘+ 새 캐릭터 직접 만들기’를 누릅니다.','마음에 들지 않는 인물이나 배경은 그 카드의 ‘다시 생성’만 누릅니다.','아래 ‘3단계: 영상 생성으로 이동’을 누릅니다.'],'다른 카드는 그대로 남습니다. 필요한 인물과 장소가 모두 있으면 바로 3단계로 넘어가세요.','seo7',[400,170,1400,700],[1505,798,290,62])
+ Object.assign(data.steps[38],{area:[400,190,1400,110],lines:['위쪽 ‘3단계: 영상 생성’을 누릅니다.','화면 비율 16:9, 해상도 360p, 스타일을 확인합니다.','씬마다 고른 길이(5·8·10초)를 더해 전체 길이를 가늠합니다.']})
+ remixStep(40,['‘3단계: 영상 생성’에서 화면 비율 16:9, 해상도 360p, 스타일을 확인합니다.','씬마다 길이(5·8·10초)를 확인하고 영상이 만들어질 때까지 기다립니다.','오래 멈춰 있으면 ‘상태 새로고침’을 누르고, 영상이 나오면 첫 장면부터 재생해 봅니다.'],'남은 크레딧을 먼저 확인하세요. 생성 중에는 같은 버튼을 반복해서 누르지 마세요.','seo8',[400,190,1400,520],[1615,333,155,55])
+ at(41)[5]='연장=같은 장소에서 앞 영상의 마지막 장면을 이어 받습니다. 예: 교실에서 손을 뻗어 활동지를 편다.;장소 전환=옷차림과 분위기는 그대로, 배경만 바꿉니다. 예: 같은 옷을 입은 민준이 도서관으로 들어간다.'
+ at(41)[7]='씬 카드의 ‘장면 전환 방식’에서 연장 또는 장소 전환을 고르고, ‘영상 수정 요청’에 바꿀 동작을 적은 뒤 ‘이 씬 영상 다시 생성’을 누르세요.'
+ // 3차시 Vids 새 화면(시작 화면, 배지 올리기, 노래 생성, MP4 다운로드, Omni 수정)으로 바꾼다.
+ for(const k of ['vids-search','vids-music-panel','vids-start','vids-badge','vids-music','vids-export','vids-edit','vids-segment'])data.screens[k]='data:image/png;base64,'+fs.readFileSync('source/screens/'+k+'.png').toString('base64')
+ data.badge=fs.readFileSync('source/badge.png').toString('base64')
+ remixStep(45,['위쪽 Vids를 열고 시작 화면에서 ‘가로 모드’를 확인합니다.','‘업로드’를 눌러 저장한 영상을 엽니다. 클립이 여러 개면 ＋로 순서대로 추가합니다.','첫 장면을 선택해 재생하고 대사가 잘린 곳은 타이밍을 조정합니다.'],at(45)[7],'vids-start',[0,0,1245,660],[40,382,222,272])
+ at(47)[4]='Vids 오른쪽 ‘음악’에 아래 요청문을 붙여 넣고 ‘전체 · 연주곡’으로 생성합니다.'
+ at(50)[5]='자료 출처=[자료명]  [발행 기관]  [연도]  [링크];AI 표시 배지=서울특별시교육청 로고와 ‘AI 생성 영상’ 안내가 한 장에 든 PNG;붙일 위치=영상 오른쪽 아래, 처음부터 끝까지'
+ at(51)[3]='배지와 엔딩 자막 붙이기'
+ remixStep(51,['‘업로드’로 내려받은 배지 PNG를 올려 영상 위에 놓습니다.','모서리를 끌어 작게 줄인 뒤 오른쪽 아래로 옮기고, 아래 배지 줄을 영상 끝까지 늘립니다.','마지막 장면 뒤 ＋로 빈 장면을 추가하고 ‘텍스트’로 확인한 출처를 적습니다.'],'배지가 자막이나 얼굴을 가리지 않는지 재생해 보세요. ‘확인 필요’로 남은 정보는 공개 전에 정리합니다.','vids-badge',[0,0,1400,885],[860,468,176,66])
+ remixStep(53,['왼쪽 위 ‘파일’ 메뉴를 엽니다.','‘다운로드’에서 ‘MP4 동영상(.mp4)’을 누릅니다.','저장한 파일을 열고 음악, 배지, 엔딩이 모두 들어갔는지 봅니다.'],at(53)[7],'vids-export',[0,0,1919,894],[470,312,325,40])
  Object.assign(data.steps[19],{key:'chat',caption:'한 컷 첨부 후 스킬 호출하기',area:[360,180,1260,400],focus:[742,430,50,50]})}
 // NotebookLM으로 만든 슬라이드 예시(「학생을 위한 AI·에듀테크 활용 가이드라인」 13장). 013번에는 그중 한 컷을 보여 준다.
 data.examples=Array.from({length:13},(_,i)=>'data:image/jpeg;base64,'+fs.readFileSync('source/notebooklm/slide-'+String(i+1).padStart(2,'0')+'.jpg').toString('base64'))
@@ -69,7 +91,7 @@ const out=template.replace('/*DATA*/',()=>JSON.stringify(data))
   .replace('</style>',()=>read('guide.css')+read('composition.css')+'</style>')
   .replace('window.onpopstate=load;load()',()=>read('guide.js')+'\n'+read('support.js')+'\n'+read('composition.js')+'\nwindow.onpopstate=load;load()')
   .replace(/function note\(\)\{show\('강사 메모　'\+pad\(cur\[0\]\),.*\r?\n/,'')
-  .replace('studentGuide,remix}=','studentGuide,remix,examples,remixPrompt}=')
+  .replace('studentGuide,remix}=','studentGuide,remix,examples,remixPrompt,badge}=')
   .replace('enhance(+id);let bs=','enhance(+id);support(+id);composeSlide(+id);exampleLinks(+id);let bs=')
   // 연수명은 PRD의 정식 명칭을 쓴다(사이드바 로고 이미지 대신 글자).
   .replace('<button class="logo" onclick="go(1)" aria-label="AI 영상 제작 워크숍 처음으로"></button>','<button class="logo brand" onclick="go(S[0][0])" aria-label="상상을 장면으로, 장면을 영화로 처음으로"><b>상상을 장면으로,<br>장면을 영화로</b><small>AI 스킬 제작부터 시네마틱 영상·음악 완성까지</small></button>')

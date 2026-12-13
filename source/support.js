@@ -74,7 +74,7 @@ function wifiForm(){let e=$('.stage .entry');if(!e)return;let w=JSON.parse(local
 e.innerHTML='<b>1. 와이파이 연결하기</b><div class="wifi"><label>네트워크 이름<input name="ssid" placeholder="앞의 화면에서 표시" autocomplete="off"></label><label>비밀번호<input name="pass" placeholder="앞의 화면에서 표시" autocomplete="off"></label></div>'
 e.querySelectorAll('input').forEach(i=>{i.value=w[i.name]||'';i.oninput=()=>{w[i.name]=i.value;localStorage.setItem('wifi',JSON.stringify(w))}})}
 // 화면 구성: 내용 성격에 따라 장마다 다른 배치를 쓴다(따라 하기 장은 같은 틀 유지).
-const layouts={center:[75],compare:[76,33,36,41,49,52],grid:[77,34,61,62],flow:[78],paper:[28,50],check:[69,42,73],record:[74,56],quote:[79],media:[80],flip:[39,47,57]}
+const layouts={center:[75],compare:[76,33,36,41,49,52],grid:[77,34,61,62,84],flow:[78],paper:[28,50],check:[69,42,73],record:[74,56],quote:[79],media:[80],flip:[39,47,57]}
 const full=['center','compare','grid','flow','timeline','story']
 function layout(id){let st=$('.stage');if(!st)return;for(const [k,list] of Object.entries(layouts))if(list.includes(id)){st.classList.add('L-'+k);if(full.includes(k))st.classList.add('full')}}
 function trimNotes(id){
@@ -110,7 +110,7 @@ function exampleLinks(id){if(id!==11&&id!==13)return;const cap=$('.stage figcapt
 function support(id){
 layout(id)
 if(id>=7&&id<=22)lessonOne(id)
-if(id===81||id===83){const bx=$('.buttons');if(bx)bx.innerHTML=copyBtn('제작 프롬프트 복사','remixPrompt')+button('전체 보기','remixPromptView()','link');const l=$('.label');if(l)l.textContent='제작 프롬프트'}
+if(id===81||id===83||id===84){const bx=$('.buttons');if(bx)bx.innerHTML=copyBtn('제작 프롬프트 복사','remixPrompt')+button('전체 보기','remixPromptView()','link');const l=$('.label');if(l)l.textContent='제작 프롬프트'}
 let buttons=$('.buttons')
 $('.actions').insertAdjacentHTML('afterbegin',button('도움말','help()','link'))
 if(id===1)buttons.innerHTML=button('연수 시작','go(75)','gold')
@@ -124,6 +124,13 @@ if(id===59||ids.slice(1).includes(id))$('.actions').insertAdjacentHTML('afterbeg
 
 if(id===60)$('.grid')?.insertAdjacentHTML('beforeend',button('NotebookLM 슬라이드 예시','exampleSlides()'))
 promptPanel(id)
+// 3차시: 교육청 AI 표시 배지 내려받기, Vids 음악 화면, Omni로 장면 고치기
+if(id===50||id===51){const bx=$('.buttons');if(bx)bx.insertAdjacentHTML('beforeend',button('AI 표시 배지 내려받기','downloadBadge()',id===50?'gold':'link'))}
+if(id===60)$('.grid')?.insertAdjacentHTML('beforeend',button('AI 표시 배지 내려받기 (서울특별시교육청)','downloadBadge()'))
+if(id===47){const bx=$('.buttons');if(bx)bx.insertAdjacentHTML('beforeend',button('음악 화면 보기','vidsMusic()','link'))}
+if(id===45){const bx=$('.buttons');if(bx)bx.insertAdjacentHTML('beforeend',button('처음 접속하기','vidsStart()','link')+button('AI로 장면 고치기','vidsEdit()','link'))}
+if(id===84)$('.stage').classList.add('remixGain')
+if(id===41){const bx=$('.buttons');if(bx)bx.insertAdjacentHTML('beforeend',button('리믹스 화면 보기','remixShift()','link'))}
 // 021은 캡처 장이 되었으므로 프롬프트2 복사 버튼을 다시 달고, 겹친 도구 링크는 하나만 남긴다.
 if(id===21){const bx=$('.buttons');if(bx)bx.innerHTML=copyBtn('프롬프트 복사','currentText(1)')+button('전체 보기 · 수정','edit(2)','link')}
 {const seen=new Set();document.querySelectorAll('.actions a').forEach(x=>{if(seen.has(x.href))x.remove();else seen.add(x.href)})}
@@ -147,6 +154,7 @@ function scriptSave(){show('Flow 스크립트 보관','<p>Gemini가 쓴 장면 �
 let a=$('#box textarea');a.value=savedScript;a.oninput=()=>{savedScript=a.value;box.querySelectorAll('.row button').forEach(b=>b.disabled=!savedScript.trim())};a.oninput()}
 function saveScriptFile(){if(savedScript.trim())save('Flow_스크립트',savedScript)}
 
+function remixShift(){show('장면 전환 방식과 영상 수정 요청',markedCapture('seo9','장면 전환 방식과 영상 수정 요청',[435,612,1335,170,1920,905]));box.className='big'}
 function remixPromptView(){show('리믹스 도구 제작 프롬프트','<p>Storyboard Studio 템플릿의 ‘수정’ 입력칸에 그대로 붙여 넣은 프롬프트입니다.</p><textarea readonly aria-label="제작 프롬프트"></textarea><div class="row">'+copyBtn('프롬프트 복사','remixPrompt')+'</div>');$('#box textarea').value=remixPrompt}
 function lessonOne(id){
  const st=$('.stage'),strip=$('.panel')
@@ -180,3 +188,13 @@ function downloadGuide(){
  a.remove()
  setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
+
+function downloadBadge(){
+ const a=document.createElement('a')
+ a.href='data:image/png;base64,'+badge
+ a.download='서울특별시교육청_AI_생성_영상_배지.png'
+ document.body.appendChild(a);a.click();a.remove()
+}
+function vidsMusic(){show('노래 생성: 전체 길이 · 연주곡',markedCapture('vids-music','노래 생성 설정',[1440,325,345,275,1919,908]));box.className='big'}
+function vidsEdit(){show('AI로 장면 고치기 (Vids 동영상 수정)','<p>오른쪽 ‘AI 생성 동영상’ → ‘수정’ → ‘동영상 추가’에서 고칠 10초 구간을 고르고, 바꿀 내용을 적어 보냅니다. 그 구간만 새로 만들어집니다.</p>'+markedCapture('vids-edit','수정 탭',[1290,510,104,46,1919,910])+markedCapture('vids-segment','10초 구간 선택',[377,703,325,93,1919,899]));box.className='big'}
+function vidsStart(){show('Vids 처음 접속하기','<p>① Google에서 ‘구글 비즈’를 검색해 docs.google.com의 ‘Google Vids’를 엽니다. 위쪽 ‘Vids ↗’ 링크를 눌러도 됩니다.</p>'+markedCapture('vids-search','Google Vids 검색 결과',[18,455,410,92,860,800])+'<p>② 시작 화면에서 ‘가로 모드’를 확인하고 ‘업로드’로 저장한 영상을 엽니다.</p>'+markedCapture('vids-start','Vids 시작 화면',[390,0,150,50,1245,660]));box.className='big'}

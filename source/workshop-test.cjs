@@ -35,5 +35,5 @@ await goto(29);await p.click('.buttons .gold');assert.ok((await p.evaluate(()=>c
 await goto(74);await p.click('.buttons .gold');for(let i=0;i<5;i++)await p.locator('#record input').nth(i).fill('메모'+i)
 let dl=p.waitForEvent('download');await p.click('#record button');let file=await dl;assert.match(fs.readFileSync(await file.path(),'utf8'),/메모4/)
 await p.keyboard.press('Escape')
-let result=await p.evaluate(()=>S.map(s=>{go(s[0]);help();let ok=box.open&&!box.innerText.includes('undefined');box.close();return ok}));assert.equal(result.length,45);assert.ok(result.every(Boolean));assert.deepEqual(errors,[]);console.log('Passed',result.length,'slides, class inputs, updated prompts, verification download and help')
+let result=await p.evaluate(()=>S.map(s=>{go(s[0]);help();let ok=box.open&&!box.innerText.includes('undefined');box.close();return ok}));assert.equal(result.length,46);assert.ok(result.every(Boolean));assert.deepEqual(errors,[]);console.log('Passed',result.length,'slides, class inputs, updated prompts, verification download and help')
 }finally{await b.close()}})()
