@@ -1,0 +1,93 @@
+/* ── 움직임: 장 전환·차례 등장·호버 반응 ──
+   등장 효과는 opacity·scale·clip-path·filter만 써서 요소가 장 밖으로 밀려나지 않게 한다.
+   호버는 translate·box-shadow만 써서 등장 애니메이션과 겹치지 않는다. */
+@keyframes mStage{from{opacity:0;scale:.985;filter:blur(6px)}}
+@keyframes mStageFwd{from{opacity:0;clip-path:inset(0 0 0 8%);filter:blur(4px)}to{clip-path:inset(0)}}
+@keyframes mStageBack{from{opacity:0;clip-path:inset(0 8% 0 0);filter:blur(4px)}to{clip-path:inset(0)}}
+@keyframes mIn{from{opacity:0;scale:.93;filter:blur(3px)}}
+@keyframes mFade{from{opacity:0}}
+@keyframes mWipe{from{opacity:0;clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -20% 0)}}
+@keyframes mDraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes mSlide{from{opacity:0;clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes mPop{0%{scale:.6;opacity:0}60%{scale:1.08}100%{scale:1}}
+@keyframes mPulse{0%{box-shadow:0 0 0 0 #ff5a2ab0}70%{box-shadow:0 0 0 .7em #ff5a2a00}100%{box-shadow:0 0 0 0 #ff5a2a00}}
+@keyframes mShine{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes mGlow{0%,100%{text-shadow:0 0 0 #ffdb5600}50%{text-shadow:0 0 .45em #ffdb5699}}
+@keyframes mDialog{from{opacity:0;scale:.94;translate:0 14px}}
+@keyframes mBackdrop{from{opacity:0}}
+
+/* 장 전체 */
+main>.stage{animation:mStage .5s cubic-bezier(.2,.8,.2,1) backwards}
+body.mFwd main>.stage{animation-name:mStageFwd}
+body.mBack main>.stage{animation-name:mStageBack}
+
+/* 제목은 위에서 아래로 드러나고, 강조 밑줄은 뒤이어 그려진다 */
+.stage h1{animation:mWipe .65s .05s cubic-bezier(.2,.8,.2,1) backwards}
+.stage h1 em:after{animation:mDraw .55s .5s ease-out backwards}
+.stage .desc{animation:mFade .6s .22s ease backwards}
+header .tag{animation:mPop .5s cubic-bezier(.3,1.4,.5,1) backwards}
+
+/* 카드·단계·목록은 차례로 */
+.stage .rows>*,.stage ol>li,.stage .grid>*,.stage .skillPath button,.stage .cliprow>*{animation:mIn .5s calc(.18s + var(--i,0)*.07s) cubic-bezier(.2,.8,.2,1) backwards}
+.stage figure,.stage .photo,.stage .notebookOverview,.stage .art{animation:mIn .7s .2s cubic-bezier(.2,.8,.2,1) backwards}
+main>.note-strip{animation:mSlide .6s .35s cubic-bezier(.2,.8,.2,1) backwards}
+footer strong{display:inline-block;animation:mPop .45s cubic-bezier(.3,1.4,.5,1) backwards}
+footer progress::-webkit-progress-value{transition:width .5s cubic-bezier(.2,.8,.2,1)}
+
+/* 표시된 클릭 위치는 계속 숨 쉬듯 */
+.clickTarget{animation:mPulse 1.8s .8s ease-out infinite}
+
+/* 표지·차시 장의 노란 강조 */
+.stage.chapter h1 em{animation:mGlow 3.2s 1s ease-in-out infinite}
+
+/* 호버 반응 */
+.stage .entry,.stage .pick,.stage .rows>button,.stage .grid>a,.stage .grid>button,.stage .photo,.stage .skillPath button{transition:translate .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){
+ .stage .entry:hover,.stage .pick:hover,.stage .rows>button:hover,.stage .grid>a:hover,.stage .grid>button:hover,.stage .skillPath button:hover{translate:0 -4px;box-shadow:0 .9em 1.8em #1c4a7a24}
+ .stage .photo:hover{translate:0 -3px}
+ button.gold:hover,a.gold:hover{background-image:linear-gradient(110deg,#fff0 35%,#ffffffa0 50%,#fff0 65%);background-size:250% 100%;background-repeat:no-repeat;animation:mShine .9s ease}
+ nav button,aside button{transition:background-color .2s,color .2s}
+ nav button:hover,aside button:hover{color:#0986dd}
+}
+button,a{transition:scale .12s}
+button:active,a:active{scale:.96}
+
+/* 대화상자 */
+dialog[open]{animation:mDialog .35s cubic-bezier(.2,.8,.2,1)}
+dialog[open]::backdrop{animation:mBackdrop .3s ease}
+
+/* 움직임 줄이기를 켠 사용자에게는 모두 끈다 */
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after,dialog::backdrop{animation:none!important;transition:none!important}
+}
+
+/* 왼쪽 메뉴는 세로로만 스크롤 */
+aside,nav,nav .children{overflow-x:hidden!important}
+nav button:active,aside button:active{scale:1}
+
+/* 001 강사 소개 */
+.stage .speaker{display:flex;align-items:center;gap:1.1em;margin-top:1.5em;padding:1em 1.5em;font-size:1.35em;border-radius:.9em;background:#f2f8fd;border:1px solid #d6e9f8;width:fit-content;max-width:100%;animation:mIn .6s .45s cubic-bezier(.2,.8,.2,1) backwards}
+.stage .speakerTag{font-size:.78em;font-weight:900;color:#fff;background:#0986dd;border-radius:2em;padding:.3em .8em;white-space:nowrap}
+.stage .speaker b{display:block;font-size:1.3em;color:#0a1b36}
+.stage .speaker small{display:block;white-space:nowrap;font-size:.92em;color:#3d5677;line-height:1.45}
+@media(max-width:600px){.stage .speaker{font-size:1.05em}.stage .speaker small{white-space:normal}}
+
+/* 080 예고편: 발표 모드에서 누르면 전체 화면 */
+.trailer:fullscreen{display:flex;align-items:center;justify-content:center;background:#000;width:100vw;height:100vh;margin:0;padding:0;border-radius:0}
+.trailer:fullscreen iframe,.trailer:fullscreen .poster{width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;border:0;border-radius:0}
+.trailer:fullscreen figcaption{display:none}
+
+/* 왼쪽 메뉴: 표시 칸 폭을 맞추고 화살표를 통일 */
+nav .group>button b{display:inline-block;min-width:3em;font-size:.8em;text-align:left;flex:none}
+nav .group>button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav .group>button{display:flex;align-items:center}
+nav .group>button:not([aria-expanded]):after{content:"›";margin-left:auto;color:#437296;opacity:.55}
+nav .child b{display:inline-block;min-width:1.7em;color:#7a93ad;font-weight:700}
+nav .child.active b{color:inherit}
+
+/* 자료·도움·부록은 메뉴 아래쪽 */
+nav .navBottom{margin-top:auto;padding-top:.1em;border-top:1px solid #cfe4f4;display:flex;flex-direction:column;min-height:0;flex:0 1 auto}
+
+/* 왼쪽 아래 교육청 로고 */
+aside .eduLogo{display:block;width:min(58%,140px);height:auto;margin:.15em auto 0 .9em;flex:none}
+#hits button b{display:inline-block;min-width:1.8em;color:#236696}

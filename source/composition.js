@@ -24,8 +24,10 @@ function composeSlide(id){
  }
  if(id===7)stage.querySelectorAll('.rows button').forEach((b,i)=>still(b,[1,3,2][i]))
  if(id===14||type==='illustrated')still(lead,({14:3,42:5,47:4,55:1})[id])
+ // 042: 영상 저장은 실제 Flow 다운로드 메뉴를 보여 준다.
+ if(id===42){const art=lead.querySelector('.art.still');if(art){stage.classList.add('saveShot');art.style.background='none';art.removeAttribute('aria-hidden');art.innerHTML=markedCapture('flow-download','Flow 다운로드: 360p 원본 크기',[475,265,340,145,830,520])}}
  // 047: 배경음악은 실제 Vids 노래 생성 화면을 보여 준다.
- if(id===47){const art=lead.querySelector('.art.still');if(art){stage.classList.add('musicShot');art.style.background='none';art.removeAttribute('aria-hidden');art.innerHTML=markedCapture('vids-music-panel','Vids 노래 생성: 전체 · 연주곡',[60,4,345,250,539,257])}}
+ if(id===47){const art=lead.querySelector('.art.still');if(art){stage.classList.add('musicShot');art.style.background='none';art.removeAttribute('aria-hidden');art.innerHTML=markedCapture('vids-music-panel','Vids 노래 생성: 전체 · 연주곡',[718,227,352,280,1199,500]).replace('</div>','<span class="clickTarget" style="left:'+100*1118/1199+'%;top:'+100*232/500+'%;width:'+100*52/1199+'%;height:'+100*48/500+'%"></span></div>')}}
  if(type==='panorama'){
    const heading=document.createElement('div')
    heading.className='headband'

@@ -21,24 +21,27 @@ nav button{padding:.38em .74em}nav .child{padding:.205em .8em}.group{padding:.1e
 <script>
 const {slides:S,prompts:P,scene,ref,screens,steps,merge,studentGuide,remix}=/*DATA*/, $=q=>document.querySelector(q), app=$('#app'), box=$('#box'), main=$('main')
 const css=document.createElement('style');css.textContent='.art:not(.ref){background-image:url('+scene+')}';document.head.append(css);app.style.setProperty('--ref','url('+ref+')')
-const groups=['연수 개요','스토리보드 만들기','AI 영상 제작','음악과 공유','프롬프트 모음','활용 자료','문제 해결','부록'],names=['유튜브로 연출 스킬 만들기','Flow 스크립트','AI 배경음악','스크립트 원문 검증','엔딩 출처'],tools={NotebookLM:'https://notebooklm.google.com/',YouTube:'https://www.youtube.com/',Gemini:'https://gemini.google.com/app?hl=ko',Flow:'https://labs.google/fx/tools/flow',Vids:'https://docs.google.com/videos/', '강사 리믹스':remix},which=['Gemini','Gemini','Vids','NotebookLM','Gemini']
+const groups=['연수 개요','스토리보드 만들기','AI 영상 제작','음악과 공유','프롬프트와 도구','도구와 양식','문제 해결','리믹스 도구'],names=['유튜브로 연출 스킬 만들기','Flow 스크립트','AI 배경음악','스크립트 원문 검증','엔딩 출처'],tools={NotebookLM:'https://notebooklm.google.com/',YouTube:'https://www.youtube.com/',Gemini:'https://gemini.google.com/app?hl=ko',Flow:'https://labs.google/fx/tools/flow',Vids:'https://docs.google.com/videos/', '강사 리믹스':remix},which=['Gemini','Gemini','Vids','NotebookLM','Vids']
 const pad=n=>String(n).padStart(3,'0'),title=s=>s[3].replace('~',' '),find=n=>S.find(s=>+s[0]===+n),link=k=>'<a target="_blank" rel="noopener noreferrer" href="'+tools[k]+'">'+k+' ↗</a>',button=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>'
 let cur,idx,timer
 function toast(t){clearTimeout(timer);$('.msg').textContent=t;timer=setTimeout(()=>$('.msg').textContent='',2100)}
 function menu(){if(app.classList.toggle('open'))navigation(cur[1])}
-const shortTitles={81:'리믹스 도구 소개',84:'원본보다 좋아진 점',82:'템플릿 열기',83:'수정·프롬프트 입력',69:'시작 전 준비',1:'연수 소개',75:'적용이 어려운 이유',76:'설명과 장면의 차이',77:'영상 제작 준비',78:'AI와 함께 만들기',79:'AI 영상의 완성도',80:'AI 영화 예고편',7:'실습 순서',8:'NotebookLM 접속',9:'PDF 등록',11:'슬라이드 자동 생성',13:'한 컷 저장',14:'유튜브 영상 찾기',15:'프롬프트1 붙여 넣기',16:'Gemini 스킬이란?',17:'Gemini로 만들기',18:'스킬 확인·저장',19:'한 컷 첨부·스킬 호출',21:'스크립트 생성',22:'대본 복사·저장',29:'대본 붙여 넣기',30:'씬 개수 설정',32:'화자·대사 확인',35:'스타일·에셋 추출',37:'인물 확인',40:'비디오 생성',41:'장면 연결 수정',42:'영상 저장',45:'영상 가져오기',47:'배경음악 넣기',50:'출처 문구 작성',51:'배지·엔딩 자막',53:'영상 내보내기',55:'원문 대조',74:'다시 쓰기·출처 적기',58:'검수·공유',63:'리믹스 접속 오류',65:'일반 Flow 열기',66:'첫 장면 생성',67:'다음 장면 생성',68:'파일 저장'}
+const shortTitles={81:'리믹스 도구 소개',84:'원본보다 좋아진 점',59:'프롬프트 모음',60:'실습 도구와 양식',82:'템플릿 열기',83:'수정·프롬프트 입력',69:'시작 전 준비',1:'연수 소개',75:'적용이 어려운 이유',76:'설명과 장면의 차이',77:'영상 제작 준비',78:'AI와 함께 만들기',79:'AI 영상의 완성도',80:'AI 영화 예고편',7:'실습 순서',8:'NotebookLM 접속',9:'PDF 등록',11:'슬라이드 자동 생성',13:'한 컷 저장',14:'유튜브 영상 찾기',15:'프롬프트1 붙여 넣기',16:'Gemini 스킬이란?',17:'Gemini로 만들기',18:'스킬 확인·저장',19:'한 컷 첨부·스킬 호출',21:'스크립트 생성',22:'대본 복사·저장',29:'대본 붙여 넣기',30:'씬 개수 설정',32:'화자·대사 확인',35:'스타일·에셋 추출',37:'인물 확인',40:'비디오 생성',41:'장면 연결 수정',42:'영상 저장',45:'영상 가져오기',47:'배경음악 넣기',50:'배지 넣기',51:'출처 넣기',53:'영상 내보내기',55:'원문 대조',74:'다시 쓰기·출처 적기',58:'검수·공유',63:'리믹스 접속 오류',65:'일반 Flow 열기',66:'첫 장면 생성',67:'다음 장면 생성',68:'파일 저장'}
+const navMarks=['시작','1차시','2차시','3차시','자료','자료','도움','부록']
+// 수업 순서(시작~3차시)는 위에, 자료·도움·부록은 메뉴 아래쪽에 둔다. 하위 항목 번호는 교안 전체 순서(1부터).
 function navigation(group){
- const nav=$('nav')
- nav.innerHTML=groups.map((name,i)=>{
+ const nav=$('nav'),present=[...new Set(S.map(s=>+s[1]))]
+ const one=i=>{
  const list=S.filter(s=>+s[1]===i),open=i===+group,many=list.length>1
- const head=button('<b>'+(i>=1&&i<=3?i+'차시':pad(list[0][0]))+'</b>'+name,many?'navigation('+i+')':'go('+list[0][0]+')',open?(many?'current':'current active'):'')
- return '<div class="group">'+head+(many&&open?'<div class="children">'+list.map(s=>button('<b>'+pad(s[0])+'</b><span>'+shortTitles[s[0]]+'</span>','go('+s[0]+')','child '+(s===cur?'active':''))).join('')+'</div>':'')+'</div>'
- }).join('')
- nav.querySelectorAll('.group').forEach((el,i)=>{
- const head=el.firstElementChild
+ const head=button('<b>'+navMarks[i]+'</b>'+groups[i],many?'navigation('+i+')':'go('+list[0][0]+')',open?(many?'current':'current active'):'')
+ return '<div class="group" data-g="'+i+'">'+head+(many&&open?'<div class="children">'+list.map(s=>button('<b>'+(S.indexOf(s)+1)+'</b><span>'+shortTitles[s[0]]+'</span>','go('+s[0]+')','child '+(s===cur?'active':''))).join('')+'</div>':'')+'</div>'
+ }
+ nav.innerHTML=present.filter(i=>i<=3).map(one).join('')+'<div class="navBottom">'+present.filter(i=>i>3).map(one).join('')+'</div>'
+ nav.querySelectorAll('.group').forEach(el=>{
+ const i=+el.dataset.g,head=el.firstElementChild
  if(S.filter(s=>+s[1]===i).length>1)head.setAttribute('aria-expanded',i===+group)
  })
- nav.querySelectorAll('.child').forEach(b=>{b.title=title(find(b.firstElementChild.textContent));if(b.classList.contains('active'))b.setAttribute('aria-current','page')})
+ {const L=S.filter(s=>+s[1]===+group);nav.querySelectorAll('.child').forEach((b,k)=>{b.title=pad(L[k][0])+'　'+title(L[k]);if(b.classList.contains('active'))b.setAttribute('aria-current','page')})}
  const target=nav.querySelector('.active')||nav.querySelector('.children')
  target?.scrollIntoView({block:'nearest'})
 }
@@ -53,7 +56,7 @@ let art=v==="walk"?"":isFinite(+v)?'<div role="img" aria-label="'+['서울의 �
 let body=wide?'<h1>'+h+'</h1><div class="grid">'+(lib?names.map((t,i)=>button('<b>프롬프트'+(i+1)+'</b>'+t,'edit('+(i+1)+')')).join(''):Object.keys(tools).map(link).join('')+button('예시 대본','reviewScript()')+button('교사 최종 검수표','check()'))+'</div>':'<div><h1>'+h.replace('~','<br><em>')+'</em></h1><p class="desc">'+d+'</p></div>'+art
 let action={'연수 시작':'go(2)','시작하기':'step(1)','도구 모음':'go(60)','예시 영상':'go(61)','장면 복사':'copy(cur[7])','검수표':'check()','내려받기':'savePrompts()','양식 저장':'saveForm()','콘티 보기':'reviewScript()','검색':'search()'}
 let ctl=pr?(tip?button('프롬프트'+a+' 열기','edit('+a+')','gold'):button('복사하기','copy(P['+(pr-1)+'])','gold')+button('전체 보기 및 수정','edit('+a+')','link')):tools[a]?link(a):button(a,action[a],'gold')
-main.innerHTML='<header>'+button('☰','menu()','mobile')+'<span class="tag '+(tip?'tip':'')+'">'+(tip?"SEO’S "+tag:([1,2,3].includes(+g)?g+'차시　':'')+tag)+'</span><div class="actions">'+(id==14?link('YouTube'):'')+(pr?link(which[pr-1]):'')+button('메모','note()')+button(app.classList.contains('present')?'학습 모드':'발표 모드','mode()')+'</div></header><section class="stage '+(id==1?'cover':tip?'tips':wide?'wide':'')+'">'+body+'</section><div class="panel"><span class="label">'+(l.startsWith('P')?'실습 프롬프트　'+l:l)+'</span><p>'+p+'</p><div class="buttons">'+ctl+'</div></div><footer><div class="row">'+button('번호 이동','search()')+'<progress max="'+S.length+'" value="'+(idx+1)+'"></progress></div><div class="row">'+button('← 이전','step(-1)')+'<strong>슬라이드 '+num+'</strong> / '+S.length+'장 '+button('다음 →','step(1)')+'</div><div class="extra">'+button('전체 목차','search()')+button('프롬프트','go(59)')+'</div></footer>'
+main.innerHTML='<header>'+button('☰','menu()','mobile')+'<span class="tag '+(tip?'tip':'')+'">'+(tip?"SEO’S "+tag:([1,2,3].includes(+g)?g+'차시　':'')+tag)+'</span><div class="actions">'+(id==14?link('YouTube'):'')+(pr?link(which[pr-1]):'')+button(app.classList.contains('present')?'학습 모드':'발표 모드','mode()')+'</div></header><section class="stage '+(id==1?'cover':tip?'tips':wide?'wide':'')+'">'+body+'</section><div class="panel"><span class="label">'+(l.startsWith('P')?'실습 프롬프트　'+l:l)+'</span><p>'+p+'</p><div class="buttons">'+ctl+'</div></div><footer><div class="row">'+button('번호 이동','search()')+'<progress max="'+S.length+'" value="'+(idx+1)+'"></progress></div><div class="row">'+button('← 이전','step(-1)')+'<strong>슬라이드 '+num+'</strong> / '+S.length+'장 '+button('다음 →','step(1)')+'</div><div class="extra">'+button('전체 목차','search()')+button('프롬프트','go(59)')+'</div></footer>'
 enhance(+id);let bs=main.querySelectorAll('footer .row:nth-child(2) button');bs[0].disabled=!idx;bs[1].disabled=idx===S.length-1;window.scrollTo(0,0)
 }
 function step(k){if(S[idx+k])go(S[idx+k][0])}
@@ -61,8 +64,8 @@ function show(t,b){box.className="";box.innerHTML=button('×','box.close()','clo
 function note(){show('강사 메모　'+pad(cur[0]),'<p>'+cur[9]+'</p><p class="link">연수계획 5절 및 강사 노하우 7A 기준</p>')}
 function copyText(el){copy($('#box textarea').value,el)}
 async function copy(s,el){try{await navigator.clipboard.writeText(s)}catch{const area=document.createElement('textarea');(box.open?box:document.body).append(area);area.value=s;area.select();let ok=false;try{ok=document.execCommand('copy')}catch{}area.remove();if(!ok){show('선택한 내용을 Ctrl+C로 복사하세요','<textarea></textarea>');$('#box textarea').value=s;$('#box textarea').select();return}}if(el){el.dataset.label||=el.textContent;el.textContent='✓ 복사했어요';setTimeout(()=>el.textContent=el.dataset.label||'복사하기',1700)}else toast('✓ 복사했어요')}
-function search(){show('목차와 슬라이드 검색','<input aria-label="번호 또는 검색어" placeholder="예) 017, 슬라이드 17, 대사" oninput="hits()" autofocus><div id="hits"></div>');hits();$('#box input').focus();$('#box input').onkeydown=e=>{if(e.key==='Enter')$('#hits button')?.click()}}
-function hits(){let q=$('#box input').value.trim().toLowerCase().replace(/^슬라이드\s*(?=\d)/,''),list=S.filter(s=>/^\d+$/.test(q)?+s[0]===+q:(s.join(' ')+(P[+s[8]-1]||'')).toLowerCase().includes(q));$('#hits').innerHTML=list.map(s=>button(pad(s[0])+'　'+title(s),'go('+s[0]+')')).join('')||'<p>해당 번호의 슬라이드가 없거나 검색 결과가 없습니다.</p>'}
+function search(){show('목차와 슬라이드 검색','<input aria-label="번호 또는 검색어" placeholder="예) 19, 대사, 배경음악" oninput="hits()" autofocus><div id="hits"></div>');hits();$('#box input').focus();$('#box input').onkeydown=e=>{if(e.key==='Enter')$('#hits button')?.click()}}
+function hits(){let q=$('#box input').value.trim().toLowerCase().replace(/^슬라이드\s*(?=\d)/,''),list=S.filter(s=>/^\d+$/.test(q)?S.indexOf(s)+1===+q||(q.length===3&&+s[0]===+q):(s.join(' ')+(P[+s[8]-1]||'')+' '+(shortTitles[s[0]]||'')).toLowerCase().includes(q));$('#hits').innerHTML=list.map(s=>button('<b>'+(S.indexOf(s)+1)+'</b>　'+navMarks[+s[1]]+'　·　'+(shortTitles[s[0]]||title(s)),'go('+s[0]+')')).join('')||'<p>해당 번호의 슬라이드가 없거나 검색 결과가 없습니다.</p>'}
 let checks=['영상 길이가 30~60초이고 학생이 할 행동이 분명합니다.','가이드 원문과 비교해 핵심 내용의 누락이나 왜곡이 없습니다.','대사·자막과 화면 속 행동이 서로 맞습니다.','음악이 대사를 가리지 않습니다.','마지막 화면에 출처, 서울특별시교육청 로고, ‘AI 생성 영상’ 안내가 들어 있습니다.','저작권과 초상권을 확인했고 학생 개인 식별 정보가 없습니다.','검증 기록에 원문 근거 위치, 영상 시간, 수정 사항을 적었습니다.','다른 기기에서 공유 링크와 QR 코드를 열어 보았습니다.']
 function check(){show('교사 최종 검수표',checks.map(t=>'<p><label><input type="checkbox" style="width:auto"> '+t+'</label></p>').join('')+button('기록 양식 저장','saveForm()','gold'))}
 function save(f,t){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',t],{type:'text/plain;charset=utf-8'}));a.download=f+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}

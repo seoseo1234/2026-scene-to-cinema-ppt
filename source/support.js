@@ -64,7 +64,7 @@ let [_,q,a,n,t]=helpSets.find(g=>g[0].includes(+cur[0]))||helpSets[0]
 show('지금 단계에서 막혔나요?','<h3>'+q+'</h3><p>'+a+'</p>'+button(t,'go('+n+')','gold')+'<h3>다시 합류하기</h3><div class="row">'+button('번호로 찾기','search()','link')+button('PDF 등록','go(9)','link')+button('예시 지침','rule()','link')+button('4장면 대본','reviewScript()','link')+button('내 수업 설정','setting()','link')+'</div><p>원래 화면으로 돌아가려면 창을 닫으세요. 다른 장으로 이동했다면 브라우저의 뒤로 가기를 누르세요.</p>')
 }
 const trailer='57AGOY2StAo'
-function playTrailer(el){el.outerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+trailer+'?autoplay=1&rel=0" title="라파엘 메인 예고편" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'}
+function playTrailer(el){const fig=el.closest('figure');if(app.classList.contains('present')&&fig?.requestFullscreen&&!document.fullscreenElement)fig.requestFullscreen().catch(()=>{});el.outerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+trailer+'?autoplay=1&rel=0" title="라파엘 메인 예고편" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'}
 // 복사 버튼이 있는 장: 어떤 상황에 쓰는지(위)와 복사되는 원문(아래)을 패널에 함께 보여 준다.
 const promptOf=id=>{let n=ids.indexOf(id)+1||({48:3})[id];if(n)return{text:()=>currentText(n-1),where:where[n-1]};return({29:{text:()=>savedScript.trim()?savedScript:script4,where:'강사 리믹스 1단계 대본 입력칸'},37:{text:()=>people,where:'강사 리믹스 인물 설명 입력칸'},41:{text:()=>revise,where:'연결이 어색한 장면의 영상 수정 요청'},66:{text:()=>clips[0],where:'일반 Flow 동영상 입력칸'}})[id]}
 function promptPanel(id){let q=promptOf(id),p=$('.panel p');if(!q||!p)return
@@ -114,6 +114,7 @@ if(id===81||id===83||id===84){const bx=$('.buttons');if(bx)bx.innerHTML=copyBtn(
 let buttons=$('.buttons')
 $('.actions').insertAdjacentHTML('afterbegin',button('도움말','help()','link'))
 if(id===1)buttons.innerHTML=button('연수 시작','go(75)','gold')
+if(id===1)$('.stage .desc')?.insertAdjacentHTML('afterend','<div class="speaker"><span class="speakerTag">강사</span><div><b>윤서희</b><small>서울잠동초등학교 교사</small><small>서울특별시교육청 제2호 교사 개발자</small></div></div>')
 for(const [n,next,label] of [[75,76,'다음'],[76,77,'다음'],[77,78,'다음'],[78,79,'다음'],[79,80,'예고편 보기']])if(id===n)buttons.innerHTML=button(label,'go('+next+')','gold')
 if(id===80){$('.stage').insertAdjacentHTML('beforeend','<figure class="trailer"><button class="poster" onclick="playTrailer(this)" aria-label="라파엘 메인 예고편 재생" style="background-image:url(https://i.ytimg.com/vi/'+trailer+'/maxresdefault.jpg)"><span>▶</span></button><figcaption><span>출처　Mateo AI Studio 공식 채널</span><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v='+trailer+'">YouTube에서 보기 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.hankookilbo.com/news/article/A2026111016360000753">근거: 한국일보 2026.11.16 ↗</a></figcaption></figure>');buttons.innerHTML=button('연수 시작','go(7)','gold')}
 if(id===69){wifiForm();$('.stage .desc')?.remove()}
@@ -125,7 +126,8 @@ if(id===59||ids.slice(1).includes(id))$('.actions').insertAdjacentHTML('afterbeg
 if(id===60)$('.grid')?.insertAdjacentHTML('beforeend',button('NotebookLM 슬라이드 예시','exampleSlides()'))
 promptPanel(id)
 // 3차시: 교육청 AI 표시 배지 내려받기, Vids 음악 화면, Omni로 장면 고치기
-if(id===50||id===51){const bx=$('.buttons');if(bx)bx.insertAdjacentHTML('beforeend',button('AI 표시 배지 내려받기','downloadBadge()',id===50?'gold':'link'))}
+if(id===50){const bx=$('.buttons');if(bx)bx.innerHTML=button('AI 표시 배지 내려받기','downloadBadge()','gold')+button('넣은 모습 보기','badgeDone()','link')}
+if(id===51){const bx=$('.buttons');if(bx)bx.innerHTML=copyBtn('프롬프트 복사','currentText(4)')+button('전체 보기 · 수정','edit(5)','link')+button('구간 선택 화면','vidsSegment()','link')}
 if(id===60)$('.grid')?.insertAdjacentHTML('beforeend',button('AI 표시 배지 내려받기 (서울특별시교육청)','downloadBadge()'))
 if(id===47){const bx=$('.buttons');if(bx)bx.insertAdjacentHTML('beforeend',button('음악 화면 보기','vidsMusic()','link'))}
 if(id===45){const bx=$('.buttons');if(bx)bx.insertAdjacentHTML('beforeend',button('처음 접속하기','vidsStart()','link')+button('AI로 장면 고치기','vidsEdit()','link'))}
@@ -144,7 +146,7 @@ if(extra[id]){
  if(caption)caption.insertAdjacentHTML('afterbegin',control)
  else $('.stage .desc').insertAdjacentHTML('afterend',control)
 }
-if(id===11)$('figcaption').innerHTML=button('화면 확대','zoom(11)','link')+button('전체 위치 보기','notebookView(11)','link')+button('설정 창이 뜨면','captureHelp("options")','link')
+if(id===11)$('figcaption').innerHTML=button('화면 확대','zoom(11)','link')+button('전체 위치 보기','notebookView(11)','link')
 if(id===58)$('.actions').insertAdjacentHTML('afterbegin',button('최종 검수표','check()','gold'))
 }
 
@@ -198,3 +200,5 @@ function downloadBadge(){
 function vidsMusic(){show('노래 생성: 전체 길이 · 연주곡',markedCapture('vids-music','노래 생성 설정',[1440,325,345,275,1919,908]));box.className='big'}
 function vidsEdit(){show('AI로 장면 고치기 (Vids 동영상 수정)','<p>오른쪽 ‘AI 생성 동영상’ → ‘수정’ → ‘동영상 추가’에서 고칠 10초 구간을 고르고, 바꿀 내용을 적어 보냅니다. 그 구간만 새로 만들어집니다.</p>'+markedCapture('vids-edit','수정 탭',[1290,510,104,46,1919,910])+markedCapture('vids-segment','10초 구간 선택',[377,703,325,93,1919,899]));box.className='big'}
 function vidsStart(){show('Vids 처음 접속하기','<p>① Google에서 ‘구글 비즈’를 검색해 docs.google.com의 ‘Google Vids’를 엽니다. 위쪽 ‘Vids ↗’ 링크를 눌러도 됩니다.</p>'+markedCapture('vids-search','Google Vids 검색 결과',[18,455,410,92,860,800])+'<p>② 시작 화면에서 ‘가로 모드’를 확인하고 ‘업로드’로 저장한 영상을 엽니다.</p>'+markedCapture('vids-start','Vids 시작 화면',[390,0,150,50,1245,660]));box.className='big'}
+function badgeDone(){show('배지를 넣은 모습',markedCapture('vids-badge','오른쪽 아래 배지와 끝까지 늘린 배지 줄',[860,468,176,66,1400,885]));box.className='big'}
+function vidsSegment(){show('마지막 10초 구간 고르기','<p>‘동영상 추가’를 누르면 열리는 창에서 파란 틀을 맨 끝으로 옮긴 뒤 ‘선택’을 누릅니다.</p>'+markedCapture('vids-segment','10초 구간 선택',[377,703,325,93,1919,899]));box.className='big'}

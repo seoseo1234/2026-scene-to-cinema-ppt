@@ -198,3 +198,4 @@ mark{background:#ffdf65;color:#092747;padding:0 .2em;border-radius:.2em}.stage.c
 @media(max-width:800px){.stage.remixGain .rows{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .stage .art.still .notebookOverview{position:relative;width:100%!important;max-width:none!important;height:100%;margin:0;padding:0;border:0}.stage .art.still .notebookOverview img{display:block;width:100%!important;max-width:none!important;height:100%;object-fit:cover;border-radius:.7em}
 .stage.musicShot .art.still{aspect-ratio:2.4!important;max-height:none!important;height:auto!important}
+.stage.saveShot .art.still{aspect-ratio:1.6!important;max-height:none!important;height:auto!important}
