@@ -105,7 +105,7 @@ const out=template.replace('/*DATA*/',()=>JSON.stringify(data))
   .replace('<button class="logo" onclick="go(1)" aria-label="AI 영상 제작 워크숍 처음으로"></button>','<button class="logo brand" onclick="go(S[0][0])" aria-label="상상을 장면으로, 장면을 영화로 처음으로"><b>상상을 장면으로,<br>장면을 영화로</b><small>AI 스킬 제작부터 시네마틱 영상·음악 완성까지</small></button>')
   .replace('<button onclick="go(1)">처음으로</button>','<button onclick="go(S[0][0])">처음으로</button>')
   // 왼쪽 아래에 서울특별시교육청 로고
-  .replace('<div class="sidefoot">',()=>'<img class="eduLogo" alt="서울특별시교육청" src="data:image/png;base64,'+fs.readFileSync('source/seoul-logo.png').toString('base64')+'"><div class="sidefoot">')
+  .replace('Ctrl K</button></div>',()=>'Ctrl K</button></div><img class="eduLogo" alt="서울특별시교육청" src="data:image/png;base64,'+fs.readFileSync('source/seoul-logo.png').toString('base64')+'">')
   .replace("get('slide')||1","get('slide')||S[0][0]")
 for(const t of ['class="logo brand"','go(S[0][0])">처음으로',"get('slide')||S[0][0]",'support(+id)','read(\'support.js\')'])if(!out.includes(t.startsWith('read(')?'function support(':t))throw Error('템플릿 연결 실패: '+t)
 if(out.includes('function note(){show(\'강사 메모　\'+pad(cur[0]),'))throw Error('기존 note() 제거 실패')
