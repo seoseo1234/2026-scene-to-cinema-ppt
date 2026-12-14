@@ -21,22 +21,22 @@ nav button{padding:.38em .74em}nav .child{padding:.205em .8em}.group{padding:.1e
 <script>
 const {slides:S,prompts:P,scene,ref,screens,steps,merge,studentGuide,remix}=/*DATA*/, $=q=>document.querySelector(q), app=$('#app'), box=$('#box'), main=$('main')
 const css=document.createElement('style');css.textContent='.art:not(.ref){background-image:url('+scene+')}';document.head.append(css);app.style.setProperty('--ref','url('+ref+')')
-const groups=['연수 개요','스토리보드 만들기','AI 영상 제작','음악과 공유','프롬프트와 도구','도구와 양식','문제 해결','리믹스 도구'],names=['유튜브로 연출 스킬 만들기','Flow 스크립트','AI 배경음악','스크립트 원문 검증','엔딩 출처'],tools={NotebookLM:'https://notebooklm.google.com/',YouTube:'https://www.youtube.com/',Gemini:'https://gemini.google.com/app?hl=ko',Flow:'https://labs.google/fx/tools/flow',Vids:'https://docs.google.com/videos/', '강사 리믹스':remix},which=['Gemini','Gemini','Vids','NotebookLM','Vids']
-const pad=n=>String(n).padStart(3,'0'),title=s=>s[3].replace('~',' '),find=n=>S.find(s=>+s[0]===+n),link=k=>'<a target="_blank" rel="noopener noreferrer" href="'+tools[k]+'">'+k+' ↗</a>',button=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>'
+const groups=['연수 개요','스토리보드 만들기','AI 영상 제작','음악과 공유','프롬프트와 도구','도구와 양식','문제 해결','리믹스 도구'],names=['유튜브로 연출 스킬 만들기','Flow 스크립트','AI 배경음악','스크립트 원문 검증','엔딩 출처'],tools={NotebookLM:'https://notebooklm.google.com/',YouTube:'https://www.youtube.com/',Gemini:'https://gemini.google.com/app?hl=ko',Flow:'https://labs.google/fx/tools/flow',Vids:'https://docs.google.com/videos/', '리믹스 스토리보드':remix},which=['Gemini','Gemini','Vids','NotebookLM','Vids']
+const pad=n=>String(n).padStart(3,'0'),title=s=>s[3].replace('~',' '),find=n=>S.find(s=>+s[0]===+n),link=k=>'<a target="_blank" rel="noopener noreferrer" href="'+tools[k]+'">'+workshopIcon(k)+k+' ↗</a>',button=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>'
 let cur,idx,timer
 function toast(t){clearTimeout(timer);$('.msg').textContent=t;timer=setTimeout(()=>$('.msg').textContent='',2100)}
 function menu(){
  if(app.classList.toggle('open')){navigation(cur[1]);$('aside .mobile').focus({preventScroll:true})}
 }
 app.addEventListener('click',e=>{if(app.classList.contains('open')&&!e.target.closest('aside,header .mobile')){app.classList.remove('open');e.preventDefault();e.stopPropagation()}},true)
-const shortTitles={85:'출처 직접 넣기',81:'리믹스 도구 소개',84:'원본보다 좋아진 점',59:'프롬프트 모음',60:'실습 도구와 양식',82:'템플릿 열기',83:'수정·프롬프트 입력',69:'시작 전 준비',1:'연수 소개',75:'적용이 어려운 이유',76:'설명과 장면의 차이',77:'영상 제작 준비',78:'AI와 함께 만들기',79:'AI 영상의 완성도',80:'AI 영화 예고편',7:'실습 순서',8:'NotebookLM 접속',9:'PDF 등록',11:'슬라이드 자동 생성',13:'한 컷 저장',14:'유튜브 영상 찾기',15:'프롬프트1 붙여 넣기',16:'Gemini 스킬이란?',17:'Gemini로 만들기',18:'스킬 저장 확인',19:'한 컷 첨부·스킬 호출',21:'스크립트 생성',22:'대본 복사·저장',29:'대본 붙여 넣기',30:'씬 개수 설정',32:'화자·대사 확인',35:'스타일·에셋 추출',37:'인물 확인',40:'비디오 생성',41:'장면 연결 수정',42:'영상 저장',45:'영상 가져오기',47:'배경음악 넣기',50:'배지 넣기',51:'출처 넣기',53:'영상 내보내기',55:'원문 대조',74:'다시 쓰기·출처 적기',58:'검수·공유',63:'리믹스 접속 오류',65:'일반 Flow 열기',66:'첫 장면 생성',67:'다음 장면 생성',68:'파일 저장'}
+const shortTitles={86:'연수 마무리',85:'출처 직접 넣기',81:'리믹스 도구 소개',84:'원본보다 좋아진 점',59:'프롬프트 모음',60:'실습 도구와 양식',82:'템플릿 열기',83:'수정·프롬프트 입력',69:'시작 전 준비',1:'연수 소개',75:'적용이 어려운 이유',76:'설명과 장면의 차이',77:'영상 제작 준비',78:'AI와 함께 만들기',79:'AI 영상의 완성도',80:'AI 영화 예고편',7:'실습 순서',8:'NotebookLM 접속',9:'PDF 등록',11:'슬라이드 자동 생성',13:'한 컷 저장',14:'유튜브 영상 찾기',15:'프롬프트1 붙여 넣기',16:'Gemini 스킬이란?',17:'Gemini로 만들기',18:'스킬 저장 확인',19:'한 컷 첨부·스킬 호출',21:'스크립트 생성',22:'대본 복사·저장',29:'대본 붙여 넣기',30:'씬 개수 설정',32:'화자·대사 확인',35:'스타일·에셋 추출',37:'인물 확인',40:'비디오 생성',41:'장면 연결 수정',42:'영상 저장',45:'영상 가져오기',47:'배경음악 넣기',50:'배지 넣기',51:'출처 넣기',53:'영상 내보내기',55:'원문 대조',74:'다시 쓰기·출처 적기',58:'검수·공유',63:'리믹스 접속 오류',65:'일반 Flow 열기',66:'첫 장면 생성',67:'다음 장면 생성',68:'파일 저장'}
 const navMarks=['시작','1차시','2차시','3차시','자료','자료','도움','부록']
 // 수업 순서(시작~3차시)는 위에, 자료·도움·부록은 메뉴 아래쪽에 둔다. 하위 항목 번호는 교안 전체 순서(1부터).
 function navigation(group){
  const nav=$('nav'),present=[...new Set(S.map(s=>+s[1]))]
  const one=i=>{
  const list=S.filter(s=>+s[1]===i),open=i===+group,many=list.length>1
- const head=button('<b>'+navMarks[i]+'</b>'+groups[i],many?'navigation('+i+')':'go('+list[0][0]+')',open?(many?'current':'current active'):'')
+ const head=button(sectionIcon(i)+'<b>'+navMarks[i]+'</b><span>'+groups[i]+'</span>',many?'navigation('+i+')':'go('+list[0][0]+')',open?(many?'current':'current active'):'')
  return '<div class="group" data-g="'+i+'">'+head+(many&&open?'<div class="children">'+list.map(s=>button('<b>'+(S.indexOf(s)+1)+'</b><span>'+shortTitles[s[0]]+'</span>','go('+s[0]+')','child '+(s===cur?'active':''))).join('')+'</div>':'')+'</div>'
  }
  nav.innerHTML=present.filter(i=>i<=3).map(one).join('')+'<div class="navBottom">'+present.filter(i=>i>3).map(one).join('')+'</div>'

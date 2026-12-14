@@ -199,3 +199,23 @@ mark{background:#ffdf65;color:#092747;padding:0 .2em;border-radius:.2em}.stage.c
 .stage .art.still .notebookOverview{position:relative;width:100%!important;max-width:none!important;height:100%;margin:0;padding:0;border:0}.stage .art.still .notebookOverview img{display:block;width:100%!important;max-width:none!important;height:100%;object-fit:cover;border-radius:.7em}
 .stage.musicShot .art.still{aspect-ratio:2.4!important;max-height:none!important;height:auto!important}
 .stage.saveShot .art.still{aspect-ratio:1.6!important;max-height:none!important;height:auto!important}
+
+.workshopIcon{width:1.18em;height:1.18em;object-fit:contain;vertical-align:-.23em;margin-inline-end:.36em;pointer-events:none}
+.actions a:has(.workshopIcon){white-space:nowrap}
+.grid a .workshopIcon{width:1.52em;height:1.52em;vertical-align:-.4em;margin-inline-end:.58em}
+.L-grid .entry b.withMark:before{content:none}
+.L-grid .entry b.withMark .workshopIcon{display:block;width:1.38em;height:1.38em;margin:0 0 .24em}
+@media(max-width:760px){.actions a .workshopIcon{width:1em;height:1em;margin-inline-end:.2em;vertical-align:-.15em}}
+
+/* 연수 제목과 차시 메뉴 */
+aside .logo.brand{grid-template-columns:2.55em minmax(0,1fr);align-items:center;gap:.35em .48em;border:0;padding:.2em 0;margin-inline:.28em}
+.logo.brand>.workshopIcon{width:100%;height:auto;margin:0}
+aside .logo.brand b{font-size:1.04em;white-space:nowrap}
+aside .logo.brand small{grid-column:1/-1}
+header .tag .workshopIcon{width:1.65em;height:1.65em;vertical-align:-.44em}
+#app nav .group>button{gap:.38em;padding-inline:.4em;white-space:normal;line-height:1.28}
+#app nav .group>button b{min-width:2.55em;font-size:.8em}
+#app nav .group>button>span{font-size:.86em;text-align:left;min-width:0}
+.sectionIcon{display:block;flex:0 0 1.14em;width:1.14em;height:1.14em;color:#326789}
+nav .group>button.current .sectionIcon,nav .group>button:hover .sectionIcon{color:#007ec6}
+@media(min-width:933px){#app nav .group>button>span{letter-spacing:-.055em;font-size:.82em}}

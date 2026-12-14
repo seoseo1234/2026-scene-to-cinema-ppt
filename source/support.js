@@ -4,7 +4,7 @@ function note(){
 show('강사 메모　'+(idx+1)+'　'+title(cur),'<p>'+cur[9]+'</p><p class="guideTo">다음 화면　'+(S[idx+1]?(idx+2)+'　'+title(S[idx+1]):'마지막 화면')+'</p>'+button('전체 강사 메모 저장','saveNotes()','gold'))
 }
 function saveNotes(){
-save('강사 진행 메모','상상을 장면으로, 장면을 영화로\n\n목차와 같은 번호 순서로 진행하세요.\n'+pageOf(58)+'번에서 본 수업을 마치고 이후 자료는 필요할 때만 사용합니다.\n\n'+S.map((s,i)=>(i===0||S[i-1][1]!==s[1]?'\n'+groups[+s[1]]+'\n\n':'')+(i+1)+'　'+title(s)+'\n'+s[9]).join('\n\n'))
+save('강사 진행 메모','상상을 장면으로, 장면을 영화로\n\n목차와 같은 번호 순서로 진행하세요.\n'+pageOf(86)+'번에서 본 수업을 마치고 이후 자료는 필요할 때만 사용합니다.\n\n'+S.map((s,i)=>(i===0||S[i-1][1]!==s[1]?'\n'+groups[+s[1]]+'\n\n':'')+(i+1)+'　'+title(s)+'\n'+s[9]).join('\n\n'))
 }
 let custom=false
 // Gemini가 만든 스킬 초안에 필요한 규칙이 빠졌을 때 같은 대화에 보내는 문장
@@ -70,7 +70,7 @@ show('지금 단계에서 막혔나요?','<h3>'+q+'</h3><p>'+a+'</p>'+button(t,'
 const trailer='57AGOY2StAo'
 const trailerUrl='https://www.youtube.com/watch?v='+trailer
 // 복사 버튼이 있는 장: 어떤 상황에 쓰는지(위)와 복사되는 원문(아래)을 패널에 함께 보여 준다.
-const promptOf=id=>{let n=ids.indexOf(id)+1||({48:3})[id];if(n)return{text:()=>currentText(n-1),where:where[n-1]};return({29:{text:()=>savedScript.trim()?savedScript:script4,where:'강사 리믹스 1단계 대본 입력칸'},37:{text:()=>people,where:'강사 리믹스 인물 설명 입력칸'},41:{text:()=>revise,where:'연결이 어색한 장면의 영상 수정 요청'},66:{text:()=>clips[0],where:'일반 Flow 동영상 입력칸'}})[id]}
+const promptOf=id=>{let n=ids.indexOf(id)+1||({48:3})[id];if(n)return{text:()=>currentText(n-1),where:where[n-1]};return({29:{text:()=>savedScript.trim()?savedScript:script4,where:'리믹스 스토리보드 1단계 대본 입력칸'},37:{text:()=>people,where:'리믹스 스토리보드 인물 설명 입력칸'},41:{text:()=>revise,where:'연결이 어색한 장면의 영상 수정 요청'},66:{text:()=>clips[0],where:'일반 Flow 동영상 입력칸'}})[id]}
 function promptPanel(id){let q=promptOf(id),p=$('.panel p');if(!q||!p)return
 let use=p.textContent;p.className='preview';p.removeAttribute('title');p.innerHTML='<span class="use"><b>붙여 넣을 곳</b>　'+q.where+'　·　'+use+'</span><span class="src" tabindex="0" aria-label="복사되는 프롬프트 원문"></span>';p.querySelector('.src').textContent=q.text()}
 // 와이파이 정보는 강사가 연수 당일 교안에서 직접 입력한다. 이 브라우저에만 저장되고 서버로 보내지 않는다.
@@ -166,7 +166,7 @@ if(id===58)$('.actions').insertAdjacentHTML('afterbegin',button('최종 검수�
 
 
 let savedScript=''
-function scriptSave(){show('Flow 스크립트 보관','<p>Gemini가 쓴 장면 전체를 붙여 넣으세요. 새로고침하기 전에 파일로 저장하세요.</p><textarea aria-label="완성 스크립트"></textarea><div class="row">'+copyBtn('전체 복사','savedScript')+button('텍스트 파일 저장','saveScriptFile()','selected')+link('강사 리믹스')+'</div>')
+function scriptSave(){show('Flow 스크립트 보관','<p>Gemini가 쓴 장면 전체를 붙여 넣으세요. 새로고침하기 전에 파일로 저장하세요.</p><textarea aria-label="완성 스크립트"></textarea><div class="row">'+copyBtn('전체 복사','savedScript')+button('텍스트 파일 저장','saveScriptFile()','selected')+link('리믹스 스토리보드')+'</div>')
 let a=$('#box textarea');a.value=savedScript;a.oninput=()=>{savedScript=a.value;box.querySelectorAll('.row button').forEach(b=>b.disabled=!savedScript.trim())};a.oninput()}
 function saveScriptFile(){if(savedScript.trim())save('Flow_스크립트',savedScript)}
 
@@ -192,7 +192,7 @@ function lessonOne(id){
  }
  if(id===16)$('.buttons').innerHTML=button('스킬 만들기','go(17)','gold')
  if(id===22){
- $('.rows').innerHTML='<label for="scriptText">Gemini가 작성한 대본</label><textarea id="scriptText" placeholder="장면 1부터 마지막 장면까지 붙여 넣으세요."></textarea><div class="row">'+copyBtn('대본 전체 복사','savedScript')+button('파일 저장','saveScriptFile()','link')+link('강사 리믹스')+'</div><small>새로고침하면 사라집니다. 파일로 저장해 두세요.</small>'
+ $('.rows').innerHTML='<label for="scriptText">Gemini가 작성한 대본</label><textarea id="scriptText" placeholder="장면 1부터 마지막 장면까지 붙여 넣으세요."></textarea><div class="row">'+copyBtn('대본 전체 복사','savedScript')+button('파일 저장','saveScriptFile()','link')+link('리믹스 스토리보드')+'</div><small>새로고침하면 사라집니다. 파일로 저장해 두세요.</small>'
  let a=$('#scriptText');a.value=savedScript;a.oninput=()=>{savedScript=a.value;st.querySelectorAll('.row button').forEach(b=>b.disabled=!savedScript.trim())};a.oninput()
  }
 }

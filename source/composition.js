@@ -75,3 +75,77 @@ function manualSkill(st,id){
  st.innerHTML='<div><h1>세 칸을 채우고 저장하세요</h1><p>한 칸씩 복사해 붙여 넣고, 마지막에 오른쪽 위 <b>만들기</b>를 누르세요.</p>'+['이름','설명','요청 사항'].map((label,i)=>'<div class="skillField"><div><b>'+label+'</b><p>'+(i===2?'프롬프트1 답변의 세 번째 블록을 복사하세요. 아래 예시는 영상 분석이 어려울 때만 사용합니다.':skillFields[i])+'</p></div>'+copyBtn(i===2?'예시 복사':label+' 복사','skillFields['+i+']')+'</div>').join('')+button('예시 요청 사항 보기','rule()','link')+'</div><div class="skillPicture"><button aria-label="스킬 양식 확대" onclick="captureHelp(&quot;form&quot;)">'+markedCapture('form','Gemini 수동 만들기 양식',[813,9,82,45,912,830])+'</button><small>양식을 눌러 확대하기</small></div>'
  }
 }
+
+// 실습 링크와 도입부의 역할 그림. 제목과 링크 이름은 그대로 읽히도록 한다.
+function workshopIcon(key) {
+ const src=workshopMarks[key==='리믹스 스토리보드'?'clapperboard':key]
+ return src?'<img class="workshopIcon" alt="" src="'+src+'">':''
+}
+function illustrateWorkshop(id){
+ if(id===1)showCinemaCover()
+ if(id===69)showPreparation()
+ if(id===86)showCinemaEnd()
+ const keys={
+  76:['speech','film','school'],
+  77:['pen-line','clapperboard','drama','video','scissors'],
+  78:['Gemini','Flow','Vids'],
+  59:which
+ }[id]
+ if(!keys)return
+ const selector=id===59?'.pick b':'.rows .entry b'
+ main.querySelectorAll('.stage '+selector).forEach((heading,i)=>{
+   heading.classList.add('withMark')
+   heading.insertAdjacentHTML('afterbegin',workshopIcon(keys[i]))
+ })
+}
+
+// 접힌 메뉴에서도 차시별 작업을 알아볼 수 있게 같은 굵기의 선으로 표시한다.
+function sectionIcon(i){
+ const symbols={
+  0:'<circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M9 7.5v9l7.5-4.5z"/>',
+  1:'<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6M7 8h3m-3 4h1m2 5 1-4L20 4l2 2-9 10z"/>',
+  2:'<rect x="2" y="6" width="13" height="12" rx="3"/><path d="m15 10 7-4v12l-7-4z"/>',
+  3:'<path d="M9 17V6l12-3v12M9 10l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/>',
+  4:'<path d="M2 8V6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2zM2 10h20"/>',
+  6:'<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.2c-1 .8-2 1.1-2 2.8m0 3h.01"/>',
+  7:'<path d="M4 18V5a2 2 0 0 1 2-2h14v14H7a2 2 0 0 0 0 4h13M18 17v4M10 3v8l3-2 3 2V3"/>'
+ }
+ return '<svg class="sectionIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+symbols[i===5?4:i]+'</svg>'
+}
+document.querySelector('.logo.brand').insertAdjacentHTML('afterbegin',workshopIcon('cinema'))
+const cinemaTab=document.createElement('link')
+cinemaTab.rel='icon'
+cinemaTab.href=workshopMarks.cinema
+document.head.append(cinemaTab)
+
+function showCinemaCover(){
+ const cover=main.querySelector('.stage.cover')
+ const speaker=cover.querySelector('.speaker')?.outerHTML||''
+ cover.innerHTML=`<div class="filmScene art"></div><div class="filmShade"></div>
+ <div class="filmHead"><button title="강사 소개" aria-label="교원 연수 강사 소개">${workshopIcon('cinema')}교원 연수</button><small>AI FILM WORKSHOP</small></div>
+ <div class="filmTitle"><h1>상상을 장면으로,<br><strong>장면을 영화로</strong></h1><p>${cur[4]}</p><button onclick="go(75)"><span aria-hidden="true">▶　</span>연수 시작</button></div>
+ <div class="filmFoot">서울특별시교육청<i></i>3차시　·　150분</div>`
+ cover.querySelector('.filmHead button').onclick=()=>show('강사 소개',speaker+'<p>'+cur[7]+'</p>')
+}
+
+function showPreparation(){
+ const stage=main.querySelector('.stage')
+ const wifi=stage.querySelector('.wifi')
+ stage.classList.add('preparing')
+ 
+document.querySelector('.stage').innerHTML='<h1>연수 시작 전 <em>세 가지를 준비해 주세요</em></h1><div class="prep">'+[
+['<path d="M2 8q10-9 20 0M5 12q7-6.5 14 0M8 16q4-4 8 0"/><circle cx="12" cy="19" r="1"/>','와이파이 연결',''],
+['<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2Z"/>','Google 로그인','<p>Chrome 오른쪽 위에서 프로필을 누르고 실습에 쓸 계정으로 로그인하세요.</p>'],
+['<rect x="4" y="4" width="16" height="18" rx="3"/><rect x="9" y="2" width="6" height="4" rx="1" fill="white"/><path d="m8 13 3 3 5-6"/>','사전 역량 검사','<p>강사가 안내한 링크를 열고 사전 역량 검사에 응답해 주세요.</p>']
+].map(([icon,title,copy],i)=>'<article><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+icon+'</svg><h2>0'+(i+1)+'　'+title+'</h2>'+copy+'</article>').join('')+'</div>'
+
+ stage.querySelector('article').append(wifi)
+}
+function showCinemaEnd(){
+ const stage=main.querySelector('.stage')
+ stage.className='stage cover cinemaEnd'
+ stage.innerHTML=`<div class="filmScene art"></div><div class="filmShade"></div>
+ <div class="filmHead"><button onclick="step(-1)" title="앞 장으로" aria-label="교원 연수 이전 장">${workshopIcon('cinema')}교원 연수</button><small>END CREDITS</small></div>
+ <div class="filmTitle"><h1>${cur[3].replace('~','<br><strong>')}</strong></h1><p>${cur[4]}</p></div>
+ <div class="filmFoot">서울특별시교육청<i></i><button title="연수 자료 열기" onclick="step(1)">상상을 장면으로, 장면을 영화로</button></div>`
+}
