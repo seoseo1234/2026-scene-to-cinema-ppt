@@ -91,3 +91,59 @@ nav .navBottom{margin-top:auto;padding-top:.1em;border-top:1px solid #cfe4f4;dis
 /* 왼쪽 아래 교육청 로고 */
 aside .eduLogo{display:block;width:78%;max-width:280px;height:auto;margin:.8em auto .9em;flex:none}aside .sidefoot{border-bottom:1px solid #daebf6}
 #hits button b{display:inline-block;min-width:1.8em;color:#236696}
+
+/* 표지는 줌인, 엔딩은 줌아웃. 제목과 조작부는 고정한다. */
+@keyframes reelPush{from{scale:1.012}to{scale:1.065}}
+@keyframes reelLift{from{opacity:0;translate:0 .45em}to{opacity:1;translate:0 0}}
+@keyframes reelLine{from{scale:0 1}to{scale:1 1}}
+@keyframes reelDust{0%,100%{opacity:0;translate:0 12px}40%{opacity:.68}80%{opacity:.16}100%{translate:1.7vw -6vh}}
+@keyframes reelBeam{0%,100%{opacity:0}30%{opacity:.8}from{translate:-18% 0}to{translate:18% 0}}
+@keyframes inkTrace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes barBeat{0%,100%{scale:1 .35}45%{scale:1 1}}
+@keyframes touchWave{from{opacity:.95;scale:.25}to{opacity:0;scale:1.6}}
+@keyframes savedTick{0%{scale:.96}45%{scale:1.04}100%{scale:1}}
+@keyframes focusFrame{from{opacity:0;scale:1.22}to{opacity:1;scale:1}}
+@keyframes cardLight{from{background-position:140% 0}to{background-position:-40% 0}}
+.projectorLight,.touchRing,.soundBars{display:none}
+.copySuccess{background:#086956!important;color:#fff!important}
+@media(prefers-reduced-motion:no-preference){
+ #app main>.stage.cover{animation:mFade .48s ease backwards}
+ #app .cover .filmScene{animation:reelPush 12s ease-out both;translate:var(--panX,0) var(--panY,0);transition:translate .85s ease-out}
+ #app .cover.cinemaEnd .filmScene{animation-direction:reverse}
+ .projectorLight{display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden}
+ .projectorLight:before{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 53%,#ffde9421 64%,transparent 72%);animation:reelBeam 5s ease both}
+ .projectorLight i{position:absolute;width:var(--size);aspect-ratio:1;border-radius:50%;background:#fff0be;box-shadow:0 0 7px #ffd888;animation:reelDust 8s var(--delay) ease-in-out infinite}
+ #app .filmTitle h1{animation:reelLift .74s .07s cubic-bezier(.16,1,.3,1) backwards}
+ .filmTitle strong{display:inline-block;animation:mDraw .75s .33s cubic-bezier(.2,.7,.2,1) backwards}
+ .filmTitle p,.filmTitle button,.filmFoot,.filmHead{animation:reelLift .55s .52s ease-out backwards}
+ .filmHead{animation-delay:.12s}.filmTitle button{animation-delay:.68s}
+ .filmFoot i{transform-origin:left;animation:reelLine 1.05s .6s ease-out backwards}
+ .filmTitle button span{display:inline-block;transition:translate .25s}
+ .filmTitle button:is(:hover,:focus-visible) span{translate:.22em 0}
+ .prep article{animation:reelLift .48s calc(.08s + var(--i)*.12s) backwards}
+ .prep svg :is(path,circle,rect){stroke-dasharray:1 1;animation:inkTrace .65s var(--strokeDelay) ease-out backwards}
+ .prep input{transition:box-shadow .22s,border-color .22s}
+ .prep input:focus{border-color:#087cca;box-shadow:0 0 0 .18em #169de62b}
+ .soundBars{display:inline-flex;align-items:center;gap:.12em;height:1em;margin-left:.6em;vertical-align:-.1em}
+ .soundBars i{width:.13em;border-radius:.2em;background:currentColor;animation:barBeat .84s var(--delay) ease-in-out 5}
+ .clickTarget{animation:focusFrame .4s .35s backwards,mPulse 1.65s .8s ease-out 3}
+ .stage .photo:hover{translate:0 0}
+ .stage .photo:is(:hover,:focus-visible) .clickTarget{animation:mPulse 1.45s ease-out 2}
+ .touchRing{display:block;position:fixed;z-index:9999;pointer-events:none;translate:-50% -50%;width:42px;aspect-ratio:1;border-radius:50%;border:2px solid #43bafd;box-shadow:0 0 0 2px #fffc;animation:touchWave .44s ease-out both}
+ .copySuccess{animation:savedTick .34s ease-out!important}
+ footer progress::-webkit-progress-value{transition:none}
+ .stage.routeArt button .still{transition:scale .45s cubic-bezier(.22,.75,.18,1)}
+ .stage.routeArt button:is(:hover,:focus-visible) .still{scale:1.035}
+ .actions a .workshopIcon,.grid a .workshopIcon{transition:rotate .24s,scale .24s}
+ :is(.actions,.grid) a:is(:hover,:focus-visible) .workshopIcon{rotate:-7deg;scale:1.12}
+}
+@media(prefers-reduced-motion:no-preference) and (max-width:932px){
+ .soundBars,.projectorLight i:nth-child(even){display:none}
+ #app .cover .filmScene{animation-duration:7s}
+ .stage .rows>*,.stage ol>li,.stage .grid>*,.prep article{animation-duration:.32s;animation-delay:calc(min(var(--i,0),4)*.055s)}
+ #app.open aside{animation:reelLift .24s ease-out}
+}
+@media(prefers-reduced-motion:reduce){
+ .stage :is(.entry,.pick,.photo,.rows>button,.grid>a,.grid>button,.skillPath button){translate:none!important;transform:none!important}
+ button:active,a:active{scale:1}
+}

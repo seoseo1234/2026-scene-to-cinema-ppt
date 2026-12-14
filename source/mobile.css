@@ -155,3 +155,95 @@ dialog label input,dialog label textarea{margin:.35em 0 .7em}
  #app main .stage.preparing h1{margin-bottom:.75em}
  .prep .wifi{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* 휴대폰 및 세로 태블릿 */
+.phoneDock{display:none}
+@media(max-width:932px),(max-width:1024px) and (orientation:portrait){
+ :root{--dock-height:calc(60px + env(safe-area-inset-bottom,0px))}
+ html{scroll-padding-block:12px calc(var(--dock-height) + 12px)}
+ body{background:white}
+ #app:not(:has(.filmTitle)) main{height:auto;padding:max(8px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(var(--dock-height) + 14px) max(16px,env(safe-area-inset-left))}
+ #app main>footer,#app main header .mobile{display:none}
+ #app main>.phoneDock,#app main:has(.filmTitle)>.phoneDock:not(.cover){
+  display:grid!important;grid-template-columns:44px 1fr minmax(72px,1fr) 1fr;gap:6px;align-items:center;
+  position:fixed;inset:auto 0 0;width:100%;z-index:8;margin:auto;
+  padding:7px max(12px,env(safe-area-inset-right),calc((100% - 710px)/2)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left),calc((100% - 710px)/2));
+  border-top:1px solid #d5e4f2;background:#fff;box-shadow:0 -4px 20px #0c25490a;font:600 15px/1.2 "Malgun Gothic",sans-serif
+ }
+ .phoneDock button{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:44px;padding:4px;border-radius:12px;color:#124772;background:#eaf4ff;white-space:nowrap}
+ .phoneDock svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
+ .phoneDock button:nth-child(3){color:#54718a;background:transparent;font-variant-numeric:tabular-nums}
+ .phoneDock b{font-size:1.15em;color:#082848}
+ .phoneDock button:last-child{background:#075dab;color:white}
+ .phoneDock button:disabled{opacity:.42}
+ #app.open:has(.filmTitle) aside{display:flex!important}
+ #app.open aside{height:100dvh;padding-top:max(8px,env(safe-area-inset-top));padding-left:max(12px,env(safe-area-inset-left))}
+ #app.open aside>.mobile{flex:none}
+ #app.open aside nav{flex:1;min-height:0}
+ #app.open aside .sidefoot button{min-height:44px}
+ #app main header{align-items:center;gap:6px;padding-block:2px}
+ #app main header .tag{max-width:100%;line-height:1.35;font-size:14px}
+ #app main header .actions{max-width:100%;gap:4px;justify-content:flex-start;row-gap:2px}
+ #app main header .actions :is(a,button),.stage figcaption :is(button,a){min-height:44px;white-space:normal;line-height:1.3}
+ #app main header .actions a{order:-1;color:#065799}
+ #app main .stage:not(.cover){min-width:0;padding:1em 0 1.25em}
+ #app main .stage:not(.cover) h1{font-size:clamp(25px,7vw,34px)!important;line-height:1.3;text-wrap:balance}
+ #app .stage :is(.desc,li,.entry,.step-hint),.panel p{line-height:1.58}
+ .stage .rows,.stage .entry,.panel .buttons,.grid .pick,.stage .addressExample strong{min-width:0;max-width:100%;white-space:normal}
+ .stage.lesson figure .photo,.stage.lesson:is(.reverse,.journal,.spotlight,.panorama) .photo{height:min(65vw,390px)}
+ .stage.lesson figure{margin-block:12px 0}
+ #app .panel:not([hidden]){padding:14px;border-radius:16px;margin:0 0 8px;overflow:visible}
+ #app .panel .buttons{display:flex;gap:8px;max-width:100%}
+ #app .panel .buttons :is(button,a){white-space:normal;line-height:1.35;min-height:46px;max-width:100%}
+ #app .panel .preview{display:block;overflow:visible}
+ #app .panel .preview .src{display:block;max-height:9.5em;overflow:auto;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-line-clamp:unset}
+ #app .stage.preparing .wifi input,dialog :is(input,textarea,select){font-size:16px;min-height:44px;max-width:100%}
+ dialog[open]{overflow:auto;max-height:calc(var(--visible-height,100dvh) - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overscroll-behavior:contain}
+ body:has(dialog[open]){overflow:hidden}
+ dialog .close{position:sticky;top:0;float:right;z-index:4}
+ dialog textarea{width:100%;height:min(38dvh,320px);line-height:1.55}
+ dialog .zoomed.magnified,dialog .zoomed.magnified img{touch-action:pan-x pan-y pinch-zoom}
+ dialog .zoomed .shot{flex-shrink:0}
+ #app:has(.filmTitle){height:calc(100dvh - var(--dock-height));min-height:0;margin-bottom:var(--dock-height);background:#071327}
+ #app main:has(.filmTitle){container-type:normal;height:100%;min-height:0}
+ #app .cover .filmHead{top:max(5%,env(safe-area-inset-top));left:max(6%,env(safe-area-inset-left));right:max(6%,env(safe-area-inset-right))}
+ #app .cover .filmFoot{bottom:4%}
+ #app .filmTitle h1{font-size:min(10.2vw,8.7dvh)!important;line-height:1.22}
+ #app .cinemaEnd .filmTitle h1{font-size:min(7.35vw,7dvh)!important}
+ #app .filmTitle p{font-size:clamp(14px,3.55vw,20px);line-height:1.55}
+ #app .filmTitle button{min-height:44px;margin-top:min(3vh,24px)}
+ #app main:has(.filmTitle)>.phoneDock:not(.cover){background:#071327;border-color:#ffffff26;color:white}
+ main:has(.filmTitle) .phoneDock button{background:#21334c;color:white}
+ main:has(.filmTitle) .phoneDock button:last-child{background:#ffda87;color:#101b2a}
+ main:has(.filmTitle) .phoneDock b{color:white}
+}
+@media(max-width:520px){
+ #app main header .actions{width:100%;margin-left:0}
+ #app main header .actions :is(button,a){padding:.42em .55em;font-size:14px}
+ #app .stage.remixGain .rows{grid-template-columns:1fr!important}
+ .panel .buttons .gold{flex:1 1 auto}
+ #app .stage.preparing .wifi{grid-template-columns:1fr}
+ #app .stage.preparing .wifi input{font-size:18px}
+ .stage .skillField{min-width:0;overflow-wrap:anywhere}
+ #app main .stage .entry{font-size:16px}
+}
+@media(max-width:932px) and (orientation:landscape){
+ #app .cover .filmHead{font-size:13px;top:3%}
+ #app .cover .filmHead img{width:32px}
+ #app .cover .filmHead small,#app .cover .filmFoot{font-size:11px}
+ #app .cover .filmTitle{top:21%;left:max(6%,env(safe-area-inset-left))}
+ #app .cover .filmTitle h1{font-size:min(5.9vw,11dvh)!important;margin-bottom:1.8vh}
+ #app .cinemaEnd .filmTitle h1{font-size:min(5vw,10dvh)!important}
+ #app .cover .filmTitle p{font-size:clamp(13px,2.15vw,17px)}
+ #app .cover .filmTitle button{padding:8px 20px;font-size:16px;margin-top:2.4vh}
+ #app .cover .filmFoot{bottom:1.8%}
+ dialog .zoomed{height:55dvh}
+}
+@media(max-height:370px) and (orientation:landscape) and (max-width:932px){
+ #app .cover .filmFoot{display:none}
+ #app .cover .filmTitle{top:19%}
+ #app .cover .filmTitle h1{font-size:9dvh!important}
+}
+@media(max-width:932px),(max-width:1024px) and (orientation:portrait){
+ #app.typingOnPhone .phoneDock{display:none!important}
+}

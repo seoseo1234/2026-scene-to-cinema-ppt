@@ -85,6 +85,7 @@ function illustrateWorkshop(id){
  if(id===1)showCinemaCover()
  if(id===69)showPreparation()
  if(id===86)showCinemaEnd()
+ setupPhoneNavigation()
  const keys={
   76:['speech','film','school'],
   77:['pen-line','clapperboard','drama','video','scissors'],
@@ -148,4 +149,57 @@ function showCinemaEnd(){
  <div class="filmHead"><button onclick="step(-1)" title="앞 장으로" aria-label="교원 연수 이전 장">${workshopIcon('cinema')}교원 연수</button><small>END CREDITS</small></div>
  <div class="filmTitle"><h1>${cur[3].replace('~','<br><strong>')}</strong></h1><p>${cur[4]}</p></div>
  <div class="filmFoot">서울특별시교육청<i></i><button title="연수 자료 열기" onclick="step(1)">상상을 장면으로, 장면을 영화로</button></div>`
+}
+
+
+// 휴대폰에서는 화면을 스크롤한 뒤에도 목차와 번호 이동을 사용할 수 있다.
+const phoneLayout=matchMedia('(max-width:932px),(max-width:1024px) and (orientation:portrait)')
+function setupPhoneNavigation(){
+ const dock=document.createElement('div')
+ dock.className='phoneDock'
+ dock.setAttribute('role','navigation')
+ dock.setAttribute('aria-label','슬라이드 이동')
+ dock.innerHTML=`<button aria-label="목차 열기" onclick="menu()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+ <button onclick="step(-1)" ${idx===0?'disabled':''}>‹ 이전</button>
+ <button aria-label="현재 ${idx+1}장, 전체 ${S.length}장. 번호 이동 및 검색" onclick="search()"><b>${idx+1}</b> / ${S.length}</button>
+ <button onclick="step(1)" ${idx===S.length-1?'disabled':''}>다음 ›</button>`
+ main.append(dock)
+}
+{
+ let gesture=null
+ const cancel=()=>{gesture=null}
+ main.addEventListener('touchstart',e=>{
+  cancel()
+  if(!phoneLayout.matches||e.touches.length!==1||box.open||app.classList.contains('open')||window.visualViewport?.scale>1.01)return
+  if(e.target.closest('a,button,input,select,textarea,label,video,iframe,.preview,.shot,[contenteditable]'))return
+  const t=e.touches[0]
+  if(t.clientX<30||t.clientX>innerWidth-30)return
+  gesture={x:t.clientX,y:t.clientY,start:performance.now(),pos:scrollY,page:idx}
+ },{passive:true})
+ main.addEventListener('touchmove',e=>{
+  if(gesture&&(e.touches.length!==1||Math.abs(e.touches[0].clientY-gesture.y)>44))cancel()
+ },{passive:true})
+ main.addEventListener('touchcancel',cancel,{passive:true})
+ main.addEventListener('touchend',e=>{
+  const g=gesture
+  cancel()
+  if(!g||g.page!==idx||box.open||app.classList.contains('open')||performance.now()-g.start>700||Math.abs(scrollY-g.pos)>6||!getSelection().isCollapsed)return
+  const t=e.changedTouches[0],dx=t.clientX-g.x,dy=t.clientY-g.y
+  if(Math.abs(dx)>Math.max(swipeThreshold(),Math.abs(dy)*2.5))step(dx<0?1:-1)
+ },{passive:true})
+ function swipeThreshold(){return Math.min(100,Math.max(60,innerWidth*.16))}
+ phoneLayout.addEventListener('change',()=>app.classList.remove('open'))
+ // 가상 키보드가 실제로 화면을 가릴 때만 하단 도구를 접는다.
+ function syncKeyboard(){
+  const viewport=window.visualViewport
+  const editing=document.activeElement?.matches('input,textarea')
+  const occupied=editing&&viewport&&viewport.scale===1&&innerHeight-viewport.height>120
+  app.classList.toggle('typingOnPhone',!!occupied&&phoneLayout.matches)
+  if(box.open&&viewport&&viewport.scale===1){
+   box.style.setProperty('--visible-height',viewport.height+'px')
+  }else box.style.removeProperty('--visible-height')
+ }
+ window.visualViewport?.addEventListener('resize',syncKeyboard)
+ document.addEventListener('focusin',syncKeyboard)
+ document.addEventListener('focusout',()=>requestAnimationFrame(syncKeyboard))
 }
