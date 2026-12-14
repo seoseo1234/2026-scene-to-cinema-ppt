@@ -61,7 +61,7 @@ function captureHelp(key){
 function skillStep(i){
  const [key,label,,rect]=skillPath[i]
  document.querySelectorAll('.skillPath button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
- $('.skillPicture').innerHTML='<button aria-label="'+label+' 확대" onclick="captureHelp(&quot;'+key+'&quot;)">'+markedCapture(key,label,rect)+'</button><small>강사 제공 화면　·　사진을 누르면 확대됩니다.</small>'
+ $('.skillPicture').innerHTML='<button aria-label="'+label+' 확대" onclick="captureHelp(&quot;'+key+'&quot;)">'+markedCapture(key,label,rect)+'</button><small>사진을 누르면 확대됩니다.</small>'
 }
 function manualSkill(st,id){
  $('.panel').hidden=true
@@ -72,6 +72,6 @@ function manualSkill(st,id){
  skillStep(0)
  }else{
  st.classList.add('skillForm')
- st.innerHTML='<div><h1>세 칸을 채우고 저장하세요</h1><p>한 칸씩 복사해 붙여 넣고, 마지막에 오른쪽 위 <b>만들기</b>를 누르세요.</p>'+['이름','설명','요청 사항'].map((label,i)=>'<div class="skillField"><div><b>'+label+'</b><p>'+(i===2?'프롬프트1 답변의 세 번째 블록을 복사하세요. 아래 예시는 영상 분석이 어려울 때만 사용합니다.':skillFields[i])+'</p></div>'+copyBtn(i===2?'예시 복사':label+' 복사','skillFields['+i+']')+'</div>').join('')+button('예시 요청 사항 보기','rule()','link')+'</div><div class="skillPicture"><button aria-label="스킬 양식 확대" onclick="captureHelp(&quot;form&quot;)">'+markedCapture('form','Gemini 수동 만들기 양식',[813,9,82,45,912,830])+'</button><small>양식을 눌러 확대하기　·　강사 제공</small></div>'
+ st.innerHTML='<div><h1>세 칸을 채우고 저장하세요</h1><p>한 칸씩 복사해 붙여 넣고, 마지막에 오른쪽 위 <b>만들기</b>를 누르세요.</p>'+['이름','설명','요청 사항'].map((label,i)=>'<div class="skillField"><div><b>'+label+'</b><p>'+(i===2?'프롬프트1 답변의 세 번째 블록을 복사하세요. 아래 예시는 영상 분석이 어려울 때만 사용합니다.':skillFields[i])+'</p></div>'+copyBtn(i===2?'예시 복사':label+' 복사','skillFields['+i+']')+'</div>').join('')+button('예시 요청 사항 보기','rule()','link')+'</div><div class="skillPicture"><button aria-label="스킬 양식 확대" onclick="captureHelp(&quot;form&quot;)">'+markedCapture('form','Gemini 수동 만들기 양식',[813,9,82,45,912,830])+'</button><small>양식을 눌러 확대하기</small></div>'
  }
 }

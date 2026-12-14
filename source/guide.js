@@ -7,7 +7,7 @@ const revise='이전 장면의 인물과 배경, 목소리, 한국어 대사를 
 const people='민준은 짧은 검은 머리에 회색 후드티를 입고 차분한 목소리로 말한다. 서윤은 단발머리에 노란 스웨터를 입고 밝고 또렷한 목소리로 말한다.'
 const script4="장면 1 (8초)\n햇살이 드는 교실 창가에서 회색 후드티를 입은 민준이 노트북을 가리킨다. 옆에는 노란 스웨터를 입은 서윤이 앉아 있다.\n가로 16:9. 눈높이에서 교실을 넓게 담고 카메라는 고정한다. 차분한 관찰 다큐 톤으로 배경음악 없이 한국어로 말한다.\n민준 “그대로 써도 될까?”\n\n장면 2 (8초)\n서윤이 노트북 옆에 과학 활동지를 펼친다.\n눈높이에서 두 사람의 허리 위가 보이도록 천천히 다가간다.\n서윤 “자료랑 비교해 보자.”\n\n장면 3 (8초)\n민준이 활동지 속 숫자에 연필로 밑줄을 긋는다.\n책상 위를 비스듬히 내려다보며 연필 끝이 화면을 채울 때까지 다가간다.\n민준 “여기 숫자가 다르네!”\n\n장면 4 (8초)\n서윤이 발표 노트의 숫자를 고치고 옆에 활동지 제목을 적는다.\n바로 위에서 노트를 가까이 잡고 손이 멈출 때까지 카메라를 고정한다.\n서윤 “근거도 적어 두자.”"
 function reviewScript(){show('리믹스용 4장면 대본','<textarea aria-label="대본 수정"></textarea>'+copyBtn('대본 복사',"$('#box textarea').value")+link('강사 리믹스'));$('#box textarea').value=script4}
-function fullShot(id){show('강사 제공 화면　'+(steps[id].caption||title(find(id))),'<img class="whole" src="'+screens[steps[id].key]+'" alt="강사 리믹스 전체 화면">');box.className='big'}
+function fullShot(id){show((steps[id].caption||title(find(id))),'<img class="whole" src="'+screens[steps[id].key]+'" alt="강사 리믹스 전체 화면">');box.className='big'}
 const ids=[15,21,47,55,51],drafts={},copyBtn=(label,expr)=>button(label,'copy('+expr+',this)','gold')
 function edit(n,raw=draftKeys[n-1]??false){
 let i=n-1
@@ -63,7 +63,7 @@ if(!guide)return
 let {key,lines,tool,url}=guide
 stage.className='stage lesson'
 if(tools[tool])act.insertAdjacentHTML('afterbegin',link(tool))
-let media=screens[key]?'<figure><button class="photo" onclick="zoom('+id+')" aria-label="화면 확대">'+screen(id)+'</button><figcaption>'+button('화면 확대','zoom('+id+')','link')+'<a target="_blank" rel="noopener noreferrer" href="'+url+'">캡처 출처 ↗</a></figcaption></figure>':key==='practice'?'<div class="sample"><b>복사할 연습 원문</b><p>'+sample.replaceAll('\n','<br>')+'</p></div>':'<div class="sample"><b>음악 설정 예시</b><p>길이　37초 (본편 32초 + 엔딩 5초)<br>보컬　가사 없는 연주<br>악기　피아노와 현악기</p><small>음악이 너무 크면 학생의 마지막 말이 또렷하게 들릴 때까지 낮추세요.</small></div>'
+let media=screens[key]?'<figure><button class="photo" onclick="zoom('+id+')" aria-label="화면 확대">'+screen(id)+'</button><figcaption>'+button('화면 확대','zoom('+id+')','link')+'</figcaption></figure>':key==='practice'?'<div class="sample"><b>복사할 연습 원문</b><p>'+sample.replaceAll('\n','<br>')+'</p></div>':'<div class="sample"><b>음악 설정 예시</b><p>길이　37초 (본편 32초 + 엔딩 5초)<br>보컬　가사 없는 연주<br>악기　피아노와 현악기</p><small>음악이 너무 크면 학생의 마지막 말이 또렷하게 들릴 때까지 낮추세요.</small></div>'
 stage.innerHTML='<div><h1>'+title(cur)+'</h1><ol>'+lines.map(t=>'<li>'+t+'</li>').join('')+'</ol></div>'+media
 buttons.innerHTML=''
 if(id===48){let n=3;buttons.innerHTML=copyBtn('프롬프트'+n+' 복사','currentText('+(n-1)+')')+button('전체 보기 · 수정','edit('+n+')','link')}
@@ -72,10 +72,10 @@ if(id===63)buttons.innerHTML=button('대본 입력으로','go(29)','gold')+butto
 if(id===66)buttons.innerHTML=copyBtn('첫 장면 복사','clips[0]')+button('전체 보기','clipEdit(0)','link')
 if(id===68)buttons.innerHTML=button('편집 시작','go(45)','gold')
 if(guide.focus){
- $('figcaption').innerHTML=button('화면 확대','zoom('+id+')','link')+button('전체 위치 보기','notebookView('+id+')','link')+'　강사 제공'
+ $('figcaption').innerHTML=button('화면 확대','zoom('+id+')','link')+button('전체 위치 보기','notebookView('+id+')','link')
 }
 if(key.startsWith('seo')){
-$('figcaption').innerHTML=button('부분 확대','zoom('+id+')','link')+button('전체 화면 보기','fullShot('+id+')','link')+'　강사 제공'
+$('figcaption').innerHTML=button('부분 확대','zoom('+id+')','link')+button('전체 화면 보기','fullShot('+id+')','link')
 if(id===29)buttons.innerHTML=copyBtn('4장면 대본 복사','script4')+button('전체 보기 · 수정','reviewScript()','link')
 if(id===37)buttons.innerHTML=copyBtn('인물 설명 복사','people')
 }
