@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "echo skip install",
+  "buildCommand": "mkdir -p public && cp '상상을 장면으로, 장면을 영화로.html' public/index.html",
+  "outputDirectory": "public"
+}
