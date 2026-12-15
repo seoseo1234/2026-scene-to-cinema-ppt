@@ -1,14 +1,14 @@
 const sample='연수용 가상 자료 「발표 전에 확인하기」\n1항. AI의 답변을 수업 자료와 비교해 봅시다.\n2항. 다른 내용이 있으면 수업 자료에서 근거를 찾고 발표문을 고칩니다.\n연습 사례. 수업 자료에는 씨앗이 5일 만에 싹텄다고 적혀 있지만 AI 답변에는 3일이라고 쓰여 있습니다.'
 const vals={'학교급':'초등학교','대상':'초등학교 5학년 학생','활용 장면':'과학 발표 수업 도입','주제':'AI 답변을 수업 자료와 비교하고 근거를 확인하기','씬 개수':'4개, 각 8초 안팎','3D 애니메이션 / 2D 만화 / 실사 시네마틱':'3D 애니메이션','분위기':'궁금증에서 시작해 차분하게 마무리','길이':'37초 (본편 32초와 엔딩 5초)','악기':'잔잔한 피아노와 가벼운 현악기','실제 사용한 자료 목록':'연수용 가상 자료 「발표 전에 확인하기」 1항과 2항. 별도 발행 기관이나 연도 없음','음악 정보':'연습용 예시. 실제 사용 음원은 교사가 확인 후 기록'}
 const fillPrompt=(t,v)=>t.replace(/{{(.*?)}}/g,(_,k)=>v[k]||k),filled=P.map(t=>fillPrompt(t,vals))
-const clips=['민준이 노트북을 가리키며 한국어로 “이 답을 그대로 써도 될까?”라고 묻는다. 두 학생을 함께 보여 준다.','서윤이 활동지에 적힌 참고 도서를 가리키며 한국어로 “도서관에서 같이 확인하자.”라고 말한다. 두 학생이 활동지와 노트북을 챙긴다.','민준이 노트북과 활동지를 나란히 놓고 활동지에 적힌 숫자에 밑줄을 그으며 한국어로 “이 숫자가 다르네!”라고 말한다. 연필 끝을 가까이 보여 준다.','서윤이 발표 노트를 고치며 한국어로 “근거도 적어 두자.”라고 말한다. 두 학생이 미소 짓는 모습으로 마무리한다.'].map((t,i)=>'3D 애니메이션, 가로 16:9. '+(i<2?'햇빛이 드는 교실 창가에':'학교 도서관 서가 옆 열람석에')+' 짧은 검은 머리와 회색 후드티의 민준, 단발머리와 노란 스웨터의 서윤이 앉아 있다. '+t+' 자연스러운 한국어 대사만 들리고 배경음악과 자막은 없다.')
-const where=['스킬 만들기의 ‘Gemini로 만들기’ 입력칸','이미지와 스킬을 선택한 대화','Vids 음악 설명','가이드라인 PDF를 첨부한 Gemini 새 대화','Vids ‘AI 생성 동영상’ → ‘수정’ 입력칸']
+const where=['스킬 만들기의 ‘Gemini로 만들기’ 입력칸','이미지와 스킬을 선택한 대화','가이드라인 PDF를 첨부한 Gemini 새 대화','스킬 만들기의 ‘Gemini로 만들기’ 입력칸','Flow Music 새 세션의 입력칸','Vids ‘AI 생성 동영상’ → ‘수정’ 입력칸']
 const revise='이전 장면의 인물과 배경, 목소리, 한국어 대사를 유지해 주세요. 민준이 연필을 쥔 오른손으로 활동지에 밑줄을 긋는 동작만 자연스럽게 이어 주세요.'
 const people='민준은 짧은 검은 머리에 회색 후드티를 입고 차분한 목소리로 말한다. 서윤은 단발머리에 노란 스웨터를 입고 밝고 또렷한 목소리로 말한다.'
 const script4="Scene 1 (8s)\nIn a sunlit classroom, Minjun in a gray hoodie points at his laptop. Seoyun in a yellow sweater sits beside him. In a steady eye-level wide shot, Minjun asks in Korean, “그대로 써도 될까?” Keep a quiet documentary feel, in 16:9 with no music.\n\nScene 2 (8s)\nAt the same classroom desk, the camera moves closer as Seoyun points to a book listed on their science worksheet. She says, “도서관에서 같이 확인하자.” They gather the worksheet and laptop.\n\nScene 3 (8s)\nAt a reading table beside the school library shelves, Minjun opens the laptop beside the same worksheet and the reference book. The camera follows his pencil as he underlines a number on the worksheet. He whispers, “여기 숫자가 다르네!”\n\nScene 4 (8s)\nAt the same library table, Seoyun corrects the number in her presentation notes and writes the worksheet title beside it. In a steady overhead close-up, she says, “근거도 적어 두자.” Hold until her pencil stops."
-function reviewScript(){show('리믹스용 4장면 대본','<textarea aria-label="대본 수정"></textarea>'+copyBtn('대본 복사',"$('#box textarea').value")+link('리믹스 스토리보드'));$('#box textarea').value=script4}
+const clips=script4.split('\n\n')
+function reviewScript(){show('예시 영어 스크립트 (4장면)','<textarea aria-label="대본 수정"></textarea>'+copyBtn('대본 복사',"$('#box textarea').value")+link('Flow'));$('#box textarea').value=script4}
 function fullShot(id){show((steps[id].caption||title(find(id))),'<img class="whole" src="'+screens[steps[id].key]+'" alt="리믹스 스토리보드 전체 화면">');box.className='big'}
-const ids=[15,21,47,55,51],drafts={},copyBtn=(label,expr)=>button(label,'copy('+expr+',this)','gold')
+const ids=[15,21,55,98,47,51],drafts={},copyBtn=(label,expr)=>button(label,'copy('+expr+',this)','gold')
 function edit(n,raw=draftKeys[n-1]??false){
 let i=n-1
 if(n===1){
@@ -20,8 +20,8 @@ show('프롬프트'+n+'　'+names[i],'<p class="guideTo">붙여 넣을 곳　'+w
 let key=n+'-'+raw,area=$('#box textarea');area.value=drafts[key]??(raw?P[i]:filled[i]);area.oninput=()=>drafts[key]=area.value
 }
 function resetDraft(n,raw){delete drafts[n+'-'+raw];delete accepted[n-1];delete draftKeys[n-1];refreshLabels();edit(n,raw)}
-function savePrompts(){save('연수 실습 프롬프트','1차시 준비물　「에듀테크 공교육 도입 가이드라인」 전체 PDF와 참고 유튜브 주소\n\n스킬 만들기　맞춤설정 → 스킬 → 만들기 → Gemini로 만들기에 프롬프트1을 붙여 넣습니다. 이름은 '+skillFields[0]+'입니다.\n보완 요청　'+skillFix+'\n예시 지침　'+skillFields[2]+'\n\n2차시 대체 예시 대본\n'+script4+'\n\n'+P.map((p,i)=>'프롬프트'+(i+1)+' '+names[i]+'　'+where[i]+'\n\n현재 적용본\n'+currentText(i)+'\n\n교안 원문\n'+p).join('\n\n')+'\n\n'+clips.map((s,i)=>'Flow 장면 '+(i+1)+'\n'+s).join('\n\n'))}
-function clipEdit(i){show('Flow 장면 '+(i+1),'<textarea aria-label="장면 설명"></textarea><div class="row">'+copyBtn('장면 복사',"$('#box textarea').value")+link('리믹스 스토리보드')+link('Flow')+'</div>');$('#box textarea').value=clips[i]}
+function savePrompts(){save('연수 실습 프롬프트','1차시 준비물　「에듀테크 공교육 도입 가이드라인」 전체 PDF와 참고 유튜브 주소\n\n스킬 만들기　맞춤설정 → 스킬 → 만들기 → Gemini로 만들기에 프롬프트1을 붙여 넣습니다. 이름은 '+skillFields[0]+'입니다.\n보완 요청　'+skillFix+'\n예시 지침　'+skillFields[2]+'\n\n예시 영어 스크립트\n'+script4+'\n\n'+P.map((p,i)=>'프롬프트'+(i+1)+' '+names[i]+'　'+where[i]+'\n\n현재 적용본\n'+currentText(i)+'\n\n교안 원문\n'+p).join('\n\n')+'\n\n'+toolAsks.map((a,i)=>'도구 수정 요청'+(i+1)+' '+a.title+'\n\n한국어\n'+a.ko+'\n\n영어 예시\n'+a.en).join('\n\n'))}
+function clipEdit(i){show('예시 스크립트 장면 '+(i+1),'<textarea aria-label="장면 설명"></textarea><div class="row">'+copyBtn('장면 복사',"$('#box textarea').value")+link('Flow')+'</div>');$('#box textarea').value=clips[i]}
 function practice(){show('붙여넣기 연습','<p>아래 칸을 누르고 Ctrl + V를 눌러 보세요.</p><textarea placeholder="이곳에 붙여 넣기" aria-label="연습 칸"></textarea><p id="result" role="status"></p>'+copyBtn('다시 복사','sample'));$('#box textarea').oninput=e=>$('#result').textContent=e.target.value.trim()===sample?'✓ 성공했습니다. 창을 닫고 다음 장으로 이동하세요.':'교안의 연습 원문을 복사해 다시 붙여 넣으세요.'}
 function screen(id){
 let {key,area}=steps[id]
@@ -47,18 +47,15 @@ function zoom(id){let s=steps[id];box.dataset.shot=id;show((steps[id].caption||t
 window.addEventListener('resize',()=>{if(steps[cur[0]])sizeShot(cur[0],main);if(box.open&&box.dataset.shot)sizeShot(box.dataset.shot,box)})
 function enhance(id){
 let guide=steps[id],stage=$('.stage'),buttons=$('.buttons'),act=$('.actions'),label=$('.label'),pr=ids.indexOf(id)+1
-const isPrompt=!!pr||[41,66,48,37].includes(id)
+const isPrompt=!!pr||[101,102,103].includes(id)
 main.classList.toggle('has-prompt',isPrompt)
 $('.panel').classList.add(isPrompt?'prompt-strip':'note-strip')
 if(!isPrompt&&guide)label.textContent='확인'
 if(pr){buttons.innerHTML=copyBtn('프롬프트 복사','currentText('+(pr-1)+')')+button(pr===1?'전체 보기':'전체 보기 · 수정','edit('+pr+')','link');label.textContent='프롬프트'+pr+'　연습 예시';$('.panel p').title=filled[pr-1]}
 
-if([28,31,34,36,39,41,42].includes(id)){act.insertAdjacentHTML('afterbegin',link('리믹스 스토리보드'));if([28,31].includes(id))buttons.innerHTML='<a target="_blank" rel="noopener noreferrer" class="gold" href="'+remix+'">리믹스 열기 ↗</a>'}
-if(id===59){$('.grid').innerHTML=names.map((t,i)=>'<div class="pick">'+button('<b>프롬프트'+(i+1)+'</b>'+t,'edit('+(i+1)+')')+copyBtn('복사','currentText('+i+')')+'</div>').join('')}
-if(id==28)buttons.innerHTML=button('대본 입력 안내','go(29)','gold')+button('접속이 안 돼요','go(63)','link')
-if(id==39)buttons.innerHTML=button('생성 방법','go(40)','gold')
-if(id===41){label.textContent='수정 프롬프트';buttons.innerHTML=copyBtn('수정 예시 복사','revise')}
-if(id==59)act.insertAdjacentHTML('afterbegin',button('리믹스 대본','reviewScript()'))
+if([28,31].includes(id)){act.insertAdjacentHTML('afterbegin',link('리믹스 스토리보드'));if([28,31].includes(id))buttons.innerHTML='<a target="_blank" rel="noopener noreferrer" class="gold" href="'+remix+'">리믹스 열기 ↗</a>'}
+if(id===59){$('.grid').classList.add('promptGrid');$('.grid').innerHTML=names.map((t,i)=>'<div class="pick">'+button('<b>프롬프트'+(i+1)+'</b>'+t,'edit('+(i+1)+')')+copyBtn('복사','currentText('+i+')')+'</div>').join('')+toolAsks.map((a,i)=>'<div class="pick ask">'+button('<b>수정 요청'+(i+1)+'</b>'+a.title,'askView('+i+')')+copyBtn('복사','toolAsks['+i+'].ko')+'</div>').join('')}
+if(id==59)act.insertAdjacentHTML('afterbegin',button('예시 스크립트','reviewScript()'))
 if(!guide)return
 let {key,lines,tool,url}=guide
 stage.className='stage lesson'
@@ -66,23 +63,13 @@ if(tools[tool])act.insertAdjacentHTML('afterbegin',link(tool))
 let media=screens[key]?'<figure><button class="photo" onclick="zoom('+id+')" aria-label="화면 확대">'+screen(id)+'</button><figcaption>'+button('화면 확대','zoom('+id+')','link')+'</figcaption></figure>':key==='practice'?'<div class="sample"><b>복사할 연습 원문</b><p>'+sample.replaceAll('\n','<br>')+'</p></div>':'<div class="sample"><b>음악 설정 예시</b><p>길이　37초 (본편 32초 + 엔딩 5초)<br>보컬　가사 없는 연주<br>악기　피아노와 현악기</p><small>음악이 너무 크면 학생의 마지막 말이 또렷하게 들릴 때까지 낮추세요.</small></div>'
 stage.innerHTML='<div><h1>'+title(cur)+'</h1><ol>'+lines.map(t=>'<li>'+t+'</li>').join('')+'</ol></div>'+media
 buttons.innerHTML=''
-if(id===48){let n=3;buttons.innerHTML=copyBtn('프롬프트'+n+' 복사','currentText('+(n-1)+')')+button('전체 보기 · 수정','edit('+n+')','link')}
-if(id===67){buttons.innerHTML='<div class="cliprow">'+clips.map((_,i)=>button((i+1)+'장면','clipEdit('+i+')','gold')).join('')+'</div>';label.textContent='장면별 프롬프트'}
-if(id===63)buttons.innerHTML=button('대본 입력으로','go(29)','gold')+button('일반 Flow 안내','go(65)','link')
-if(id===66)buttons.innerHTML=copyBtn('첫 장면 복사','clips[0]')+button('전체 보기','clipEdit(0)','link')
-if(id===68)buttons.innerHTML=button('편집 시작','go(45)','gold')
+if(id===63)buttons.innerHTML=button('영상 저장으로','go(42)','gold')+copyBtn('예시 스크립트 복사','script4')
 if(guide.focus){
  $('figcaption').innerHTML=button('화면 확대','zoom('+id+')','link')+button('전체 위치 보기','captureView('+id+')','link')
 }
 if(key.startsWith('seo')){
 $('figcaption').innerHTML=button('부분 확대','zoom('+id+')','link')+button('전체 화면 보기','fullShot('+id+')','link')
-if(id===29)buttons.innerHTML=copyBtn('4장면 대본 복사','script4')+button('전체 보기 · 수정','reviewScript()','link')
-if(id===37)buttons.innerHTML=copyBtn('인물 설명 복사','people')
 }
-if(id===64)label.textContent='일반 Flow 대체 경로'
-if(id===48){label.textContent='프롬프트3  음악';act.insertAdjacentHTML('afterbegin','<a target="_blank" rel="noopener noreferrer" href="https://support.google.com/docs/answer/16855124">음악 도움말 ↗</a>')}
-if(id===66)label.textContent='장면 프롬프트'
-if(id===37)label.textContent='인물 프롬프트'
 sizeShot(id,main)
 }
 

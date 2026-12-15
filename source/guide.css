@@ -176,3 +176,19 @@ nav .child b{flex:none;font-variant-numeric:tabular-nums}
  nav .child{padding:.2em .63em;line-height:1.26}
 }
 
+
+/* 수정 요청 한국어·영어 비교, 프롬프트 모음 9칸, 장면별 복사 */
+.askPair{display:grid;grid-template-columns:1fr 1fr;gap:1em}
+.askPair section{display:flex;flex-direction:column;align-items:flex-start;padding:1em 1.1em;border-radius:.8em;background:#f3f6fa}
+.askPair section+section{background:#fff7cf}
+.askPair p{flex:1;margin:.5em 0 1em;line-height:1.55}
+@media(max-width:800px){.askPair{grid-template-columns:1fr}}
+@media(min-width:933px){
+.stage .promptGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45em 1em}
+.stage.directory .promptGrid .pick{padding-block:.2em}
+nav .group:has(.child:nth-child(10)) .child.child{padding-block:.2em}
+nav .group:has(.child:nth-child(11)) .child.child{padding-block:.115em}
+.stage .promptGrid .ask{background:#fff7cf}
+}
+/* 장이 많은 차시를 펼쳐도 아래쪽 메뉴가 잘리지 않게 한다. */
+@media(min-width:933px){nav:has(.group:not(.navBottom *) .children) .navBottom{flex-shrink:0}}

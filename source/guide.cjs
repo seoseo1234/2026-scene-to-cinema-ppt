@@ -98,7 +98,7 @@ const out=template.replace('/*DATA*/',()=>JSON.stringify(data))
   .replace('</style>',()=>read('guide.css')+read('composition.css')+read('motion.css')+read('mobile.css')+'</style>')
   .replace('window.onpopstate=load;load()',()=>require('./marks.cjs')+'\n'+read('guide.js')+'\n'+read('support.js')+'\n'+read('composition.js')+'\n'+read('motion.js')+'\nwindow.onpopstate=load;load()')
   .replace(/function note\(\)\{show\('강사 메모　'\+pad\(cur\[0\]\),.*\r?\n/,'')
-  .replace('studentGuide,remix}=','studentGuide,remix,remixPrompt,badge}=')
+  .replace('studentGuide,remix}=','studentGuide,remix,remixPrompt,badge,toolAsks}=')
   .replace('enhance(+id);let bs=','enhance(+id);support(+id);composeSlide(+id);illustrateWorkshop(+id);let bs=')
   // 연수명은 PRD의 정식 명칭을 쓴다(사이드바 로고 이미지 대신 글자).
   .replace('<button class="logo" onclick="go(1)" aria-label="AI 영상 제작 워크숍 처음으로"></button>','<button class="logo brand" onclick="go(S[0][0])" aria-label="상상을 장면으로, 장면을 영화로 처음으로"><b>상상을 장면으로,<br>장면을 영화로</b><small>AI 스킬 제작부터 시네마틱 영상·음악 완성까지</small></button>')
