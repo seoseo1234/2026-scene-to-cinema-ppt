@@ -192,3 +192,13 @@ nav .group:has(.child:nth-child(11)) .child.child{padding-block:.115em}
 }
 /* 장이 많은 차시를 펼쳐도 아래쪽 메뉴가 잘리지 않게 한다. */
 @media(min-width:933px){nav:has(.group:not(.navBottom *) .children) .navBottom{flex-shrink:0}}
+/* 화면에서 바로 고치는 프롬프트 칸 */
+.preview textarea.src{width:100%;height:100%;margin:0;resize:none;font-family:inherit;cursor:text}
+.preview textarea.src:hover{border-color:#63bffc}
+.preview textarea.src:focus{outline:2px solid #0b76c5;outline-offset:1px}
+.editHint{color:#076bae;white-space:nowrap}
+.undoEdit{border:0;background:none;padding:0 .3em;font-size:1em;font-weight:700;color:#076bae;text-decoration:underline;white-space:nowrap;cursor:pointer}
+.undoEdit[hidden],.editHint[hidden]{display:none}
+.askPair textarea{flex:1;min-height:11em;margin:.5em 0 1em;background:#fff}
+.preview textarea.src{min-height:6.9em}
+@media(max-width:932px){#app .panel .preview textarea.src{height:9.5em}}
