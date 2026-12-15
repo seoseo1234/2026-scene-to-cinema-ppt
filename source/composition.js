@@ -1,7 +1,7 @@
 // 캡처의 비율과 실습 동작에 따라 화면을 배치한다.
 const compositions={
   skillIntro:[16],routeArt:[7],chapter:[14],sequence:[],glossary:[15],editor:[22],
-  reverse:[13,45,51,90,93,94,100],panorama:[19,40,53,91,95],
+  reverse:[13,45,51,90,92,93,94,100,106],panorama:[19,40,53,91,95],
   spotlight:[58,63],journal:[105],illustrated:[42,47,55],
   credits:[50],ledger:[74],directory:[59,60]
 }
@@ -41,7 +41,6 @@ function composeSlide(id){
  if(steps[id])sizeShot(id,main)
 }
 
-const skillFields=['flow-storyboard','첨부한 자료 한 장을 짧은 영화의 스토리보드 스크립트로 바꿔 장면마다 줄글로 씁니다.',ruleExample]
 const skillPath=[
  ['personalize','맞춤설정','왼쪽 메뉴에서 맞춤설정을 누릅니다.',[12,236,338,40,1460,655]],
  ['skills','스킬','위쪽 탭에서 스킬을 선택합니다.',[878,13,85,51,1620,480]],
@@ -53,7 +52,7 @@ function markedCapture(key,label,rect){
  return '<div class="captureOverview"><img class="whole" alt="'+label+'" src="'+screens[key]+'"><span class="clickTarget" style="left:'+100*x/w+'%;top:'+100*y/h+'%;width:'+100*a/w+'%;height:'+100*b/h+'%"></span></div>'
 }
 function captureHelp(key){
- let [file,label,,rect]=skillPath.find(s=>s[0]===key)||['form','세 칸을 채우고 오른쪽 위 만들기',null,[813,9,82,45,912,830]]
+ let [file,label,,rect]=skillPath.find(s=>s[0]===key)
  show(label,markedCapture(file,label,rect));box.className='big'
 }
 function skillStep(i){
@@ -65,13 +64,8 @@ function manualSkill(st,id){
  $('.panel').hidden=true
  $('.actions').insertAdjacentHTML('afterbegin',link('Gemini'))
  st.className='stage skillGuide'
- if(id===17){
  st.innerHTML='<div><h1>Gemini에게 스킬 만들기 부탁하기</h1><p>위쪽 Gemini 링크를 눌러 새 탭을 여세요. 네 번째 단계에서 ‘Gemini로 만들기’를 누르면 스킬을 만들어 주는 대화창이 열립니다.</p><div class="skillPath">'+skillPath.map((s,i)=>'<button onclick="skillStep('+i+')"><b>'+(i+1)+'　'+s[1]+'</b>'+s[2]+'</button>').join('')+'</div></div><div class="skillPicture"></div>'
  skillStep(0)
- }else{
- st.classList.add('skillForm')
- st.innerHTML='<div><h1>세 칸을 채우고 저장하세요</h1><p>한 칸씩 복사해 붙여 넣고, 마지막에 오른쪽 위 <b>만들기</b>를 누르세요.</p>'+['이름','설명','요청 사항'].map((label,i)=>'<div class="skillField"><div><b>'+label+'</b><p>'+(i===2?'프롬프트1 답변의 세 번째 블록을 복사하세요. 아래 예시는 영상 분석이 어려울 때만 사용합니다.':skillFields[i])+'</p></div>'+copyBtn(i===2?'예시 복사':label+' 복사','skillFields['+i+']')+'</div>').join('')+button('예시 요청 사항 보기','rule()','link')+'</div><div class="skillPicture"><button aria-label="스킬 양식 확대" onclick="captureHelp(&quot;form&quot;)">'+markedCapture('form','Gemini 수동 만들기 양식',[813,9,82,45,912,830])+'</button><small>양식을 눌러 확대하기</small></div>'
- }
 }
 
 // 실습 링크와 도입부의 역할 그림. 제목과 링크 이름은 그대로 읽히도록 한다.

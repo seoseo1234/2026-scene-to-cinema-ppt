@@ -7,10 +7,6 @@ function saveNotes(){
 save('강사 진행 메모','상상을 장면으로, 장면을 영화로\n\n목차와 같은 번호 순서로 진행하세요.\n'+pageOf(86)+'번에서 본 수업을 마치고 이후 자료는 필요할 때만 사용합니다.\n\n'+S.map((s,i)=>(i===0||S[i-1][1]!==s[1]?'\n'+groups[+s[1]]+'\n\n':'')+(i+1)+'　'+title(s)+'\n'+s[9]).join('\n\n'))
 }
 let custom=false
-// Gemini가 만든 스킬 초안에 필요한 규칙이 빠졌을 때 같은 대화에 보내는 문장
-const scriptFormat='이 스킬로 대본을 생성하거나 수정할 때마다 다음 두 부분을 순서대로 출력한다. 먼저 ‘Flow용 영어 스크립트’라는 제목 아래에 첫 장면부터 마지막 장면까지 한 번에 복사할 수 있도록 마크다운 코드 블록 하나에 모두 넣는다. 장면마다 블록을 나누지 않는다. 코드 블록 안에는 각 장면의 번호와 길이(예시 Scene 1 (8s)), 영어로 쓴 장면 묘사와 실제 대사만 넣는다. 인물 이름은 로마자로 쓰고 따옴표 안의 대사는 한국어로 유지한다. 장면 사이는 빈 줄로 구분한다. 마지막 장면 뒤에서 코드 블록을 닫는다. 제목, 한글 번역, 출처, 해설은 블록 안에 넣지 않는다. 이어서 ‘한글 번역 (이해용)’이라는 제목 아래 모든 장면을 같은 순서와 길이로 한국어로 번역한다. 장면 번호를 맞추고 대사는 그대로 둔다. 이 부분은 참고용이므로 코드 블록 없이 일반 문단으로만 쓴다.'
-const skillFix='방금 만든 스킬의 지침에 다음 규칙이 빠져 있다면 넣어서 다시 보여 줘. 장면마다 첫 줄에 장면 번호와 길이(5초, 8초, 10초 중 하나)를 쓰고, 그 아래는 항목을 나누지 않고 영화 시나리오의 지문처럼 줄글로 쓴다. 인물의 이름, 나이, 옷차림과 외모는 모든 장면에서 동일하게 유지한다. 이야기 속 행동이 바뀌는 지점에서 장소를 정확히 한 번 바꾼다. 앞 장면의 행동이나 소품으로 이동 이유를 보여 주고, 다음 장면 첫 문장에 새 장소를 명시한다. 이후 마지막 장면까지 두 번째 장소를 유지한다. 카메라 각도만 바꾸는 것은 장소 전환으로 세지 않는다. '+scriptFormat
-const ruleExample='너는 짧은 교육 영화의 스토리보드 작가다. 사용자가 첨부한 자료 한 장에서만 전할 내용을 가져오고 원문의 사실과 조건은 바꾸지 마라. 이미지가 흐리면 다시 요청하라. 자료의 핵심을 한 학생이 겪는 작은 사건으로 바꿔, 처음에는 망설이거나 실수하고 중간에 갈등을 겪다가 마지막에 스스로 깨닫는 흐름으로 만든다. 연출은 잔잔한 성장 드라마로 한다. 창으로 들어오는 오후 햇살과 부드러운 색감을 쓰고, 넓은 샷으로 공간을 먼저 보여 준 뒤 인물의 손과 표정으로 천천히 다가간다. 감정이 바뀌는 순간에는 클로즈업으로, 깨닫는 순간에는 카메라를 멈추고 잠시 정적을 둔다. 컷은 차분하게 넘기고 연필 소리, 의자 끄는 소리, 바람 소리처럼 교실의 작은 소리를 살린다. 장면마다 첫 줄에 장면 번호와 길이(5초, 8초, 10초 중 하나)를 쓰고, 그 아래는 항목을 나누지 않고 영화 시나리오의 지문처럼 줄글로 쓴다. 장소와 시간, 빛, 카메라가 보여 주는 것, 인물의 행동과 표정, 들리는 소리를 이어서 묘사한다. 인물의 이름, 나이, 옷차림과 외모는 모든 장면에서 동일하게 유지한다. 이야기 속 행동이 바뀌는 지점에서 장소를 정확히 한 번 바꾼다. 앞 장면의 행동이나 소품으로 이동 이유를 보여 주고, 다음 장면 첫 문장에 새 장소를 명시한다. 이후 마지막 장면까지 두 번째 장소를 유지한다. 카메라 각도만 바꾸는 것은 장소 전환으로 세지 않는다. '+scriptFormat
 const settings=['학교급','대상','활용 장면','주제','실제 사용한 자료 목록','음악 정보']
 function currentText(i){return accepted[i]??filled[i]}
 function setting(){
@@ -45,22 +41,22 @@ let src=$('.panel .src');if(src)src.textContent=currentText(n-1);else $('.panel 
 if(id===59)document.querySelectorAll('.pick:not(.ask) b').forEach((b,i)=>b.textContent='프롬프트'+(i+1)+(accepted[i]?' 수정':''))
 }
 function useSample(){show('연수용 가상 원문','<p class="excerpt"></p>'+copyBtn('원문 복사','sample')+button('원문 파일 저장','save("발표 전에 확인하기",sample)','link'));$('.excerpt').textContent=sample}
-function rule(){show('연출 스킬 지침 예시','<p>'+ruleExample+'</p>'+copyBtn('지침 복사','ruleExample')+link('Gemini'))}
 function record(){
 show('스크립트 검증 기록 작성하기','<p>Gemini 판정을 보고 장면 하나씩 적으세요. 아래 회색 글씨는 가상 예시입니다.</p><form id="record">'+['장면 번호','원문 근거','원문과 다른 점','고친 내용 또는 출처 줄','교사 확인'].map((k,i)=>'<label>'+k+'<input required placeholder="'+['장면 2','가이드라인, ○쪽, AI 활용 전-중-후 3단계','원문은 ‘검증 후 제출’인데 스크립트는 바로 제출','Gemini에 다시 요청해 원문대로 고침','근거 문장을 직접 읽고 일치 확인'][i]+'"></label>').join('')+'<label>첫 판정　<select><option>일치</option><option selected>불일치</option><option>원문에 없음</option></select></label><p>창을 닫기 전에 기록을 저장하세요.</p><button type="submit" class="gold">검증 기록 저장</button></form>')
 $('#record').onsubmit=e=>{e.preventDefault();save('검증기록',Array.from(e.target.querySelectorAll('label')).map(l=>l.firstChild.textContent+'　'+l.lastElementChild.value).join('\n'))}
 }
 const helpSets=[
 [[69,1,75,76,77,78,79,80],'원하는 슬라이드를 어떻게 찾나요?','메뉴에서 차시를 열고 화면 하단과 같은 번호를 찾으세요. 번호로 찾기에 숫자를 입력해도 됩니다.',7,'1차시 시작'],
-[[7,14,88,15],'영상이 분석되지 않아요','직접 영상을 보며 카메라 높이와 거리, 움직임, 분위기와 말투를 적고 같은 대화로 보내세요. 같은 대화에서 스킬 작성을 마치세요.',88,'다른 예고편 고르기'],
-[[16,17,18],'저장한 스킬이 보이지 않아요','스킬을 만든 Google 계정으로 로그인했는지 확인하세요. 만들던 대화를 다시 열어 저장을 마친 뒤 새 채팅에서 @를 입력하세요.',17,'스킬 메뉴 찾기'],
+[[7,14,88,15],'영상이 분석되지 않아요','직접 본 그림체, 색감, 빛, 분위기를 적어 같은 대화로 보내세요. 그래도 안 되면 ‘예시 스타일’을 복사해 쓰면 됩니다.',88,'다른 예고편 고르기'],
+[[16,17,98,18],'저장한 스킬이 보이지 않아요','스킬을 만든 Google 계정으로 로그인했는지 확인하세요. 만들던 대화를 다시 열어 저장을 마친 뒤 새 채팅에서 @를 입력하세요.',17,'스킬 메뉴 찾기'],
 [[13],'이미지 파일이 없어요','가이드라인 PDF를 열고 보여 줄 부분을 캡처합니다. 고르기 어렵다면 10쪽의 ‘활용 전·중·후’를 쓰세요. Windows에서는 캡처 알림을 누른 뒤 Ctrl + S로 저장할 폴더를 고르세요.',13,'한 컷 저장'],
-[[19,21],'스킬이 보이지 않아요','입력칸에 / 또는 @를 입력하세요. 스킬을 사용할 수 없다면 예시 지침을 이미지와 함께 넣고 프롬프트2를 이어 붙인 뒤 전송하세요.',19,'이미지 첨부'],
+[[21],'영어 스크립트가 한 번에 나오지 않아요','같은 대화에 “모든 장면을 코드 블록 하나에 넣어 다시 써 줘.”라고 보내세요. 이미지가 흐리다고 하면 다시 캡처해 올립니다.',13,'한 컷 다시 저장'],
 [[55,74],'원문과 다른 장면이 있어요','수정 요청문에 장면 번호와 원문 근거를 넣고 대본을 만든 Gemini 대화에 보내세요. 수정된 전체 대본은 프롬프트3으로 다시 대조하세요.',74,'대본 수정하기'],
 [[90,91],'Storyboard Studio가 안 보여요','프로젝트 안에서 왼쪽 ‘도구’를 누르고 위쪽 ‘템플릿’ 탭인지 확인하세요. 아래로 내리면 ‘프롬프트 입력’ 묶음에 파란 책 아이콘이 있습니다.',91,'도구 찾는 위치'],
+[[92,106],'시작 창이 사라졌어요','화면 오른쪽 위의 Style 메뉴를 확인하거나 Storyboard Studio를 다시 여세요. 시간이 부족하면 기본 스타일로 시작해도 됩니다.',92,'스타일 메뉴 위치'],
 [[93,94,95],'그림이 만들어지지 않아요','‘Generating images’가 보이면 기다리세요. 멈췄다면 Stop을 누르고 Autofill을 다시 누릅니다. 남은 크레딧도 확인하세요.',95,'스토리보드 단계'],
 [[96,87],'영상까지 만들 시간이 부족해요','한 장면만 만들거나 강사 시연을 보고 넘어가도 됩니다. 불편한 점을 느끼는 것이 목적입니다.',97,'2차시 시작'],
-[[97,98,99],'스킬이 영어를 한 번에 주지 않아요','같은 대화에 “영어 요청문 전체를 코드 블록 하나로 다시 써 줘.”라고 보내세요. 급하면 수정 요청 화면의 ‘영어 예시’를 복사해 쓰세요.',101,'영어 예시 보기'],
+[[97,99],'스킬이 영어를 한 번에 주지 않아요','같은 대화에 “영어 요청문 전체를 코드 블록 하나로 다시 써 줘.”라고 보내세요. 급하면 수정 요청 화면의 ‘영어 예시’를 복사해 쓰세요.',101,'영어 예시 보기'],
 [[100,101,102,103,104],'도구를 고쳤는데 그대로예요','미리보기에서 1단계부터 다시 눌러 보세요. 그래도 같으면 어디를 눌렀고 무엇이 안 됐는지 적어 다시 보냅니다. 세 번 넘게 막히면 강사 도구를 쓰세요.',63,'강사 도구 쓰기'],
 [[40,42],'영상이 만들어지지 않아요','남은 크레딧을 확인하세요. 정책 안내가 나오면 위험한 행동이나 실제 인물 이름을 빼고 다시 보냅니다. 버튼이 움직이지 않으면 강사 도구를 쓰세요.',63,'강사 도구 쓰기'],
 [[63],'강사 도구도 열리지 않아요','Chrome에서 로그인한 계정을 확인하고 링크를 다시 여세요. 그래도 안 되면 강사가 준비한 예비 영상으로 3차시를 시작합니다.',45,'영상 합치기'],
@@ -129,7 +125,7 @@ if(id===80){$('.stage').insertAdjacentHTML('beforeend','<figure class="trailer">
 if(id===69){wifiForm();$('.stage .desc')?.remove()}
 if(id===74)buttons.innerHTML=button('수정 요청문','fixScene()','selected')+button('검증 기록 작성','record()','gold')
 if(id===93)$('.actions').insertAdjacentHTML('afterbegin',button('복사 범위 보기','copyRange()','link'))
-if(id===15)buttons.insertAdjacentHTML('beforeend',button('예고편 주소 복사','movieRefs()','link'))
+if(id===15)buttons.insertAdjacentHTML('beforeend',button('예고편 주소 복사','movieRefs()','link')+button('예시 스타일','styleView()','link'))
 if(id===87)buttons.innerHTML=button('2차시 시작','go(97)','gold')
 if(id===85)buttons.innerHTML=button('출처 문구 복사','sourceLine()','gold')+button('내보내기로','go(53)','link')
 if(id===51)$('.actions').insertAdjacentHTML('afterbegin',button('출처 직접 넣기','go(85)','link'))
@@ -144,11 +140,11 @@ if(id===60)$('.grid')?.insertAdjacentHTML('beforeend',button('AI 표시 배지 �
 if(id===47){const bx=$('.buttons');if(bx)bx.insertAdjacentHTML('beforeend',button('Vids에서 만들기','vidsMusic()','link'))}
 if(id===45){const bx=$('.buttons');if(bx)bx.insertAdjacentHTML('beforeend',button('처음 접속하기','vidsStart()','link')+button('AI로 장면 고치기','vidsEdit()','link'))}
 if(id===84)$('.stage').classList.add('remixGain')
-if(id===93)$('.buttons').innerHTML=copyBtn('예시 스크립트 복사','script4')+button('시작 창 보기','flowView(0)','link')
-if(id===91)$('.buttons').innerHTML=button('도구·템플릿 위치 보기','flowView(1)','gold')
+if(id===93)$('.buttons').innerHTML=copyBtn('예시 스크립트 복사','script4')
+if(id===91)$('.buttons').innerHTML=button('도구·템플릿 위치 보기','flowView()','gold')
+if(id===106)$('.buttons').innerHTML=button('예시 스타일 보기','styleView()','gold')
 if(id===96)$('.buttons').innerHTML='<div class="cliprow">'+clips.map((_,i)=>button((i+1)+'장면','clipEdit('+i+')','gold')).join('')+'</div>'
-if(id===97)$('.buttons').innerHTML=button('스킬 만들기','go(98)','gold')
-if(id===98)$('.buttons').insertAdjacentHTML('beforeend',button('메뉴 위치 보기',"captureHelp('manual')",'link'))
+if(id===97)$('.buttons').innerHTML=button('스킬 알아보기','go(16)','gold')
 if(id>100&&id<104){$('.label').textContent='수정 요청'+(id-100);$('.buttons').innerHTML=copyBtn('한국어 복사','toolAsks['+(id-101)+'].ko')+button('영어 예시 보기','askView('+(id-101)+')','link');$('.actions').insertAdjacentHTML('afterbegin',link('Flow')+link('Gemini'))}
 if([96,99,104].includes(id))$('.actions').insertAdjacentHTML('afterbegin',link(id===99?'Gemini':'Flow'))
 // 021은 캡처 장이 되었으므로 프롬프트2 복사 버튼을 다시 달고, 겹친 도구 링크는 하나만 남긴다.
@@ -156,7 +152,7 @@ if(id===21){const bx=$('.buttons');if(bx)bx.innerHTML=copyBtn('프롬프트 복�
 {const seen=new Set();document.querySelectorAll('.actions a').forEach(x=>{if(seen.has(x.href))x.remove();else seen.add(x.href)})}
 refreshLabels()
 trimNotes(id)
-const extra={19:[20,'스킬 목록'],45:[46,'재생 위치']}
+const extra={45:[46,'재생 위치']}
 if(extra[id]){
  const [n,name]=extra[id]
  const caption=$('.stage figcaption')
@@ -173,7 +169,7 @@ function scriptSave(){show('Flow 스크립트 보관','<p>Gemini가 쓴 장면 �
 let a=$('#box textarea');a.value=savedScript;a.oninput=()=>{savedScript=a.value;box.querySelectorAll('.row button').forEach(b=>b.disabled=!savedScript.trim())};a.oninput()}
 function saveScriptFile(){if(savedScript.trim())save('Flow_스크립트',savedScript)}
 
-function flowView(i){show(i?'도구와 템플릿 위치':'Storyboard Studio 시작 창',i?markedCapture('flow-tools','왼쪽 도구와 위쪽 템플릿',[13,142,211,48,1916,943]).replace('</div>','<span class="clickTarget" style="left:52.2%;top:2%;width:4.8%;height:4.2%"></span></div>'):markedCapture('sb-start','스타일을 고르고 Get Started 누르기',[902,641,330,40,1914,937]));box.className='big'}
+function flowView(){show('도구와 템플릿 위치',markedCapture('flow-tools','왼쪽 도구와 위쪽 템플릿',[13,142,211,48,1916,943]).replace('</div>','<span class="clickTarget" style="left:52.2%;top:2%;width:4.8%;height:4.2%"></span></div>'));box.className='big'}
 function remixPromptView(i=0){
  show('Flow 수정 요청 '+(i+1)+' / 2','<div class="row">'+['① 대본·에셋','② 영상 생성'].map((t,n)=>button(t,'remixPromptView('+n+')',n===i?'selected':'')).join('')+'</div><p>'+(i?'①의 수정이 끝난 같은 도구에서 보내세요. 기존 대본과 인물 설정을 유지하면서 영상 생성을 연결합니다.':'Storyboard Studio의 수정 입력칸에 보내세요. 대본 입력칸과 캐릭터·배경 탭이 만들어지면 ②로 넘어갑니다.')+'</p><textarea readonly aria-label="수정 요청 내용"></textarea>'+copyBtn((i?'②':'①')+' 복사','remixPrompt['+i+']'))
  $('#box textarea').value=remixPrompt[i]
