@@ -99,7 +99,7 @@ dialog label input,dialog label textarea{margin:.35em 0 .7em}
 #app .cover .filmScene{left:19%;mask-image:linear-gradient(90deg,transparent,black 34%);background-position:99% 50%;background-size:204% 310%;background-repeat:no-repeat}
 .filmShade{background:linear-gradient(90deg,#041123f7 0%,#07162bde 25%,#061326aa 46%,transparent 75%),linear-gradient(0deg,#051225dd,transparent 36%,transparent 79%,#09112266)}
 #app .filmTitle{position:absolute;left:6.94%;top:27.28%;display:block}
-#app .filmTitle h1{color:#fff;font:900 6.11cqw/1.17 "Malgun Gothic",sans-serif;letter-spacing:-.417cqw;margin:0 0 2cqw;transform:none;-webkit-text-stroke:.11cqw}
+#app .filmTitle h1{color:#fff;font:900 6.11cqw/1.17 "Malgun Gothic","Noto Sans KR",Pretendard,sans-serif;letter-spacing:-.1cqw;margin:0 0 2cqw;transform:none;-webkit-text-stroke:.05cqw}
 .filmTitle strong{color:#ffd787}
 #app .filmTitle p{font-size:1.67cqw;letter-spacing:-.07cqw;margin:0;color:#f2f4fb;font-weight:500}
 .filmHead,.filmFoot{display:flex;align-items:center;position:absolute;left:7.22%;right:6.94%;justify-content:space-between;font-size:1.18cqw;font-weight:700}

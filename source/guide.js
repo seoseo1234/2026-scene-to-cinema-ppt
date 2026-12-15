@@ -1,7 +1,7 @@
 const sample='연수용 가상 자료 「발표 전에 확인하기」\n1항. AI의 답변을 수업 자료와 비교해 봅시다.\n2항. 다른 내용이 있으면 수업 자료에서 근거를 찾고 발표문을 고칩니다.\n연습 사례. 수업 자료에는 씨앗이 5일 만에 싹텄다고 적혀 있지만 AI 답변에는 3일이라고 쓰여 있습니다.'
 const vals={'학교급':'초등학교','대상':'초등학교 5학년 학생','활용 장면':'과학 발표 수업 도입','주제':'AI 답변을 수업 자료와 비교하고 근거를 확인하기','씬 개수':'4개, 각 8초 안팎','3D 애니메이션 / 2D 만화 / 실사 시네마틱':'3D 애니메이션','분위기':'궁금증에서 시작해 차분하게 마무리','길이':'37초 (본편 32초와 엔딩 5초)','악기':'잔잔한 피아노와 가벼운 현악기','실제 사용한 자료 목록':'연수용 가상 자료 「발표 전에 확인하기」 1항과 2항. 별도 발행 기관이나 연도 없음','음악 정보':'연습용 예시. 실제 사용 음원은 교사가 확인 후 기록'}
 const fillPrompt=(t,v)=>t.replace(/{{(.*?)}}/g,(_,k)=>v[k]||k),filled=P.map(t=>fillPrompt(t,vals))
-const where=['스킬 만들기의 ‘Gemini로 만들기’ 입력칸','이미지와 스킬을 선택한 대화','가이드라인 PDF를 첨부한 Gemini 새 대화','Gemini 새 대화','스킬 만들기의 ‘Gemini로 만들기’ 입력칸','Flow Music 새 세션의 입력칸','Vids ‘AI 생성 동영상’ → ‘수정’ 입력칸']
+const where=['스킬 만들기의 ‘Gemini로 만들기’ 입력칸','이미지와 스킬을 선택한 대화','가이드라인 PDF를 첨부한 Gemini 새 대화','Gemini 새 대화','Gemini 새 대화','Flow Music 새 세션의 입력칸','Vids ‘AI 생성 동영상’ → ‘수정’ 입력칸']
 const revise='이전 장면의 인물과 배경, 목소리, 한국어 대사를 유지해 주세요. 민준이 연필을 쥔 오른손으로 활동지에 밑줄을 긋는 동작만 자연스럽게 이어 주세요.'
 const people='민준은 짧은 검은 머리에 회색 후드티를 입고 차분한 목소리로 말한다. 서윤은 단발머리에 노란 스웨터를 입고 밝고 또렷한 목소리로 말한다.'
 const script4="Scene 1 (8s)\nIn a sunlit classroom, Minjun in a gray hoodie points at his laptop. Seoyun in a yellow sweater sits beside him. In a steady eye-level wide shot, Minjun asks in Korean, “그대로 써도 될까?” Keep a quiet documentary feel, in 16:9 with no music.\n\nScene 2 (8s)\nAt the same classroom desk, the camera moves closer as Seoyun points to a book listed on their science worksheet. She says, “도서관에서 같이 확인하자.” They gather the worksheet and laptop.\n\nScene 3 (8s)\nAt a reading table beside the school library shelves, Minjun opens the laptop beside the same worksheet and the reference book. The camera follows his pencil as he underlines a number on the worksheet. He whispers, “여기 숫자가 다르네!”\n\nScene 4 (8s)\nAt the same library table, Seoyun corrects the number in her presentation notes and writes the worksheet title beside it. In a steady overhead close-up, she says, “근거도 적어 두자.” Hold until her pencil stops."
@@ -10,7 +10,7 @@ function styleView(){show('예시 스타일','<p>Gemini가 영상을 분석하�
 const clips=script4.split('\n\n')
 function reviewScript(){show('예시 영어 스크립트 (4장면)','<textarea aria-label="대본 수정"></textarea>'+copyBtn('대본 복사',"$('#box textarea').value")+link('Flow'));$('#box textarea').value=script4}
 function fullShot(id){show((steps[id].caption||title(find(id))),'<img class="whole" src="'+screens[steps[id].key]+'" alt="리믹스 스토리보드 전체 화면">');box.className='big'}
-const ids=[107,21,55,15,98,47,51],drafts={},copyBtn=(label,expr)=>button(label,'copy('+expr+',this)','gold')
+const ids=[107,21,55,15,101,47,51],drafts={},copyBtn=(label,expr)=>button(label,'copy('+expr+',this)','gold')
 function edit(n,raw=draftKeys[n-1]??false){
 let i=n-1
 if(n===4){
@@ -22,7 +22,7 @@ show('프롬프트'+n+'　'+names[i],'<p class="guideTo">붙여 넣을 곳　'+w
 let key=n+'-'+raw,area=$('#box textarea');area.value=drafts[key]??(raw?P[i]:filled[i]);area.oninput=()=>drafts[key]=area.value
 }
 function resetDraft(n,raw){delete drafts[n+'-'+raw];delete accepted[n-1];delete draftKeys[n-1];refreshLabels();edit(n,raw)}
-function savePrompts(){save('연수 실습 프롬프트','1차시 준비물　「에듀테크 공교육 도입 가이드라인」 전체 PDF와 참고 유튜브 주소\n\n스킬 만들기　맞춤설정 → 스킬 → 만들기 → Gemini로 만들기에 1차시는 프롬프트1(flow-storyboard), 2차시는 프롬프트5(flow-tool-editor)를 붙여 넣습니다.\n\n예시 스타일\nStyle Name　'+styleSample[0]+'\nStyle Description　'+styleSample[1]+'\n\n예시 영어 스크립트\n'+script4+'\n\n'+P.map((p,i)=>'프롬프트'+(i+1)+' '+names[i]+'　'+where[i]+'\n\n현재 적용본\n'+currentText(i)+'\n\n교안 원문\n'+p).join('\n\n')+'\n\n'+toolAsks.map((a,i)=>'도구 수정 요청'+(i+1)+' '+a.title+'\n\n한국어\n'+a.ko+'\n\n영어 예시\n'+a.en).join('\n\n'))}
+function savePrompts(){save('연수 실습 프롬프트','1차시 준비물　「에듀테크 공교육 도입 가이드라인」 전체 PDF와 참고 유튜브 주소\n\n스킬 만들기　맞춤설정 → 스킬 → 만들기 → Gemini로 만들기에 프롬프트1(flow-storyboard)을 붙여 넣습니다. 2차시 도구 수정 요청은 프롬프트5로 Gemini에 영어 번역을 부탁해 Flow 도구 빌더에 붙여 넣습니다.\n\n예시 스타일\nStyle Name　'+styleSample[0]+'\nStyle Description　'+styleSample[1]+'\n\n예시 영어 스크립트\n'+script4+'\n\n'+P.map((p,i)=>'프롬프트'+(i+1)+' '+names[i]+'　'+where[i]+'\n\n현재 적용본\n'+currentText(i)+'\n\n교안 원문\n'+p).join('\n\n')+'\n\n'+toolAsks.map(a=>'도구 수정 요청 영어 예시 ('+a.title+')\n\n'+a.en).join('\n\n'))}
 function clipEdit(i){show('예시 스크립트 장면 '+(i+1),'<textarea aria-label="장면 설명"></textarea><div class="row">'+copyBtn('장면 복사',"$('#box textarea').value")+link('Flow')+'</div>');$('#box textarea').value=clips[i]}
 function practice(){show('붙여넣기 연습','<p>아래 칸을 누르고 Ctrl + V를 눌러 보세요.</p><textarea placeholder="이곳에 붙여 넣기" aria-label="연습 칸"></textarea><p id="result" role="status"></p>'+copyBtn('다시 복사','sample'));$('#box textarea').oninput=e=>$('#result').textContent=e.target.value.trim()===sample?'✓ 성공했습니다. 창을 닫고 다음 장으로 이동하세요.':'교안의 연습 원문을 복사해 다시 붙여 넣으세요.'}
 function screen(id){
@@ -49,14 +49,14 @@ function zoom(id){let s=steps[id];box.dataset.shot=id;show((steps[id].caption||t
 window.addEventListener('resize',()=>{if(steps[cur[0]])sizeShot(cur[0],main);if(box.open&&box.dataset.shot)sizeShot(box.dataset.shot,box)})
 function enhance(id){
 let guide=steps[id],stage=$('.stage'),buttons=$('.buttons'),act=$('.actions'),label=$('.label'),pr=ids.indexOf(id)+1
-const isPrompt=!!pr||[101,102,103].includes(id)
+const isPrompt=!!pr
 main.classList.toggle('has-prompt',isPrompt)
 $('.panel').classList.add(isPrompt?'prompt-strip':'note-strip')
 if(!isPrompt&&guide)label.textContent='확인'
 if(pr){buttons.innerHTML=copyBtn('프롬프트 복사','currentText('+(pr-1)+')')+button('전체 보기 · 수정','edit('+pr+')','link');label.textContent='프롬프트'+pr+'　연습 예시';$('.panel p').title=filled[pr-1]}
 
 if([28,31].includes(id)){act.insertAdjacentHTML('afterbegin',link('리믹스 스토리보드'));if([28,31].includes(id))buttons.innerHTML='<a target="_blank" rel="noopener noreferrer" class="gold" href="'+remix+'">리믹스 열기 ↗</a>'}
-if(id===59){$('.grid').classList.add('promptGrid');$('.grid').innerHTML=names.map((t,i)=>'<div class="pick">'+button('<b>프롬프트'+(i+1)+'</b>'+t,'edit('+(i+1)+')')+copyBtn('복사','currentText('+i+')')+'</div>').join('')+toolAsks.map((a,i)=>'<div class="pick ask">'+button('<b>수정 요청'+(i+1)+'</b>'+a.title,'askView('+i+')')+copyBtn('복사','toolAsks['+i+'].ko')+'</div>').join('')}
+if(id===59){$('.grid').classList.add('promptGrid');$('.grid').innerHTML=names.map((t,i)=>'<div class="pick">'+button('<b>프롬프트'+(i+1)+'</b>'+t,'edit('+(i+1)+')')+copyBtn('복사','currentText('+i+')')+'</div>').join('')+toolAsks.map((a,i)=>'<div class="pick ask">'+button('<b>영어 예시</b>'+a.title,'askView('+i+')')+copyBtn('복사','toolAsks['+i+'].en')+'</div>').join('')}
 if(id==59)act.insertAdjacentHTML('afterbegin',button('예시 스크립트','reviewScript()'))
 if(!guide)return
 let {key,lines,tool,url}=guide
