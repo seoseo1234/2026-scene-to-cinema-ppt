@@ -18,7 +18,7 @@ if(n===4){
  {const area=$('#box textarea');area.value=currentText(3);area.oninput=()=>setPrompt(4,area.value)}
  return
 }
-show('프롬프트'+n+'　'+names[i],'<p class="guideTo">붙여 넣을 곳　'+where[i]+'</p><div class="row">'+button(custom?'내 수업':'연습 예시','edit('+n+',false)',raw?'':'selected')+button('교안 원문','edit('+n+',true)',raw?'selected':'')+button('해당 단계로','go('+ids[i]+')','link')+'</div><p>'+(raw?'중괄호 안의 항목을 내 수업 내용으로 바꾸세요.':'아래 내용을 직접 수정할 수 있습니다.')+' ‘적용 후 복사’를 누르면 이 탭의 복사 버튼에도 반영됩니다. 새로고침하면 초기화됩니다.</p><p id="editWarn" role="alert"></p><textarea aria-label="전체 프롬프트"></textarea><div class="row">'+button('적용 후 복사','useEdit('+n+','+raw+',this)','gold')+link(which[i])+button('수정 초기화','resetDraft('+n+','+raw+')','link')+'</div>')
+show('프롬프트'+n+'　'+names[i],'<p class="guideTo">붙여 넣을 곳　'+where[i]+'</p><div class="row">'+button(custom?'내 수업':'연습 예시','edit('+n+',false)',raw?'':'selected')+button('교안 원문','edit('+n+',true)',raw?'selected':'')+(ids[i]===51?button('출처 직접 넣기','go(85)','link'):button('해당 단계로','go('+ids[i]+')','link'))+'</div><p>'+(raw?'중괄호 안의 항목을 내 수업 내용으로 바꾸세요.':'아래 내용을 직접 수정할 수 있습니다.')+' ‘적용 후 복사’를 누르면 이 탭의 복사 버튼에도 반영됩니다. 새로고침하면 초기화됩니다.</p><p id="editWarn" role="alert"></p><textarea aria-label="전체 프롬프트"></textarea><div class="row">'+button('적용 후 복사','useEdit('+n+','+raw+',this)','gold')+link(which[i])+button('수정 초기화','resetDraft('+n+','+raw+')','link')+'</div>')
 let key=n+'-'+raw,area=$('#box textarea');area.value=drafts[key]??(raw?P[i]:filled[i]);area.oninput=()=>drafts[key]=area.value
 }
 function resetDraft(n,raw){delete drafts[n+'-'+raw];delete accepted[n-1];delete draftKeys[n-1];refreshLabels();edit(n,raw)}

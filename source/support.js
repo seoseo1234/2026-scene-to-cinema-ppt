@@ -79,7 +79,7 @@ const helpSets=[
 [[63],'강사 도구도 열리지 않아요','Chrome에서 로그인한 계정을 확인하고 링크를 다시 여세요. 그래도 안 되면 강사가 준비한 예비 영상으로 3차시를 시작합니다.',45,'영상 합치기'],
 [[47],'Flow Music이 열리지 않아요','실습 계정으로 로그인했는지 확인하세요. 접속할 수 없다면 Vids의 ‘음악’에서 같은 프롬프트로 만들 수 있습니다.',105,'음악 넣기'],
 [[45,105,50,53,58],'편집하다가 순서가 꼬였어요','Ctrl + Z로 되돌리세요. 원본 영상은 따로 남아 있으니 새 동영상에서 번호 순서대로 다시 넣어도 됩니다.',45,'영상 합치기'],
-[[51,85],'출처가 틀리거나 읽기 어려워요','수정 전 영상을 열고 텍스트 상자로 직접 입력하세요. 마지막 두 초를 재생하며 배지와 겹치지 않는지 봅니다.',85,'출처 직접 넣기']]
+[[50,85],'출처가 틀리거나 읽기 어려워요','수정 전 영상을 열고 텍스트 상자로 직접 입력하세요. 마지막 두 초를 재생하며 배지와 겹치지 않는지 봅니다.',85,'출처 직접 넣기']]
 function help(){
 let [_,q,a,n,t]=helpSets.find(g=>g[0].includes(+cur[0]))||helpSets[0]
 show('지금 단계에서 막혔나요?','<h3>'+q+'</h3><p>'+a+'</p>'+button(t,'go('+n+')','gold')+'<h3>다시 합류하기</h3><div class="row">'+button('번호로 찾기','search()','link')+button('한 컷 캡처','go(13)','link')+button('예시 지침','rule()','link')+button('4장면 대본','reviewScript()','link')+button('내 수업 설정','setting()','link')+'</div><p>원래 화면으로 돌아가려면 창을 닫으세요. 다른 장으로 이동했다면 브라우저의 뒤로 가기를 누르세요.</p>')
@@ -153,14 +153,12 @@ if(id===93)$('.actions').insertAdjacentHTML('afterbegin',button('복사 범위 �
 if(id===15)buttons.insertAdjacentHTML('beforeend',button('예고편 고르기','movieRefs()','link')+button('예시 스타일','styleView()','link'))
 if(id===87)buttons.innerHTML=button('2차시 시작','go(97)','gold')
 if(id===85)buttons.innerHTML=button('출처 문구 복사','sourceLine()','gold')+button('내보내기로','go(53)','link')
-if(id===51)$('.actions').insertAdjacentHTML('afterbegin',button('출처 직접 넣기','go(85)','link'))
 if(id===59||ids.filter(i=>i!==15).includes(id))$('.actions').insertAdjacentHTML('afterbegin',button('내 수업','setting()','link'))
 
 if(id===60)$('.grid')?.insertAdjacentHTML('beforeend',button('학생용 가이드라인 PDF 내려받기','downloadGuide()'))
 promptPanel(id)
 // 3차시: 교육청 AI 표시 배지 내려받기, Vids 음악 화면, Omni로 장면 고치기
 if(id===50){const bx=$('.buttons');if(bx)bx.innerHTML=button('AI 표시 배지 내려받기','downloadBadge()','gold')+button('넣은 모습 보기','badgeDone()','link')}
-if(id===51){const bx=$('.buttons');if(bx)bx.innerHTML=copyBtn('프롬프트 복사','currentText(6)')+button('전체 보기 · 수정','edit(7)','link')+button('구간 선택 화면','vidsSegment()','link')}
 if(id===60)$('.grid')?.insertAdjacentHTML('beforeend',button('AI 표시 배지 내려받기 (서울특별시교육청)','downloadBadge()'))
 if(id===47){const bx=$('.buttons');if(bx)bx.insertAdjacentHTML('beforeend',button('Vids에서 만들기','vidsMusic()','link'))}
 if(id===45){const bx=$('.buttons');if(bx)bx.insertAdjacentHTML('beforeend',button('처음 접속하기','vidsStart()','link')+button('AI로 장면 고치기','vidsEdit()','link'))}
