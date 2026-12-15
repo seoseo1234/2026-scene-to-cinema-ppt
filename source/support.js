@@ -8,7 +8,24 @@ save('강사 진행 메모','상상을 장면으로, 장면을 영화로\n\n목�
 }
 let custom=false
 const settings=['학교급','대상','활용 장면','주제','실제 사용한 자료 목록','음악 정보']
-function currentText(i){return accepted[i]??filled[i]}
+// 고른 유튜브 주소는 이 브라우저에만 저장하고, 스타일 프롬프트(4번) 첫 줄에 넣는다.
+const STYLE=3,refBlank='(유튜브 주소)',isYoutube=v=>/^(https?:\/\/)?((www|m|music)\.)?(youtube\.com|youtu\.be)\/\S+$/i.test(v)
+let refLink='';try{refLink=localStorage.getItem('refLink')||''}catch{}
+const refUse=()=>isYoutube(refLink)?refLink:''
+const withRef=(i,t)=>i===STYLE&&refUse()?t.replace(refBlank,()=>refUse()):t
+function currentText(i){return withRef(i,accepted[i]??filled[i])}
+function setRef(v){
+const old=refUse();refLink=v.trim();try{refLink?localStorage.setItem('refLink',refLink):localStorage.removeItem('refLink')}catch{}
+if(old&&accepted[STYLE])accepted[STYLE]=accepted[STYLE].replace(old,()=>refUse()||refBlank)
+refState();refreshLabels()
+}
+function refState(){const s=$('.refBox small'),b=$('.refBox button');if(!s)return
+b.disabled=!refLink
+s.textContent=!refLink?'유튜브 주소를 입력하세요.':refUse()?'✓ 입력했어요. 스토리보드를 열 때 프롬프트에 자동으로 들어갑니다.':'유튜브 주소가 맞는지 확인하세요.'
+s.classList.toggle('warn',!!refLink&&!refUse())}
+const refBox=()=>'<label for="refInput">내 레퍼런스 링크</label><input id="refInput" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://youtu.be/…"><button type="button" onclick="enterRef()">입력</button><small role="status"></small>'
+function wireRef(){const i=$('#refInput');i.value=refLink;i.oninput=()=>setRef(i.value);i.onkeydown=e=>{if(e.key==='Enter')enterRef()};refState()}
+function enterRef(){setRef($('#refInput').value);if(refLink)toast(refUse()?'레퍼런스 링크를 입력했습니다.':'유튜브 주소가 맞는지 확인하세요.')}
 function setting(){
 show('내 수업에 맞추기','<p>학교급과 대상, 활용 장면을 적으세요. 학생 이름은 쓰지 마세요.</p><form id="setup">'+settings.map((k,i)=>'<label>'+k+'<input '+(i<3?'required':'')+' placeholder="'+['중학교','2학년','역사 수업 도입','두 사료의 작성 시기 비교','자료명, 기관, 연도, 쪽수','사용한 음악의 제목 또는 제작 방식'][i]+'"></label>').join('')+'<p>적용하면 연습 자료와 이전 개별 수정본을 빼고 프롬프트를 다시 만듭니다. 새로고침하면 초기화됩니다.</p><button class="gold" type="submit">내 수업 적용</button></form>'+button('연습 예시로 돌아가기','applySettings(false)','link'))
 let form=$('#setup')
@@ -34,7 +51,7 @@ copy(text,el);refreshLabels()
 function refreshLabels(){
 let id=+cur[0],n=ids.indexOf(id)+1
 if(n){
-let tag=accepted[n-1]?'수정본':n<=3||n===5?'실습':custom?'내 수업':'연습 예시'
+let tag=accepted[n-1]?'수정본':[1,2,4,5].includes(n)?'실습':custom?'내 수업':'연습 예시'
 $('.panel .label').textContent='프롬프트'+n+'　'+tag
 let src=$('.panel .src');if(src){if(src.value!==currentText(n-1)&&document.activeElement!==src)src.value=currentText(n-1);showEdited(!!accepted[n-1])}
 }
@@ -47,10 +64,11 @@ $('#record').onsubmit=e=>{e.preventDefault();save('검증기록',Array.from(e.ta
 }
 const helpSets=[
 [[69,1,75,76,77,78,79,80],'원하는 슬라이드를 어떻게 찾나요?','메뉴에서 차시를 열고 화면 하단과 같은 번호를 찾으세요. 번호로 찾기에 숫자를 입력해도 됩니다.',7,'1차시 시작'],
-[[7,14,88,15],'영상이 분석되지 않아요','직접 본 그림체, 색감, 빛, 분위기를 적어 같은 대화로 보내세요. 그래도 안 되면 ‘예시 스타일’을 복사해 쓰면 됩니다.',88,'다른 예고편 고르기'],
+[[7,14,88],'어떤 영상을 골라야 할지 모르겠어요','줄거리보다 그림체와 색감, 빛이 마음에 드는 영상을 고르세요. 주소를 ‘내 레퍼런스 링크’에 입력해 두면 나중에 바꿀 수도 있습니다.',88,'예고편 고르기'],
+[[15],'영상이 분석되지 않아요','직접 본 그림체, 색감, 빛, 분위기를 적어 같은 대화로 보내세요. 그래도 안 되면 ‘예시 스타일’을 복사해 쓰면 됩니다.',88,'다른 예고편 고르기'],
 [[16,17,107,18],'저장한 스킬이 보이지 않아요','스킬을 만든 Google 계정으로 로그인했는지 확인하세요. 만들던 대화를 다시 열어 저장을 마친 뒤 새 채팅에서 @를 입력하세요.',17,'스킬 메뉴 찾기'],
-[[13,19,21],'영어 스크립트가 한 번에 나오지 않아요','같은 대화에 “모든 장면을 코드 블록 하나에 넣어 다시 써 줘.”라고 보내세요. 이미지가 흐리다고 하면 다시 캡처해 올립니다.',13,'한 컷 다시 저장'],
-[[55,74],'원문과 다른 장면이 있어요','수정 요청문에 장면 번호와 원문 근거를 넣고 대본을 만든 Gemini 대화에 보내세요. 수정된 전체 대본은 프롬프트4로 다시 대조하세요.',74,'대본 수정하기'],
+[[13,19,21],'영어 스크립트가 한 번에 나오지 않아요','같은 대화에 “모든 장면을 코드 블록 하나에 넣어 다시 써 줘.”라고 보내세요. 이미지가 흐리다고 하면 다시 캡처해 올립니다.',13,'한 컷 다시 캡처'],
+[[55,74],'원문과 다른 장면이 있어요','수정 요청문에 장면 번호와 원문 근거를 넣고 대본을 만든 Gemini 대화에 보내세요. 수정된 전체 대본은 프롬프트3으로 다시 대조하세요.',74,'대본 수정하기'],
 [[90,91],'Storyboard Studio가 안 보여요','프로젝트 안에서 왼쪽 ‘도구’를 누르고 위쪽 ‘템플릿’ 탭인지 확인하세요. 아래로 내리면 ‘프롬프트 입력’ 묶음에 파란 책 아이콘이 있습니다.',91,'도구 찾는 위치'],
 [[92,106],'시작 창이 사라졌어요','화면 오른쪽 위의 Style 메뉴를 확인하거나 Storyboard Studio를 다시 여세요. 시간이 부족하면 기본 스타일로 시작해도 됩니다.',92,'스타일 메뉴 위치'],
 [[93,94,95],'그림이 만들어지지 않아요','‘Generating images’가 보이면 기다리세요. 멈췄다면 Stop을 누르고 Autofill을 다시 누릅니다. 남은 크레딧도 확인하세요.',95,'스토리보드 단계'],
@@ -64,7 +82,7 @@ const helpSets=[
 [[51,85],'출처가 틀리거나 읽기 어려워요','수정 전 영상을 열고 텍스트 상자로 직접 입력하세요. 마지막 두 초를 재생하며 배지와 겹치지 않는지 봅니다.',85,'출처 직접 넣기']]
 function help(){
 let [_,q,a,n,t]=helpSets.find(g=>g[0].includes(+cur[0]))||helpSets[0]
-show('지금 단계에서 막혔나요?','<h3>'+q+'</h3><p>'+a+'</p>'+button(t,'go('+n+')','gold')+'<h3>다시 합류하기</h3><div class="row">'+button('번호로 찾기','search()','link')+button('한 컷 저장','go(13)','link')+button('예시 지침','rule()','link')+button('4장면 대본','reviewScript()','link')+button('내 수업 설정','setting()','link')+'</div><p>원래 화면으로 돌아가려면 창을 닫으세요. 다른 장으로 이동했다면 브라우저의 뒤로 가기를 누르세요.</p>')
+show('지금 단계에서 막혔나요?','<h3>'+q+'</h3><p>'+a+'</p>'+button(t,'go('+n+')','gold')+'<h3>다시 합류하기</h3><div class="row">'+button('번호로 찾기','search()','link')+button('한 컷 캡처','go(13)','link')+button('예시 지침','rule()','link')+button('4장면 대본','reviewScript()','link')+button('내 수업 설정','setting()','link')+'</div><p>원래 화면으로 돌아가려면 창을 닫으세요. 다른 장으로 이동했다면 브라우저의 뒤로 가기를 누르세요.</p>')
 }
 const trailer='57AGOY2StAo'
 const trailerUrl='https://www.youtube.com/watch?v='+trailer
@@ -72,7 +90,7 @@ const trailerUrl='https://www.youtube.com/watch?v='+trailer
 // 화면의 프롬프트 칸에서 고친 내용은 복사 버튼, 전체 보기, 프롬프트 모음에 바로 반영된다.
 const askOriginal=toolAsks.map(a=>a.ko)
 function setPrompt(n,v){const raw=draftKeys[n-1]??false,base=raw?P[n-1]:filled[n-1]
-if(!v.trim()||v===filled[n-1]){delete accepted[n-1];delete draftKeys[n-1];delete drafts[n+'-'+raw]}else{accepted[n-1]=v;draftKeys[n-1]=raw;drafts[n+'-'+raw]=v}
+if(!v.trim()||v===filled[n-1]||v===withRef(n-1,filled[n-1])){delete accepted[n-1];delete draftKeys[n-1];delete drafts[n+'-'+raw]}else{accepted[n-1]=v;draftKeys[n-1]=raw;drafts[n+'-'+raw]=v}
 refreshLabels()}
 function setAsk(i,v){toolAsks[i].ko=v.trim()?v:askOriginal[i];showEdited(toolAsks[i].ko!==askOriginal[i])}
 function showEdited(on){const b=$('.panel .undoEdit'),h=$('.panel .editHint');if(b)b.hidden=!on;if(h)h.hidden=on}
@@ -132,11 +150,11 @@ if(id===80){$('.stage').insertAdjacentHTML('beforeend','<figure class="trailer">
 if(id===69){wifiForm();$('.stage .desc')?.remove()}
 if(id===74)buttons.innerHTML=button('수정 요청문','fixScene()','selected')+button('검증 기록 작성','record()','gold')
 if(id===93)$('.actions').insertAdjacentHTML('afterbegin',button('복사 범위 보기','copyRange()','link'))
-if(id===15)buttons.insertAdjacentHTML('beforeend',button('예고편 주소 복사','movieRefs()','link')+button('예시 스타일','styleView()','link'))
+if(id===15)buttons.insertAdjacentHTML('beforeend',button('예고편 고르기','movieRefs()','link')+button('예시 스타일','styleView()','link'))
 if(id===87)buttons.innerHTML=button('2차시 시작','go(97)','gold')
 if(id===85)buttons.innerHTML=button('출처 문구 복사','sourceLine()','gold')+button('내보내기로','go(53)','link')
 if(id===51)$('.actions').insertAdjacentHTML('afterbegin',button('출처 직접 넣기','go(85)','link'))
-if(id===59||ids.slice(1).includes(id))$('.actions').insertAdjacentHTML('afterbegin',button('내 수업','setting()','link'))
+if(id===59||ids.filter(i=>i!==15).includes(id))$('.actions').insertAdjacentHTML('afterbegin',button('내 수업','setting()','link'))
 
 if(id===60)$('.grid')?.insertAdjacentHTML('beforeend',button('학생용 가이드라인 PDF 내려받기','downloadGuide()'))
 promptPanel(id)
@@ -155,10 +173,12 @@ if(id===97)$('.buttons').innerHTML=button('스킬 만들기','go(98)','gold')
 if(id>100&&id<104){$('.label').textContent='수정 요청'+(id-100);$('.buttons').innerHTML=copyBtn('한국어 복사','toolAsks['+(id-101)+'].ko')+button('영어 예시 보기','askView('+(id-101)+')','link');$('.actions').insertAdjacentHTML('afterbegin',link('Flow')+link('Gemini'))}
 if([96,99,104].includes(id))$('.actions').insertAdjacentHTML('afterbegin',link(id===99?'Gemini':'Flow'))
 // 021은 캡처 장이 되었으므로 프롬프트2 복사 버튼을 다시 달고, 겹친 도구 링크는 하나만 남긴다.
-if(id===21){const bx=$('.buttons');if(bx)bx.innerHTML=copyBtn('프롬프트 복사','currentText(2)')+button('전체 보기 · 수정','edit(3)','link')}
+if(id===21){const bx=$('.buttons');if(bx)bx.innerHTML=copyBtn('프롬프트 복사','currentText(1)')+button('전체 보기 · 수정','edit(2)','link')}
 {const seen=new Set();document.querySelectorAll('.actions a').forEach(x=>{if(seen.has(x.href))x.remove();else seen.add(x.href)})}
 refreshLabels()
 trimNotes(id)
+// 레퍼런스를 고르는 두 장 아래에 링크를 적어 두는 칸을 둔다.
+if(id===14||id===88){const p=$('.panel');p.hidden=false;p.className='panel refPanel refBox';p.innerHTML=refBox();wireRef()}
 const extra={45:[46,'재생 위치']}
 if(extra[id]){
  const [n,name]=extra[id]
@@ -183,7 +203,7 @@ function remixPromptView(i=0){
 }
 function lessonOne(id){
  const st=$('.stage'),strip=$('.panel')
- if([7,14,22].includes(id))strip.hidden=true
+ if([7,22].includes(id))strip.hidden=true
  if(id===13)st.querySelector('h1').insertAdjacentHTML('afterend','<div class="guideDownload"><button type="button" onclick="downloadGuide()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>학생용 가이드라인 PDF 다운로드<small>30쪽　·　1.48 MB</small></span></button></div>')
  if(id===17)manualSkill(st,id)
  if(id===7){
@@ -193,8 +213,7 @@ function lessonOne(id){
  }
  if(id===15){
  const desc=st.querySelector('.desc')
- desc.innerHTML='<span>바꾸기 전</span>참고할 유튜브 영상: <mark>(유튜브 주소)</mark><span>바꾼 후 예시</span>참고할 유튜브 영상: <strong>https://youtu.be/…</strong>'
- desc.classList.add('addressExample')
+ desc.insertAdjacentHTML('afterend','<div class="refBox">'+refBox()+'</div>');wireRef()
  }
  if(id===16)$('.buttons').innerHTML=button('스킬 만들기','go(17)','gold')
  if(id===22){
@@ -276,7 +295,7 @@ function showMovieSlide(){
  movieShow()
 }
 function movieRefs(){
- show('예고편 주소 복사',movieFrame('<p>복사한 주소를 프롬프트1의 (유튜브 주소) 자리에 붙여 넣으세요.</p>'))
+ show('예고편 주소 복사',movieFrame('<p>고른 주소를 ‘내 레퍼런스 링크’ 칸에 입력하세요.</p>'))
  box.className='big'
  movieShow()
 }

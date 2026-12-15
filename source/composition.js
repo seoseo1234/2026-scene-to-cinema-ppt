@@ -25,6 +25,7 @@ function composeSlide(id){
  if(id===7)stage.querySelectorAll('.rows button').forEach((b,i)=>still(b,[1,3,2][i]))
  if(id===14||type==='illustrated')still(lead,({14:3,42:5,47:4,55:1})[id])
  // 042: 영상 저장은 실제 Flow 다운로드 메뉴를 보여 준다.
+ if(id===47||id===55)stage.classList.add('tightLead')
  if(id===42){const art=lead.querySelector('.art.still');if(art){stage.classList.add('saveShot');art.style.background='none';art.removeAttribute('aria-hidden');art.innerHTML=markedCapture('flow-download','Flow 다운로드: 360p 원본 크기',[475,265,340,145,830,520])}}
  if(type==='panorama'){
    const heading=document.createElement('div')
@@ -38,7 +39,24 @@ function composeSlide(id){
    stage.prepend(lead.querySelector('h1'))
  }
  if(id===21)stage.classList.remove('L-flip')
+ if(id===13){const f=stage.querySelector('figure');f.className='keyFigure';f.innerHTML=captureKeys()+'<figcaption>'+button('캡처할 부분 예시 보기','captureView(13)','link')+'</figcaption>'}
  if(steps[id])sizeShot(id,main)
+}
+
+// 013: 캡처에 쓰는 세 키가 키보드 왼쪽 아래 어디에 있는지 그린다.
+function captureKeys(){
+ const rows=[[['Tab',84],'Qㅂ','Wㅈ','Eㄷ','Rㄱ','Tㅅ'],[['Caps',100],'Aㅁ','Sㄴ','Dㅇ','Fㄹ','Gㅎ'],[['Shift',130],'Zㅋ','Xㅌ','Cㅊ','Vㅍ','Bㅠ'],[['Ctrl',80],['Fn',56],['Win',64],['Alt',64],['',180]]]
+ const on={Win:1,Shift:2,S:3};let out=''
+ rows.forEach((row,r)=>{let x=8
+  for(const k of row){const [name,w]=Array.isArray(k)?k:[k[0],56],y=10+r*64,n=on[name]
+   out+='<g class="'+(n?'on':'')+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="56" rx="9"/>'
+   if(name==='Win')out+='<path d="M'+(x+23)+' '+(y+12)+'h8v8h-8zm10 0h8v8h-8zm-10 10h8v8h-8zm10 0h8v8h-8z"/><text x="'+(x+32)+'" y="'+(y+47)+'" font-size="14">Win</text>'
+   else out+='<text x="'+(x+w/2)+'" y="'+(y+35)+'" font-size="'+(name.length>1?17:21)+'">'+name+(Array.isArray(k)?'':'<tspan dx="5" font-size="13">'+k[1]+'</tspan>')+'</text>'
+   if(n)out+='<circle cx="'+(x+5)+'" cy="'+(y+3)+'" r="12"/><text class="num" x="'+(x+5)+'" y="'+(y+8)+'" font-size="15">'+n+'</text>'
+   out+='</g>';x+=w+7}})
+ return '<div class="keyGuide"><svg viewBox="0 0 480 268" role="img" aria-label="키보드 왼쪽 아래: 1 Win은 Ctrl과 Alt 사이, 2 Shift는 왼쪽 Ctrl 위, 3 S는 A 오른쪽">'+out+'</svg>'+
+ '<ul><li><b>1　Win</b>맨 아랫줄<br>Ctrl과 Alt 사이</li><li><b>2　Shift</b>왼쪽 Ctrl 위의<br>긴 키</li><li><b>3　S</b>A 바로 오른쪽<br>(한글 ㄴ)</li></ul>'+
+ '<p><strong>아무 변화가 없어 보여도 복사된 상태예요</strong>끌고 손을 떼면 화면이 원래대로 돌아옵니다. 다음 장에서 Ctrl + V를 누르면 나타납니다.</p></div>'
 }
 
 const skillPath=[
