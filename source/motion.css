@@ -29,7 +29,7 @@ header .tag{animation:mPop .5s cubic-bezier(.3,1.4,.5,1) backwards}
 
 /* 카드·단계·목록은 차례로 */
 .stage .rows>*,.stage ol>li,.stage .grid>*,.stage .skillPath button,.stage .cliprow>*{animation:mIn .5s calc(.18s + var(--i,0)*.07s) cubic-bezier(.2,.8,.2,1) backwards}
-.stage figure,.stage .photo,.stage .notebookOverview,.stage .art{animation:mIn .7s .2s cubic-bezier(.2,.8,.2,1) backwards}
+.stage figure,.stage .photo,.stage .captureOverview,.stage .art{animation:mIn .7s .2s cubic-bezier(.2,.8,.2,1) backwards}
 main>.note-strip{animation:mSlide .6s .35s cubic-bezier(.2,.8,.2,1) backwards}
 footer strong{display:inline-block;animation:mPop .45s cubic-bezier(.3,1.4,.5,1) backwards}
 footer progress::-webkit-progress-value{transition:width .5s cubic-bezier(.2,.8,.2,1)}

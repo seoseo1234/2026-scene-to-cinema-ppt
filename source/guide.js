@@ -2,7 +2,7 @@ const sample='연수용 가상 자료 「발표 전에 확인하기」\n1항. AI
 const vals={'학교급':'초등학교','대상':'초등학교 5학년 학생','활용 장면':'과학 발표 수업 도입','주제':'AI 답변을 수업 자료와 비교하고 근거를 확인하기','씬 개수':'4개, 각 8초 안팎','3D 애니메이션 / 2D 만화 / 실사 시네마틱':'3D 애니메이션','분위기':'궁금증에서 시작해 차분하게 마무리','길이':'37초 (본편 32초와 엔딩 5초)','악기':'잔잔한 피아노와 가벼운 현악기','실제 사용한 자료 목록':'연수용 가상 자료 「발표 전에 확인하기」 1항과 2항. 별도 발행 기관이나 연도 없음','음악 정보':'연습용 예시. 실제 사용 음원은 교사가 확인 후 기록'}
 const fillPrompt=(t,v)=>t.replace(/{{(.*?)}}/g,(_,k)=>v[k]||k),filled=P.map(t=>fillPrompt(t,vals))
 const clips=['민준이 노트북을 가리키며 한국어로 “이 답을 그대로 써도 될까?”라고 묻는다. 두 학생을 함께 보여 준다.','서윤이 활동지에 적힌 참고 도서를 가리키며 한국어로 “도서관에서 같이 확인하자.”라고 말한다. 두 학생이 활동지와 노트북을 챙긴다.','민준이 노트북과 활동지를 나란히 놓고 활동지에 적힌 숫자에 밑줄을 그으며 한국어로 “이 숫자가 다르네!”라고 말한다. 연필 끝을 가까이 보여 준다.','서윤이 발표 노트를 고치며 한국어로 “근거도 적어 두자.”라고 말한다. 두 학생이 미소 짓는 모습으로 마무리한다.'].map((t,i)=>'3D 애니메이션, 가로 16:9. '+(i<2?'햇빛이 드는 교실 창가에':'학교 도서관 서가 옆 열람석에')+' 짧은 검은 머리와 회색 후드티의 민준, 단발머리와 노란 스웨터의 서윤이 앉아 있다. '+t+' 자연스러운 한국어 대사만 들리고 배경음악과 자막은 없다.')
-const where=['스킬 만들기의 ‘Gemini로 만들기’ 입력칸','이미지와 스킬을 선택한 대화','Vids 음악 설명','가이드라인 PDF를 등록한 NotebookLM 채팅','Vids ‘AI 생성 동영상’ → ‘수정’ 입력칸']
+const where=['스킬 만들기의 ‘Gemini로 만들기’ 입력칸','이미지와 스킬을 선택한 대화','Vids 음악 설명','가이드라인 PDF를 첨부한 Gemini 새 대화','Vids ‘AI 생성 동영상’ → ‘수정’ 입력칸']
 const revise='이전 장면의 인물과 배경, 목소리, 한국어 대사를 유지해 주세요. 민준이 연필을 쥔 오른손으로 활동지에 밑줄을 긋는 동작만 자연스럽게 이어 주세요.'
 const people='민준은 짧은 검은 머리에 회색 후드티를 입고 차분한 목소리로 말한다. 서윤은 단발머리에 노란 스웨터를 입고 밝고 또렷한 목소리로 말한다.'
 const script4="Scene 1 (8s)\nIn a sunlit classroom, Minjun in a gray hoodie points at his laptop. Seoyun in a yellow sweater sits beside him. In a steady eye-level wide shot, Minjun asks in Korean, “그대로 써도 될까?” Keep a quiet documentary feel, in 16:9 with no music.\n\nScene 2 (8s)\nAt the same classroom desk, the camera moves closer as Seoyun points to a book listed on their science worksheet. She says, “도서관에서 같이 확인하자.” They gather the worksheet and laptop.\n\nScene 3 (8s)\nAt a reading table beside the school library shelves, Minjun opens the laptop beside the same worksheet and the reference book. The camera follows his pencil as he underlines a number on the worksheet. He whispers, “여기 숫자가 다르네!”\n\nScene 4 (8s)\nAt the same library table, Seoyun corrects the number in her presentation notes and writes the worksheet title beside it. In a steady overhead close-up, she says, “근거도 적어 두자.” Hold until her pencil stops."
@@ -43,7 +43,7 @@ if(compact||(fig&&getComputedStyle(fig).display==="flex"))frame.style.height=Mat
 r.style.width=w*scale+'px';r.style.height=h*scale+'px';img.style.width=img.naturalWidth*scale+'px';img.style.left=-x*scale+'px';img.style.top=-y*scale+'px'}
 img.onload=fit;if(img.naturalWidth)fit()
 }
-function zoom(id){let s=steps[id];box.dataset.shot=id;show((steps[id].caption||title(find(id))),'<div class="zoomed">'+screen(id)+'</div><button class="phoneZoom" aria-pressed="false" onclick="phoneZoom(this)">더 크게 보기</button><p>'+s.lines.join(' ')+'</p><a class="link" target="_blank" rel="noopener noreferrer" href="'+s.url+'">'+(s.key.startsWith('seo')?'리믹스 스토리보드 열기':'한국어 화면 출처 열기')+' ↗</a>');if(s.focus)box.querySelector('a').textContent=(s.tool||'NotebookLM')+' 열기 ↗';box.className='big';sizeShot(id,box)}
+function zoom(id){let s=steps[id];box.dataset.shot=id;show((steps[id].caption||title(find(id))),'<div class="zoomed">'+screen(id)+'</div><button class="phoneZoom" aria-pressed="false" onclick="phoneZoom(this)">더 크게 보기</button><p>'+s.lines.join(' ')+'</p><a class="link" target="_blank" rel="noopener noreferrer" href="'+s.url+'">'+(s.key.startsWith('seo')?'리믹스 스토리보드 열기':'한국어 화면 출처 열기')+' ↗</a>');if(!s.url)box.querySelector('a').remove();else if(s.focus)box.querySelector('a').textContent=s.tool+' 열기 ↗';box.className='big';sizeShot(id,box)}
 window.addEventListener('resize',()=>{if(steps[cur[0]])sizeShot(cur[0],main);if(box.open&&box.dataset.shot)sizeShot(box.dataset.shot,box)})
 function enhance(id){
 let guide=steps[id],stage=$('.stage'),buttons=$('.buttons'),act=$('.actions'),label=$('.label'),pr=ids.indexOf(id)+1
@@ -72,7 +72,7 @@ if(id===63)buttons.innerHTML=button('대본 입력으로','go(29)','gold')+butto
 if(id===66)buttons.innerHTML=copyBtn('첫 장면 복사','clips[0]')+button('전체 보기','clipEdit(0)','link')
 if(id===68)buttons.innerHTML=button('편집 시작','go(45)','gold')
 if(guide.focus){
- $('figcaption').innerHTML=button('화면 확대','zoom('+id+')','link')+button('전체 위치 보기','notebookView('+id+')','link')
+ $('figcaption').innerHTML=button('화면 확대','zoom('+id+')','link')+button('전체 위치 보기','captureView('+id+')','link')
 }
 if(key.startsWith('seo')){
 $('figcaption').innerHTML=button('부분 확대','zoom('+id+')','link')+button('전체 화면 보기','fullShot('+id+')','link')
@@ -86,12 +86,12 @@ if(id===37)label.textContent='인물 프롬프트'
 sizeShot(id,main)
 }
 
-function notebookView(id){
+function captureView(id){
  const s=steps[id],img=main.querySelector('.shot img')
  const w=img.naturalWidth,h=img.naturalHeight
  if(!w)return
  const [x,y,a,b]=s.focus
- show(s.caption,'<div class="notebookOverview"><img class="whole" alt="Gemini Notebook 전체 화면" src="'+screens[s.key]+'"><span class="clickTarget" style="left:'+100*x/w+'%;top:'+100*y/h+'%;width:'+100*a/w+'%;height:'+100*b/h+'%"></span></div>')
+ show(s.caption,'<div class="captureOverview"><img class="whole" alt="'+s.caption+' 전체 화면" src="'+screens[s.key]+'"><span class="clickTarget" style="left:'+100*x/w+'%;top:'+100*y/h+'%;width:'+100*a/w+'%;height:'+100*b/h+'%"></span></div>')
  box.className='big'
 }
 

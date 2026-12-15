@@ -1,7 +1,7 @@
 // 따라하기 장(steps.txt)을 본 슬라이드 뒤에 끼워 넣고, 화면 캡처와 함께 템플릿에 담는다.
 const fs=require('fs'),read=f=>fs.readFileSync('source/'+f,'utf8')
 const remix='https://flow.google.com/shared/tool/c8c661d0-a538-41a8-b5bc-41f738bd35ef'
-const urls=require('./ko.json'),web={web1:'https://gemini.google.com/app?hl=ko',web2:'https://labs.google/fx/tools/flow',web3:'https://notebooklm.google.com/',remix}
+const urls=require('./ko.json'),web={web1:'https://gemini.google.com/app?hl=ko',web2:'https://labs.google/fx/tools/flow',remix}
 // steps.txt 열: 앞 슬라이드|번호|태그|제목|1단계|2단계|3단계|도움말|도구|화면 키|확대 영역(x,y,w,h)
 module.exports=(data,template)=>{
 const screens={},steps={},rows=read('steps.txt').trim().split(/\r?\n/).map(r=>r.split('|'))
@@ -18,9 +18,8 @@ for(const row of rows){
 }
 data.slides=data.slides.flatMap(s=>[s,...rows.filter(r=>r[0]===s[0]).map(([,id,tag,h,a,b,c,d,tool])=>[id,s[1],tag,h,[a,b,c].join(' '),'walk','확인하기',d,tool,'같은 실습 시간 안에서 한 줄씩 함께 진행합니다. '+d])])
 // 화면에 보이는 순서와 번호가 같아야 본문의 '000번' 안내가 맞는다.
-const order=Array.from({length:68},(_,i)=>i+1).filter(n=>![6,23,24,25,26].includes(n))
+const order=Array.from({length:68},(_,i)=>i+1).filter(n=>![6,8,9,10,11,12,23,24,25,26].includes(n))
 if(data.slides.length!==order.length||data.slides.some((s,i)=>+s[0]!==order[i]))throw Error('슬라이드 순서를 확인하세요.')
-for(const key of ['welcome','studio'])screens[key]='data:image/png;base64,'+fs.readFileSync('source/captures/'+key+'.png').toString('base64')
 Object.assign(screens,data.captures)
 delete data.captures
 Object.assign(data,{screens,steps,remix})
@@ -48,11 +47,11 @@ require('./compact.cjs')(data)
  walk(83,'부록 · 리믹스 도구','‘수정’에서 두 번 나눠 보내기',['‘수정’을 열고 ①을 복사해 붙여 넣은 뒤 전송합니다.','작업이 끝나면 ‘도구’에서 대본 입력칸과 캐릭터·배경 탭을 확인합니다.','같은 도구의 ‘수정’에 ②를 보내세요. 3단계 영상 생성 화면이 생기면 ‘완료’를 누릅니다.'],'①의 수정이 끝난 뒤 같은 도구에 ②를 보내세요.','두 요청을 합치지 않습니다. 첫 결과에서 대본과 에셋 탭을 확인하고 같은 도구에 두 번째 요청을 보냅니다. 영상 생성은 기능 확인 후에 진행합니다.','remixtool',[0,0,1920,760],[945,22,115,50])
  data.remixPrompt=fs.readFileSync('source/remix-prompt.txt','utf8').trim().split(/\r?\n---\r?\n/)
  if(data.remixPrompt.length!==2||data.remixPrompt.some(s=>!s.trim()))throw Error('부록 프롬프트 두 개를 확인하세요.')
- // 원문 검증은 영상 제작 전에 한다: 021에서 스크립트를 완성하면 바로 NotebookLM 원문과 대조한다(055 → 074).
+ // 원문 검증은 영상 제작 전에 한다: 021에서 스크립트를 완성하면 바로 가이드라인 PDF 원문과 대조한다(055 → 074).
  {const moved=[55,74].map(at);for(const m of moved){data.slides.splice(data.slides.indexOf(m),1);m[1]='1'}
  data.slides.splice(data.slides.indexOf(at(21))+1,0,...moved)}
- Object.assign(at(55),{2:'④ 원문 검증',3:'완성한 스크립트를~원문과 대조해요',4:'영상을 만들기 전에, 011번의 NotebookLM 노트북에서 스크립트를 원문과 맞춰 봅니다.',5:'① 노트북 열기=가이드라인 PDF가 출처로 있는 노트북의 채팅창을 엽니다.;② 스크립트 넣기=프롬프트4 아래에 021번 스크립트 전체를 붙여 넣어 보냅니다.;③ 판정 보기=장면마다 판정과 원문 근거(쪽·항목)를 확인합니다.',6:'프롬프트4',7:'근거 번호를 눌러 원문 문장을 직접 읽어 보세요.',8:'4',9:'영상은 한 번 만들면 고치기 어렵습니다. 대본 단계에서 원문과 맞춰 보면 2차시 제작 시간을 아낄 수 있습니다. 같은 노트북에서 대조하면 근거 번호가 PDF의 실제 문장으로 연결됩니다.'})
- Object.assign(at(74),{2:'④ 원문 검증',3:'맞지 않으면 다시,~맞으면 출처를 적어요',4:'NotebookLM의 판정에 따라 둘 중 하나를 합니다.',5:'불일치·원문에 없음=021번 Gemini 대화로 돌아가 “장면 2는 원문과 달라. 원문 내용대로 고쳐 줘.”처럼 보내고, 고친 스크립트를 다시 대조합니다.;모두 일치=근거로 나온 원문의 자료명·쪽·항목을 스크립트 맨 아래에 ‘출처:’ 줄로 적어 둡니다.;출처 예시=출처: 학생을 위한 AI·에듀테크 활용 가이드라인, ○쪽 ‘AI 활용 전-중-후 3단계’;교사의 확인=AI 판정은 참고용입니다. 근거 문장을 직접 읽고 최종 판단합니다.',6:'기록',7:'출처 줄은 3차시 엔딩 화면에 그대로 씁니다. 2차시 리믹스에는 출처 줄을 빼고 붙여 넣으세요.',8:'',9:'연습이므로 일부러 한 장면을 원문과 다르게 고쳐 보내 보고, NotebookLM이 불일치로 잡아내는지 확인해 보아도 좋습니다.'})
+ Object.assign(at(55),{2:'④ 원문 검증',3:'완성한 스크립트를~원문과 대조해요',4:'영상을 만들기 전에, Gemini 새 대화에서 스크립트를 가이드라인 원문과 맞춰 봅니다.',5:'① PDF 첨부하기=Gemini 새 대화에서 ＋를 눌러 가이드라인 PDF를 첨부합니다.;② 스크립트 넣기=프롬프트4 아래에 021번 스크립트 전체를 붙여 넣어 보냅니다.;③ 판정 보기=장면마다 판정과 원문 근거(쪽·항목)를 확인합니다.',6:'프롬프트4',7:'표에 적힌 쪽을 PDF에서 확인하세요.',8:'4',9:'영상은 한 번 만들면 고치기 어렵습니다. 대본 단계에서 원문과 맞춰 보면 2차시 제작 시간을 아낄 수 있습니다. 대본을 쓴 대화가 아니라 새 대화를 열고 PDF 전체를 첨부합니다. AI가 적은 쪽수는 틀릴 수 있으니 PDF에서 직접 확인하게 합니다.'})
+ at(74)[2]='④ 원문 검증';at(74)[6]='기록';at(74)[8]=''
  at(50)[4]='1차시 원문 검증에서 적어 둔 출처 줄을 확인하고 실제 자료의 제목과 발행 기관을 씁니다.'
  at(60)[7]=at(60)[7].replace('검증 스킬','원문 대조표')
  data.steps[53].hint='파일을 내보낼 수 없다면 자막과 시간대별 행동을 메모해 최종 확인에 사용합니다.';at(53)[7]=data.steps[53].hint
@@ -90,10 +89,8 @@ require('./compact.cjs')(data)
  remixStep(51,['오른쪽 ‘AI 생성 동영상’ → ‘수정’ → ‘동영상 추가’를 누르고 마지막 10초 구간을 고릅니다.','프롬프트5를 붙여 넣고 [ ] 안을 1차시에 적어 둔 출처로 바꿔 보냅니다.','새로 만든 구간을 재생해 마지막 2초에 출처가 또렷하게 나오는지 확인합니다.'],'출처 글자가 틀리게 나오면 한 번 더 생성하세요. 그래도 틀리면 마지막 장면 뒤 ＋와 ‘텍스트’로 직접 적습니다.','vids-edit',[0,0,1919,910],[1290,510,104,46])
  remixStep(53,['왼쪽 위 ‘파일’ 메뉴를 엽니다.','‘다운로드’에서 ‘MP4 동영상(.mp4)’을 누릅니다.','저장한 파일을 열고 음악, 배지, 엔딩이 모두 들어갔는지 봅니다.'],at(53)[7],'vids-export',[0,0,1919,894],[470,312,325,40])
  Object.assign(data.steps[19],{key:'chat',caption:'한 컷 첨부 후 스킬 호출하기',area:[360,180,1260,400],focus:[742,430,50,50]})}
-// NotebookLM으로 만든 슬라이드 예시(「학생을 위한 AI·에듀테크 활용 가이드라인」 13장). 013번에는 그중 한 컷을 보여 준다.
-data.examples=Array.from({length:13},(_,i)=>'data:image/jpeg;base64,'+fs.readFileSync('source/notebooklm/slide-'+String(i+1).padStart(2,'0')+'.jpg').toString('base64'))
-data.screens.nlm=data.examples[4]
-Object.assign(data.steps[13],{key:'nlm',url:'https://notebooklm.google.com/',caption:'NotebookLM 슬라이드 예시 5번째 장'});delete data.steps[13].area;delete data.steps[13].focus
+// 013번은 학생용 가이드라인 10쪽에서 캡처할 부분을 보여 준다.
+data.screens['guide-page']='data:image/png;base64,'+fs.readFileSync('source/captures/guide-page.png').toString('base64')
 const ids=new Set(data.slides.map(s=>+s[0]))
 for(const s of data.slides)for(const f of s)for(const [,n] of String(f).matchAll(/(\d{3})번/g))if(!ids.has(+n))throw Error('없는 슬라이드 참조: '+n+'번')
 require('./follow.cjs')(data)
@@ -101,8 +98,8 @@ const out=template.replace('/*DATA*/',()=>JSON.stringify(data))
   .replace('</style>',()=>read('guide.css')+read('composition.css')+read('motion.css')+read('mobile.css')+'</style>')
   .replace('window.onpopstate=load;load()',()=>require('./marks.cjs')+'\n'+read('guide.js')+'\n'+read('support.js')+'\n'+read('composition.js')+'\n'+read('motion.js')+'\nwindow.onpopstate=load;load()')
   .replace(/function note\(\)\{show\('강사 메모　'\+pad\(cur\[0\]\),.*\r?\n/,'')
-  .replace('studentGuide,remix}=','studentGuide,remix,examples,remixPrompt,badge}=')
-  .replace('enhance(+id);let bs=','enhance(+id);support(+id);composeSlide(+id);exampleLinks(+id);illustrateWorkshop(+id);let bs=')
+  .replace('studentGuide,remix}=','studentGuide,remix,remixPrompt,badge}=')
+  .replace('enhance(+id);let bs=','enhance(+id);support(+id);composeSlide(+id);illustrateWorkshop(+id);let bs=')
   // 연수명은 PRD의 정식 명칭을 쓴다(사이드바 로고 이미지 대신 글자).
   .replace('<button class="logo" onclick="go(1)" aria-label="AI 영상 제작 워크숍 처음으로"></button>','<button class="logo brand" onclick="go(S[0][0])" aria-label="상상을 장면으로, 장면을 영화로 처음으로"><b>상상을 장면으로,<br>장면을 영화로</b><small>AI 스킬 제작부터 시네마틱 영상·음악 완성까지</small></button>')
   .replace('<button onclick="go(1)">처음으로</button>','<button onclick="go(S[0][0])">처음으로</button>')

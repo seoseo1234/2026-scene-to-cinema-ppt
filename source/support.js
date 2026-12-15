@@ -24,7 +24,7 @@ function applySettings(use){
 custom=use
 for(let d of [drafts,accepted,draftKeys])for(let k in d)delete d[k]
 let v={...vals,...personal}
-v['주제']=v['주제']||'선택한 슬라이드의 핵심 행동'
+v['주제']=v['주제']||'선택한 자료의 핵심 행동'
 for(let k of settings.slice(4))if(!v[k])v[k]='아직 입력하지 않음. 필요하면 먼저 질문하세요.'
 P.forEach((t,i)=>{filled[i]=use?fillPrompt(t,v):originalExamples[i]})
 go(cur[0],false);toast(use?'내 수업에 맞춰 프롬프트를 바꿨습니다.':'연습 예시로 돌아왔습니다.')
@@ -47,14 +47,13 @@ if(id===59)document.querySelectorAll('.pick b').forEach((b,i)=>b.textContent='�
 function useSample(){show('연수용 가상 원문','<p class="excerpt"></p>'+copyBtn('원문 복사','sample')+button('원문 파일 저장','save("발표 전에 확인하기",sample)','link'));$('.excerpt').textContent=sample}
 function rule(){show('연출 스킬 지침 예시','<p>'+ruleExample+'</p>'+copyBtn('지침 복사','ruleExample')+link('Gemini'))}
 function record(){
-show('스크립트 검증 기록 작성하기','<p>NotebookLM 판정을 보고 장면 하나씩 적으세요. 아래 회색 글씨는 가상 예시입니다.</p><form id="record">'+['장면 번호','원문 근거','원문과 다른 점','고친 내용 또는 출처 줄','교사 확인'].map((k,i)=>'<label>'+k+'<input required placeholder="'+['장면 2','가이드라인, ○쪽, AI 활용 전-중-후 3단계','원문은 ‘검증 후 제출’인데 스크립트는 바로 제출','Gemini에 다시 요청해 원문대로 고침','근거 문장을 직접 읽고 일치 확인'][i]+'"></label>').join('')+'<label>첫 판정　<select><option>일치</option><option selected>불일치</option><option>원문에 없음</option></select></label><p>창을 닫기 전에 기록을 저장하세요.</p><button type="submit" class="gold">검증 기록 저장</button></form>')
+show('스크립트 검증 기록 작성하기','<p>Gemini 판정을 보고 장면 하나씩 적으세요. 아래 회색 글씨는 가상 예시입니다.</p><form id="record">'+['장면 번호','원문 근거','원문과 다른 점','고친 내용 또는 출처 줄','교사 확인'].map((k,i)=>'<label>'+k+'<input required placeholder="'+['장면 2','가이드라인, ○쪽, AI 활용 전-중-후 3단계','원문은 ‘검증 후 제출’인데 스크립트는 바로 제출','Gemini에 다시 요청해 원문대로 고침','근거 문장을 직접 읽고 일치 확인'][i]+'"></label>').join('')+'<label>첫 판정　<select><option>일치</option><option selected>불일치</option><option>원문에 없음</option></select></label><p>창을 닫기 전에 기록을 저장하세요.</p><button type="submit" class="gold">검증 기록 저장</button></form>')
 $('#record').onsubmit=e=>{e.preventDefault();save('검증기록',Array.from(e.target.querySelectorAll('label')).map(l=>l.firstChild.textContent+'　'+l.lastElementChild.value).join('\n'))}
 }
 const helpSets=[
 [[69,1,75,76,77,78,79,80],'원하는 슬라이드를 어떻게 찾나요?','메뉴에서 차시를 열고 화면 하단과 같은 번호를 찾으세요. 번호로 찾기에 숫자를 입력해도 됩니다.',7,'1차시 시작'],
-[[7,8,9,10,11],'슬라이드가 아직 생성 중이에요','생성을 한 번 시작했다면 바로 유튜브에서 참고 영상을 찾으세요. 스킬을 저장한 후 다시 돌아옵니다.',14,'유튜브 참고 영상 찾기'],
-[[12,13],'이미지 파일이 없어요','선택한 한 장을 크게 열고 캡처합니다. Windows에서는 캡처 알림을 누른 뒤 Ctrl + S로 저장할 폴더를 고르세요.',13,'한 컷 저장'],
-[[16],'스킬을 언제 다시 쓰나요?','다른 수업의 슬라이드로 같은 연출을 쓰고 싶을 때 새 대화에서 저장한 스킬을 선택하세요. 지금은 ‘Gemini로 만들기’에서 스킬을 만들 차례입니다.',17,'스킬 만들기'],
+[[7,13],'이미지 파일이 없어요','가이드라인 PDF를 열고 보여 줄 부분을 캡처합니다. 고르기 어렵다면 10쪽의 ‘활용 전·중·후’를 쓰세요. Windows에서는 캡처 알림을 누른 뒤 Ctrl + S로 저장할 폴더를 고르세요.',13,'한 컷 저장'],
+[[16],'스킬을 언제 다시 쓰나요?','다른 수업의 자료로 같은 연출을 쓰고 싶을 때 새 대화에서 저장한 스킬을 선택하세요. 지금은 ‘Gemini로 만들기’에서 스킬을 만들 차례입니다.',17,'스킬 만들기'],
 [[14,15,17],'영상이 분석되지 않아요','직접 영상을 보며 카메라 높이와 거리, 움직임, 분위기와 말투를 적고 같은 대화로 보내세요. 같은 대화에서 스킬 작성을 마치세요.',14,'참고 영상 찾기'],
 [[18],'저장한 스킬이 보이지 않아요','스킬을 만든 Google 계정으로 로그인했는지 확인하세요. 만들던 대화를 다시 열어 저장을 마친 뒤 새 채팅에서 @를 입력하세요.',17,'스킬 메뉴 찾기'],
 [[51,85],'출처가 틀리거나 읽기 어려워요','수정 전 영상을 열고 텍스트 상자로 직접 입력하세요. 마지막 두 초를 재생하며 배지와 겹치지 않는지 봅니다.',85,'출처 직접 넣기'],
@@ -66,7 +65,7 @@ const helpSets=[
 [[54,55,56,74,58,57],'영상 파일을 첨부할 수 없어요','시간과 대사, 화면 속 행동을 메모해 원문과 함께 보냅니다. 실제로 보지 못한 화면은 교사가 재생해 확인하세요. 수정했다면 최종본 링크를 다시 확인하세요.',74,'검증 기록 작성']]
 function help(){
 let [_,q,a,n,t]=helpSets.find(g=>g[0].includes(+cur[0]))||helpSets[0]
-show('지금 단계에서 막혔나요?','<h3>'+q+'</h3><p>'+a+'</p>'+button(t,'go('+n+')','gold')+'<h3>다시 합류하기</h3><div class="row">'+button('번호로 찾기','search()','link')+button('PDF 등록','go(9)','link')+button('예시 지침','rule()','link')+button('4장면 대본','reviewScript()','link')+button('내 수업 설정','setting()','link')+'</div><p>원래 화면으로 돌아가려면 창을 닫으세요. 다른 장으로 이동했다면 브라우저의 뒤로 가기를 누르세요.</p>')
+show('지금 단계에서 막혔나요?','<h3>'+q+'</h3><p>'+a+'</p>'+button(t,'go('+n+')','gold')+'<h3>다시 합류하기</h3><div class="row">'+button('번호로 찾기','search()','link')+button('한 컷 저장','go(13)','link')+button('예시 지침','rule()','link')+button('4장면 대본','reviewScript()','link')+button('내 수업 설정','setting()','link')+'</div><p>원래 화면으로 돌아가려면 창을 닫으세요. 다른 장으로 이동했다면 브라우저의 뒤로 가기를 누르세요.</p>')
 }
 const trailer='57AGOY2StAo'
 const trailerUrl='https://www.youtube.com/watch?v='+trailer
@@ -105,13 +104,6 @@ if([36,39,44,73,80].includes(id)){
  hide()
 }
 }
-// NotebookLM 슬라이드 예시 13장: 목록에서 고르면 크게 보고 앞뒤로 넘긴다.
-function exampleSlides(n){
- if(!n)return show('NotebookLM 슬라이드 예시 13장','<p class="exNote">「학생을 위한 AI·에듀테크 활용 가이드라인」 PDF를 NotebookLM에 넣고 ‘슬라이드 자료’로 만든 결과입니다. 앞뒤 설명 없이도 핵심이 읽히는 한 장을 골라 보세요.</p><div class="exGrid">'+examples.map((src,i)=>'<button class="'+(i===4?'pick':'')+'" onclick="exampleSlides('+(i+1)+')" aria-label="'+(i+1)+'번째 슬라이드 크게 보기"><img alt="" src="'+src+'"><b>'+(i+1)+(i===4?'　013번 예시 컷':'')+'</b></button>').join('')+'</div>')
- show('NotebookLM 슬라이드 예시　'+n+' / 13','<div class="exBig"><img alt="NotebookLM으로 만든 '+n+'번째 슬라이드" src="'+examples[n-1]+'"></div><div class="exNav">'+button('← 이전','exampleSlides('+(n>1?n-1:13)+')','link')+button('13장 목록','exampleSlides()','link')+button('다음 →','exampleSlides('+(n<13?n+1:1)+')','link')+'</div>')
-}
-// 화면 재구성(composeSlide) 뒤에 예시 보기 버튼을 단다.
-function exampleLinks(id){if(id!==11&&id!==13)return;const cap=$('.stage figcaption');if(cap&&!cap.querySelector('.exLink'))cap.insertAdjacentHTML('afterbegin',button(id===11?'완성 예시 13장 보기':'다른 예시 컷 보기','exampleSlides()','link exLink'))}
 function support(id){
 layout(id)
 if(id>=7&&id<=22)lessonOne(id)
@@ -137,10 +129,9 @@ if(id===15)buttons.insertAdjacentHTML('beforeend',button('예고편 주소 복�
 if(id===87)buttons.innerHTML=button('대본 넣으러 가기','go(29)','gold')
 if(id===85)buttons.innerHTML=button('출처 문구 복사','sourceLine()','gold')+button('내보내기로','go(53)','link')
 if(id===51)$('.actions').insertAdjacentHTML('afterbegin',button('출처 직접 넣기','go(85)','link'))
-if(id===54)buttons.innerHTML=button('원문 등록 안내','go(9)','link')
 if(id===59||ids.slice(1).includes(id))$('.actions').insertAdjacentHTML('afterbegin',button('내 수업','setting()','link'))
 
-if(id===60)$('.grid')?.insertAdjacentHTML('beforeend',button('NotebookLM 슬라이드 예시','exampleSlides()'))
+if(id===60)$('.grid')?.insertAdjacentHTML('beforeend',button('학생용 가이드라인 PDF 내려받기','downloadGuide()'))
 promptPanel(id)
 // 3차시: 교육청 AI 표시 배지 내려받기, Vids 음악 화면, Omni로 장면 고치기
 if(id===50){const bx=$('.buttons');if(bx)bx.innerHTML=button('AI 표시 배지 내려받기','downloadBadge()','gold')+button('넣은 모습 보기','badgeDone()','link')}
@@ -155,7 +146,7 @@ if(id===21){const bx=$('.buttons');if(bx)bx.innerHTML=copyBtn('프롬프트 복�
 {const seen=new Set();document.querySelectorAll('.actions a').forEach(x=>{if(seen.has(x.href))x.remove();else seen.add(x.href)})}
 refreshLabels()
 trimNotes(id)
-const extra={13:[12,'전체 화면'],19:[20,'스킬 목록'],40:[38,'영상 설정'],45:[46,'재생 위치'],65:[64,'프로젝트']}
+const extra={19:[20,'스킬 목록'],40:[38,'영상 설정'],45:[46,'재생 위치'],65:[64,'프로젝트']}
 if(extra[id]){
  const [n,name]=extra[id]
  const caption=$('.stage figcaption')
@@ -163,7 +154,6 @@ if(extra[id]){
  if(caption)caption.insertAdjacentHTML('afterbegin',control)
  else $('.stage .desc').insertAdjacentHTML('afterend',control)
 }
-if(id===11)$('figcaption').innerHTML=button('화면 확대','zoom(11)','link')+button('전체 위치 보기','notebookView(11)','link')
 if(id===58)$('.actions').insertAdjacentHTML('afterbegin',button('최종 검수표','check()','gold'))
 }
 
@@ -181,12 +171,12 @@ function remixPromptView(i=0){
 function lessonOne(id){
  const st=$('.stage'),strip=$('.panel')
  if([7,14,22].includes(id))strip.hidden=true
- if(id===9)st.querySelector('h1').insertAdjacentHTML('afterend','<div class="guideDownload"><button type="button" onclick="downloadGuide()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>학생용 가이드라인 PDF 다운로드<small>30쪽　·　1.48 MB</small></span></button></div>')
+ if(id===13)st.querySelector('h1').insertAdjacentHTML('afterend','<div class="guideDownload"><button type="button" onclick="downloadGuide()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>학생용 가이드라인 PDF 다운로드<small>30쪽　·　1.48 MB</small></span></button></div>')
  if(id===17)manualSkill(st,id)
  if(id===7){
  st.classList.add('route')
  st.querySelectorAll('.entry').forEach((e,i)=>{
- let b=document.createElement('button');b.innerHTML=e.innerHTML;b.onclick=()=>go([8,14,13][i]);e.replaceWith(b)})
+ let b=document.createElement('button');b.innerHTML=e.innerHTML;b.onclick=()=>go([13,14,19][i]);e.replaceWith(b)})
  }
  if(id===15){
  const desc=st.querySelector('.desc')

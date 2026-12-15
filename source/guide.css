@@ -176,12 +176,3 @@ nav .child b{flex:none;font-variant-numeric:tabular-nums}
  nav .child{padding:.2em .63em;line-height:1.26}
 }
 
-.exNote{margin:0 0 .8em;color:#4a5a73}
-.exGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7em}
-.exGrid button{display:block;padding:0;border:3px solid transparent;border-radius:.6em;overflow:hidden;background:#fff;box-shadow:0 1px 4px #0002;text-align:left;cursor:pointer}
-.exGrid button.pick{border-color:#ffd43b}
-.exGrid img{display:block;width:100%;aspect-ratio:16/9}
-.exGrid b{display:block;padding:.3em .6em;font-size:.85em;color:#1b3a6b}
-.exBig img{display:block;width:100%;border-radius:.6em}
-.exNav{display:flex;justify-content:space-between;margin-top:.6em}
-@media (max-width:800px){.exGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}

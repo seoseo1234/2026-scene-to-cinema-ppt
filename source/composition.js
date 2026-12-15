@@ -1,8 +1,8 @@
 // 캡처의 비율과 실습 동작에 따라 화면을 배치한다.
 const compositions={
   skillIntro:[16],routeArt:[7],chapter:[14],sequence:[],glossary:[15],editor:[22],
-  reverse:[9,29,35,45,51,66,68],panorama:[8,13,19,30,37,53,65],
-  spotlight:[11,40,58,63],journal:[32,67],illustrated:[42,47,55],
+  reverse:[13,29,35,45,51,66,68],panorama:[19,30,37,53,65],
+  spotlight:[40,58,63],journal:[32,67],illustrated:[42,47,55],
   credits:[50],ledger:[74],directory:[59,60]
 }
 function composeSlide(id){
@@ -52,10 +52,10 @@ const skillPath=[
 ]
 function markedCapture(key,label,rect){
  const [x,y,a,b,w,h]=rect
- return '<div class="notebookOverview"><img class="whole" alt="'+label+'" src="'+screens[key]+'"><span class="clickTarget" style="left:'+100*x/w+'%;top:'+100*y/h+'%;width:'+100*a/w+'%;height:'+100*b/h+'%"></span></div>'
+ return '<div class="captureOverview"><img class="whole" alt="'+label+'" src="'+screens[key]+'"><span class="clickTarget" style="left:'+100*x/w+'%;top:'+100*y/h+'%;width:'+100*a/w+'%;height:'+100*b/h+'%"></span></div>'
 }
 function captureHelp(key){
- let [file,label,,rect]=skillPath.find(s=>s[0]===key)|| (key==='form'?['form','세 칸을 채우고 오른쪽 위 만들기',null,[813,9,82,45,912,830]]:['options','설명 칸은 비워 두고 기본 설정으로 생성하세요.',null,[1006,706,92,62,1124,800]])
+ let [file,label,,rect]=skillPath.find(s=>s[0]===key)||['form','세 칸을 채우고 오른쪽 위 만들기',null,[813,9,82,45,912,830]]
  show(label,markedCapture(file,label,rect));box.className='big'
 }
 function skillStep(i){
