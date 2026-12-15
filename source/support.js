@@ -133,6 +133,8 @@ if(id===69){wifiForm();$('.stage .desc')?.remove()}
 if(id===73)buttons.innerHTML=button('편집 시작','go(44)','gold')
 if(id===74)buttons.innerHTML=button('수정 요청문','fixScene()','selected')+button('검증 기록 작성','record()','gold')
 if(id===29)$('.actions').insertAdjacentHTML('afterbegin',button('복사 범위 보기','copyRange()','link'))
+if(id===15)buttons.insertAdjacentHTML('beforeend',button('예고편 주소 복사','movieRefs()','link'))
+if(id===87)buttons.innerHTML=button('대본 넣으러 가기','go(29)','gold')
 if(id===85)buttons.innerHTML=button('출처 문구 복사','sourceLine()','gold')+button('내보내기로','go(53)','link')
 if(id===51)$('.actions').insertAdjacentHTML('afterbegin',button('출처 직접 넣기','go(85)','link'))
 if(id===54)buttons.innerHTML=button('원문 등록 안내','go(9)','link')
@@ -217,6 +219,64 @@ function downloadBadge(){
 }
 function vidsMusic(){show('노래 생성: 전체 길이 · 연주곡',markedCapture('vids-music','노래 생성 설정',[1440,325,345,275,1919,908]));box.className='big'}
 function vidsEdit(){show('AI로 장면 고치기 (Vids 동영상 수정)','<p>오른쪽 ‘AI 생성 동영상’ → ‘수정’ → ‘동영상 추가’에서 고칠 10초 구간을 고르고, 바꿀 내용을 적어 보냅니다. 그 구간만 새로 만들어집니다.</p>'+markedCapture('vids-edit','수정 탭',[1290,510,104,46,1919,910])+markedCapture('vids-segment','10초 구간 선택',[377,703,325,93,1919,899]));box.className='big'}
+// 088·017: 유튜브 검색 시간을 줄이는 예고편 모음. 모두 국내 전체관람가(KOBIS 확인), 배급사 등 공식 채널 영상이다.
+// [영상 ID, 제목, 참고할 점, 배경으로 쓸 예고편 장면(0은 대표 이미지), 배경 위치]
+const movieGroups=[['디즈니·픽사',[
+ ['zKIN_aZM1Qc','모아나 2','넓은 바다와 모험',0,'50% 20%'],
+ ['eSEs4B4H-EA','겨울왕국 2','신비로운 숲과 마법',3,'50% 25%'],
+ ['DJs_ihmMZfg','엔칸토: 마법의 세계','화려한 색과 노래',0,'50% 30%'],
+ ['LyMbgsFGQ6I','주토피아 2','빠른 사건과 유머',1,'50% 30%'],
+ ['EiCmnIaj4u8','인사이드 아웃 2','마음속 감정 표현',0,'50% 35%']]],
+['지브리',[
+ ['8LLmvVSnYiw','이웃집 토토로','따뜻한 시골 풍경',3,'50% 90%'],
+ ['mqJH1UJmsVk','마녀배달부 키키','하늘에서 본 마을',2,'50% 45%'],
+ ['UQe88okxkd4','천공의 성 라퓨타','구름 위의 모험',1,'50% 40%'],
+ ['xgsz7XpC2oU','마루 밑 아리에티','작은 인물의 눈높이',1,'50% 30%'],
+ ['h6XP82TyFWw','벼랑 위의 포뇨','바다와 살아 있는 파도',0,'50% 45%','영어 예고편']]],
+['실사 영화',[
+ ['Bldf9SWRPFM','웡카','동화 같은 거리와 색',2,'50% 30%'],
+ ['Ca9IwNKqtSI','패딩턴: 페루에 가다!','유쾌한 정글 모험',2,'50% 35%'],
+ ['KrM3vS5sy2w','알라딘','화려한 시장과 궁전',1,'50% 30%'],
+ ['F7hsumH0ZXg','드래곤 길들이기','용을 타고 나는 장면',0,'50% 45%'],
+ ['BNQMx5gy5Xg','인어공주','바닷속 빛과 색',0,'50% 30%']]]]
+const movieUrl=v=>'https://www.youtube.com/watch?v='+v
+const movieStill=(m,big)=>'https://i.ytimg.com/vi/'+m[0]+'/'+(big?(m[3]?'maxres'+m[3]:'maxresdefault'):(m[3]?'mq'+m[3]:'mqdefault'))+'.jpg'
+let moviePick=[0,0]
+function movieShow(g=moviePick[0],n=moviePick[1]){
+ const host=(box.open?box:document).querySelector('.movieShow')
+ if(!host)return
+ const sameGroup=host.dataset.group===String(g),m=movieGroups[g][1][n]
+ moviePick=[g,n]
+ if(!sameGroup){
+  host.dataset.group=g
+  host.querySelector('.movieTabs').innerHTML=movieGroups.map(([name],i)=>'<button aria-pressed="'+(i===g)+'" onclick="movieShow('+i+',0)">'+name+'</button>').join('')
+  host.querySelector('.movieReel').innerHTML=movieGroups[g][1].map((x,i)=>'<button onclick="movieShow('+g+','+i+')"><i style="background-image:url('+movieStill(x)+')"></i><span>'+x[1]+'</span></button>').join('')
+ }
+ host.querySelectorAll('.movieReel button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+ host.querySelector('.movieInfo').innerHTML='<strong>'+m[1]+'</strong><p>'+m[2]+'<small>전체관람가'+(m[5]?' · '+m[5]:'')+'</small></p><div><a target="_blank" rel="noopener noreferrer" href="'+movieUrl(m[0])+'">▶　예고편 보기</a>'+button('주소 복사',"copy('"+movieUrl(m[0])+"',this)")+'</div>'
+ // 새 장면을 다 받은 뒤에 겹쳐서 바꾼다. 그사이 다른 영화를 고르면 먼저 고른 장면은 버린다.
+ const src=movieStill(m,true),img=new Image()
+ host.dataset.src=src
+ img.onload=()=>{
+  if(host.dataset.src!==src)return
+  const scenes=host.querySelector('.movieScenes'),s=document.createElement('i')
+  s.style.cssText='background-image:url('+src+');background-position:'+m[4]
+  scenes.append(s)
+  while(scenes.children.length>2)scenes.firstChild.remove()
+ }
+ img.src=src
+}
+const movieFrame=head=>'<div class="movieShow"><div class="movieScenes" aria-hidden="true"></div><div class="movieTop">'+head+'<div class="movieTabs"></div></div><div class="movieInfo" aria-live="polite"></div><div class="movieReel"></div></div>'
+function showMovieSlide(){
+ $('.stage').className='stage movieSlide'
+ $('.stage').innerHTML=movieFrame('<h1>'+cur[3]+'</h1>')
+ movieShow()
+}
+function movieRefs(){
+ show('예고편 주소 복사',movieFrame('<p>복사한 주소를 프롬프트1의 (유튜브 주소) 자리에 붙여 넣으세요.</p>'))
+ box.className='big'
+ movieShow()
+}
 function vidsStart(){show('Vids 처음 접속하기','<p>① Google에서 ‘구글 비즈’를 검색해 docs.google.com의 ‘Google Vids’를 엽니다. 위쪽 ‘Vids ↗’ 링크를 눌러도 됩니다.</p>'+markedCapture('vids-search','Google Vids 검색 결과',[18,455,410,92,860,800])+'<p>② 시작 화면에서 ‘가로 모드’를 확인하고 ‘업로드’로 저장한 영상을 엽니다.</p>'+markedCapture('vids-start','Vids 시작 화면',[390,0,150,50,1245,660]));box.className='big'}
 function badgeDone(){show('배지를 넣은 모습',markedCapture('vids-badge','오른쪽 아래 배지와 끝까지 늘린 배지 줄',[860,468,176,66,1400,885]));box.className='big'}
 function vidsSegment(){show('마지막 10초 구간 고르기','<p>‘동영상 추가’를 누르면 열리는 창에서 파란 틀을 맨 끝으로 옮긴 뒤 ‘선택’을 누릅니다.</p>'+markedCapture('vids-segment','10초 구간 선택',[377,703,325,93,1919,899]));box.className='big'}

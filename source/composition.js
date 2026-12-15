@@ -85,6 +85,7 @@ function illustrateWorkshop(id){
  if(id===1)showCinemaCover()
  if(id===69)showPreparation()
  if(id===86)showCinemaEnd()
+ if(id===88)showMovieSlide()
  setupPhoneNavigation()
  const keys={
   76:['speech','film','school'],
