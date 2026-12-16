@@ -1,8 +1,8 @@
 // 캡처의 비율과 실습 동작에 따라 화면을 배치한다.
 const compositions={
   skillIntro:[16],routeArt:[7],chapter:[14],sequence:[],glossary:[15],editor:[22],
-  reverse:[13,45,51,92,93,94,100,106],panorama:[19,40,53,95],
-  spotlight:[58,63],journal:[105],illustrated:[42,47,55],
+  reverse:[13,45,51,90,92,93,94,100,106],panorama:[19,40,53,91,95],
+  spotlight:[58,63],journal:[105],illustrated:[42,55],
   credits:[50],ledger:[74],directory:[59,60]
 }
 function composeSlide(id){
@@ -23,9 +23,9 @@ function composeSlide(id){
    lead.querySelector('.desc').innerHTML=cur[4].replace('작업 설명서','<mark>작업 설명서</mark>')
  }
  if(id===7)stage.querySelectorAll('.rows button').forEach((b,i)=>still(b,[1,3,2][i]))
- if(id===14||type==='illustrated')still(lead,({14:3,42:5,47:4,55:1})[id])
+ if(id===14||type==='illustrated')still(lead,({14:3,42:5,55:1})[id])
  // 042: 영상 저장은 실제 Flow 다운로드 메뉴를 보여 준다.
- if(id===47||id===55)stage.classList.add('tightLead')
+ if(id===55)stage.classList.add('tightLead')
  if(id===42){const art=lead.querySelector('.art.still');if(art){stage.classList.add('saveShot');art.style.background='none';art.removeAttribute('aria-hidden');art.innerHTML=markedCapture('flow-download','Flow 다운로드: 360p 원본 크기',[475,265,340,145,830,520])}}
  if(type==='panorama'){
    const heading=document.createElement('div')
@@ -103,7 +103,7 @@ function illustrateWorkshop(id){
   76:['speech','film','school'],
   77:['pen-line','clapperboard','drama','video','scissors'],
   78:['Gemini','Flow','Flow Music'],
-  59:[...which,'Gemini','Gemini','Gemini']
+  59:which
  }[id]
  if(!keys)return
  const selector=id===59?'.pick b':'.rows .entry b'
@@ -149,8 +149,8 @@ function showPreparation(){
  
 document.querySelector('.stage').innerHTML='<h1>연수 시작 전 <em>세 가지를 준비해 주세요</em></h1><div class="prep">'+[
 ['<path d="M2 8q10-9 20 0M5 12q7-6.5 14 0M8 16q4-4 8 0"/><circle cx="12" cy="19" r="1"/>','와이파이 연결',''],
-['<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2Z"/>','Google 로그인','<p>Chrome 오른쪽 위에서 프로필을 누르고 실습에 쓸 계정으로 로그인하세요.</p>'],
-['<rect x="4" y="4" width="16" height="18" rx="3"/><rect x="9" y="2" width="6" height="4" rx="1" fill="white"/><path d="m8 13 3 3 5-6"/>','사전 역량 검사','<p>강사가 안내한 링크를 열고 사전 역량 검사에 응답해 주세요.</p>']
+['<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2q5 4.5 5 10t-5 10q-5-4.5-5-10t5-10"/>','연수 홈페이지 열기','<p>Chrome 주소창에 아래 주소를 입력하세요.</p><a class="siteUrl" href="https://cinema-ppt.vercel.app" target="_blank" rel="noopener noreferrer">cinema-ppt.vercel.app</a>'],
+['<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2Z"/>','Google 로그인','<p>Chrome 오른쪽 위에서 프로필을 누르고 실습에 쓸 계정으로 로그인하세요.</p>']
 ].map(([icon,title,copy],i)=>'<article><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+icon+'</svg><h2>0'+(i+1)+'　'+title+'</h2>'+copy+'</article>').join('')+'</div>'
 
  stage.querySelector('article').append(wifi)

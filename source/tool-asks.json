@@ -1,7 +1,6 @@
 [
  {
   "title": "도구 고치기 요청",
-  "ko": "비디오를 생성하는 4단계를 추가해 주세요.\n- 화질을 선택할 수 있게 해 주세요.\n- 기존 장면에서 이어지도록 연장하는 기능을 넣어 주세요.\n- 동영상을 생성하기 전에 수정 사항이나 요청 사항을 적는 칸을 만들어 주세요.\n- 대사는 항상 한국말로 말하게 해 주세요. 대사를 자체적으로 만들지 말고, 스크립트에 표시된 대사만 말하게 해 주세요.\n- 캐릭터의 외모와 목소리는 모든 장면에서 똑같이 유지해 주세요.\n- 안전하지 않은 콘텐츠로 정책을 위반하지 않도록 조심해 주세요.",
-  "en": "Add a fourth step called \"4. Video\" that generates a video for each storyboard scene.\n- Let me choose the video quality before generating.\n- Add an extend option so a new clip can continue from the end of an existing scene.\n- Before generating, show a text box on each scene where I can type changes or special requests, and apply that text to the video.\n- In every generated video, all dialogue must be spoken in Korean. Never invent, translate or add dialogue. Characters may only speak the exact lines written in the script, word for word. If a scene has no dialogue in the script, nobody speaks in that scene.\n- Keep each character's appearance and voice identical in every scene. Reuse the same character images from the Assets step, and keep the same face, hairstyle, outfit and voice.\n- Before generating a video, make sure the request is safe and age-appropriate and follows the content policy. If something may violate the policy, do not generate it. Show me which part to change instead.\nKeep the existing Script, Assets and Storyboard steps and all of their data unchanged."
+  "ko": "비디오를 생성하는 4단계를 추가해 주세요.\n- 화질을 선택할 수 있게 해 주세요.\n- 기존 장면에서 이어지도록 연장하는 기능을 넣어 주세요.\n- 동영상을 생성하기 전에 수정 사항이나 요청 사항을 적는 칸을 만들어 주세요.\n- 대사는 항상 한국말로 말하게 해 주세요. 대사를 자체적으로 만들지 말고, 스크립트에 표시된 대사만 말하게 해 주세요.\n- 캐릭터의 외모와 목소리는 모든 장면에서 똑같이 유지해 주세요.\n- 안전하지 않은 콘텐츠로 정책을 위반하지 않도록 조심해 주세요."
  }
 ]
