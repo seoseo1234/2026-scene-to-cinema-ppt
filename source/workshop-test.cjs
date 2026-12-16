@@ -21,7 +21,7 @@ assert.equal(await p.locator('.trailer .poster').getAttribute('href'),'https://w
 assert.equal(await p.locator('.trailer .poster').getAttribute('target'),'_blank')
 assert.deepEqual(await p.evaluate(()=>S.filter(s=>+s[1]===0).map(s=>+s[0])),[69,1,75,76,77,78,79,80])
 assert.ok(!(await p.locator('nav').innerText()).includes('undefined'))
-assert.deepEqual(await p.evaluate(()=>S.filter(s=>+s[1]===1).map(s=>+s[0])),[7,14,88,16,17,107,18,13,19,21,55,74,90,91,92,15,106,93,94,95,96,87])
+assert.deepEqual(await p.evaluate(()=>S.filter(s=>+s[1]===1).map(s=>+s[0])),[7,14,88,16,17,107,18,13,19,21,55,74,90,92,15,106,93,94,95,96,87])
 let goto=i=>p.evaluate(i=>go(i),i)
 for(let i of [69,7,8,9,14,15,16,19,11,21]){await goto(i);await sharp(await p.screenshot()).resize(760).toFile('source/x'+i+'.jpg')}
 await p.click('.actions button:has-text("내 수업")')
