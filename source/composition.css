@@ -305,18 +305,7 @@ dialog .movieTop p{margin:0}
 .lanes>span{padding:.35em .8em;border-radius:2em;background:#fff3bf;color:#4f3d00}
 .lanes>span+span{background:#e4f3ff;color:#0a4674}
 .lanes b{margin-right:.45em}
-.stage.forkStage{display:grid;grid-template-columns:1fr;align-content:center;gap:.9em}
-.forkStage .rows{display:grid;grid-template-columns:1fr 1fr;gap:1.3em;margin:0}
-.stage .fork{padding:.8em 1.2em;border-radius:.9em;background:#fff8dc;border-top:4px solid #f5c518}
-.stage .fork+.fork{background:#edf7ff;border-top-color:#168bca}
-.fork h2{margin:0 0 .35em;font-size:1.25em}
-.forkStage .desc{margin:.5em 0 0}
-.stage .fork ol{list-style:decimal;margin:0 0 .7em;padding-left:1.4em;display:block}
-.stage .fork li{display:list-item;margin:.2em 0;padding:0;font-size:1.02em;font-weight:600;line-height:1.45}
-.stage .fork li:before{content:none}
-.fork a.gold,.forkNow{display:inline-block;font-size:.95em;padding:.6em 1.1em;border-radius:2em;font-weight:700}
-.forkNow{background:#fff;color:#5c4700}
-@media(max-width:800px){.forkStage .rows{grid-template-columns:1fr}.lanes{margin:.3em 0 0;font-size:13px}}
+@media(max-width:800px){.lanes{margin:.3em 0 0;font-size:13px}}
 .stage .shareWork{display:inline-block;margin-top:1.1em;padding:.7em 1.5em;border-radius:2em;font-size:1.15em;font-weight:700}
 @media(min-width:801px){.stage.directory[data-page="60"] .grid{grid-template-columns:repeat(3,1fr);gap:.7em 1em}}
 /* 30번: 안내 한 줄만 링크 칸 아래에 둔다 */
@@ -325,19 +314,31 @@ dialog .movieTop p{margin:0}
 #app main .stage.oneLine .rows{order:1;width:100%;margin:0}
 #app main .stage.oneLine .entry{display:block;border:0;padding:0}
 .stage.oneLine .entry b{display:inline;margin-right:.7em}
-.fork small{display:inline-block;margin-bottom:.35em;padding:.1em .8em;border-radius:2em;background:#ffe479;color:#4f3d00;font-size:.85em;font-weight:700}
-.fork+.fork small{background:#cfe8fb;color:#0a4674}
-.stage.forkStage{gap:.6em}
-.stage .fork li{margin:.1em 0}
-.stage .fork ol{margin-bottom:.5em}
-.stage .fork{padding-block:.6em}
 .scriptPanel .gold:disabled{opacity:.45}
 .scriptPair p{white-space:pre-line}.scriptPair textarea{width:100%;min-height:24em;line-height:1.55}
-/* 쉬는 시간 타이머: 차시 마지막 장 위쪽의 작은 버튼 */
-.rest{display:inline-flex;align-items:center;gap:.15em;border-radius:2em;background:#eef6fc;white-space:nowrap}
-#app main .rest button{padding:.35em .75em;font-size:.92em;color:#0a4674;min-width:0}
-.rest b{padding-left:.8em;font-variant-numeric:tabular-nums;color:#082848}
-.rest[data-state=done]{background:#ffe479}.rest [role=status]{padding:0 .4em;font-weight:700;font-size:.92em}
+/* 쉬는 시간 타이머: 평소에는 작은 버튼, 누르면 화면 가득 */
+.rest{display:inline-flex;border-radius:2em;background:#eef6fc;white-space:nowrap}
+#app main .rest button{padding:.35em .85em;font-size:.92em;color:#0a4674;min-width:0}
+.rest b{font-variant-numeric:tabular-nums;color:#082848}
+.rest[data-state=done]{background:#ffe479}
+#box.restBox{width:94vw;max-width:94vw;height:92dvh;max-height:92dvh;overflow:hidden}
+#box.restBox[open]{display:flex;flex-direction:column}
+.restBox .close{position:absolute;top:1em;right:1em;z-index:2}
+.restBig{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5vmin}
+.restBig .restClock{position:relative;width:min(62dvh,82vw);aspect-ratio:1;display:grid;place-items:center;border-radius:50%}
+.restClock svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.restClock circle{fill:none;stroke:#dceffb;stroke-width:6}
+.restClock .go{stroke:#168bca;stroke-linecap:round;transition:stroke-dasharray .3s linear}
+.restClock>div{position:relative;text-align:center}
+.restClock strong{display:block;font-size:min(17dvh,22vw);line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:#082848}
+.restClock span{font-size:min(3.6dvh,4.6vw);font-weight:700;color:#34516d}
+.restBig[data-state=done] .restClock{background:#fff3bf}
+.restBig[data-state=done] circle{stroke:#ffd83d}.restBig[data-state=done] .go{display:none}
+.restButtons{display:flex;flex-wrap:wrap;justify-content:center;gap:.7em}
+#box .restButtons button{padding:.6em 1.4em;border-radius:2em;font-size:1.2em;font-weight:700}
+#box .restButtons button:not(.gold){background:#e4f3ff;color:#0a4674}
+#box .restButtons [hidden]{display:none}
+@media(max-height:500px){.restBig .restClock{width:50dvh}.restClock strong{font-size:14dvh}}
 /* 배경음악 장: 실제 화면 세 컷 */
 #app main .stage.musicStage{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:1em}
 .musicStage>div:first-child{width:100%}
@@ -349,4 +350,6 @@ dialog .movieTop p{margin:0}
 #app main button.musicShot{padding:0;border-radius:.6em;cursor:zoom-in}
 .musicWhole{position:absolute;display:block}.musicWhole img{display:block;width:100%;height:auto}
 .musicShot.full{aspect-ratio:2.12}
-@media(max-width:932px){#app main .musicStage .rows{grid-template-columns:1fr}}
+#app main .toolStage .rows{grid-template-columns:repeat(4,1fr)}
+.toolStage .musicShot{aspect-ratio:1.79}
+@media(max-width:932px){#app main .musicStage .rows{grid-template-columns:1fr}#app main .toolStage .rows{grid-template-columns:1fr 1fr}}

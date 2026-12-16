@@ -95,9 +95,10 @@ const helpSets=[
 [[108],'리믹스 스토리보드가 열리지 않아요','Chrome에서 실습용 Google 계정으로 로그인했는지 확인하고 ‘리믹스 스토리보드 열기’를 다시 누르세요.',63,'접속 문제 해결'],
 [[92,106],'시작 창이 사라졌어요','화면 오른쪽 위의 Style 메뉴를 확인하거나 Storyboard Studio를 다시 여세요. 시간이 부족하면 기본 스타일로 시작해도 됩니다.',92,'스타일 메뉴 위치'],
 [[93,94,95],'그림이 만들어지지 않아요','‘Generating images’가 보이면 기다리세요. 멈췄다면 Stop을 누르고 Autofill을 다시 누릅니다. 남은 크레딧도 확인하세요.',95,'스토리보드 단계'],
-[[96,87],'무엇이 필요한지 떠오르지 않아요','그림 한 장이 영상이 되려면 무엇이 더 있어야 할지 생각해 보세요. 움직임, 목소리, 다음 장면과의 연결을 차례로 떠올리면 쉽습니다.',97,'바이브 코딩 알아보기'],
-[[97,100,101,104],'도구 ‘수정’이나 리믹스가 안 돼요','도구 고치기는 Google AI 유료 요금제 계정에서만 됩니다. 되지 않거나 여러 번 막히면 만들어진 리믹스 스토리보드로 영상을 만드세요.',63,'리믹스 스토리보드 쓰기'],
-[[40,42],'영상이 만들어지지 않아요','남은 크레딧을 확인하세요. 정책 안내가 나오면 위험한 행동이나 실제 인물 이름을 빼고 다시 보냅니다. 버튼이 움직이지 않으면 리믹스 스토리보드를 쓰세요.',63,'리믹스 스토리보드 쓰기'],
+[[112],'어떤 도구를 열어야 할지 모르겠어요','그림이 마음에 드는 도구를 하나만 골라 보세요. 영어가 어려우면 화면을 마우스 오른쪽 버튼으로 눌러 ‘한국어로 번역’을 고릅니다.',108,'리믹스 스토리보드 열기'],
+[[97,100,101,104],'도구 ‘수정’이나 리믹스가 안 돼요','도구 고치기는 Google AI 유료 요금제 계정에서만 됩니다. 되지 않거나 여러 번 막히면 강사가 나눠 준 리믹스 스토리보드를 그대로 쓰세요.',108,'리믹스 스토리보드 열기'],
+[[113],'고를 그림이 없어요','‘3. 스토리보드’에서 그림을 먼저 만들어야 합니다. 장면마다 한 장만 있어도 다음 단계로 갈 수 있어요.',95,'장면 그리기'],
+[[40,114,42],'영상이 만들어지지 않아요','남은 크레딧을 확인하세요. 정책 안내가 나오면 위험한 행동이나 실제 인물 이름을 빼고 다시 보냅니다. 버튼이 움직이지 않으면 링크로 도구를 다시 여세요.',63,'리믹스 스토리보드 쓰기'],
 [[63],'리믹스 스토리보드도 열리지 않아요','Chrome에서 로그인한 계정을 확인하고 링크를 다시 여세요. 그래도 안 되면 강사가 준비한 예비 영상으로 3차시를 시작합니다.',45,'영상 합치기'],
 [[47],'Flow Music이 열리지 않아요','실습 계정으로 로그인했는지 확인하세요. 접속할 수 없다면 Vids의 ‘음악’에서 같은 프롬프트로 만들 수 있습니다.',105,'음악 넣기'],
 [[45,105,50,53,58],'편집하다가 순서가 꼬였어요','Ctrl + Z로 되돌리세요. 원본 영상은 따로 남아 있으니 새 동영상에서 번호 순서대로 다시 넣어도 됩니다.',45,'영상 합치기'],
@@ -166,13 +167,12 @@ let buttons=$('.buttons')
 $('.actions').insertAdjacentHTML('afterbegin',button('도움말','help()','link'))
 if(id===1)buttons.innerHTML=button('연수 시작','go(75)','gold')
 if(id===1)$('.stage .desc')?.insertAdjacentHTML('afterend','<div class="speaker"><span class="speakerTag">강사</span><div><b>윤서희</b><small>서울잠동초등학교 교사</small><small>서울특별시교육청 제2호 교사 개발자</small></div></div>')
-for(const [n,next,label] of [[75,76,'다음'],[76,77,'다음'],[77,78,'다음'],[78,79,'다음'],[96,87,'다음'],[79,80,'예고편 보기']])if(id===n)buttons.innerHTML=button(label,'go('+next+')','gold')
+for(const [n,next,label] of [[75,76,'다음'],[76,77,'다음'],[77,78,'다음'],[78,79,'다음'],[79,80,'예고편 보기']])if(id===n)buttons.innerHTML=button(label,'go('+next+')','gold')
 if(id===80){$('.stage').insertAdjacentHTML('beforeend','<figure class="trailer"><a class="poster" href="'+trailerUrl+'" target="_blank" rel="noopener noreferrer" aria-label="라파엘 메인 예고편 YouTube 새 탭에서 보기" style="background-image:url(https://i.ytimg.com/vi/'+trailer+'/maxresdefault.jpg)"><span>▶</span></a><figcaption><span>출처　Mateo AI Studio 공식 채널</span><a target="_blank" rel="noopener noreferrer" href="'+trailerUrl+'">YouTube 새 탭에서 보기 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.hankookilbo.com/news/article/A2026111016360000753">근거: 한국일보 2026.11.16 ↗</a></figcaption></figure>');buttons.innerHTML=button('연수 시작','go(7)','gold')}
 if(id===69){wifiForm();$('.stage .desc')?.remove()}
 if(id===74)buttons.innerHTML=button('수정 요청문','fixScene()','gold')
 if(id===93)$('.actions').insertAdjacentHTML('afterbegin',button('복사 범위 보기','copyRange()','link'))
 if(id===15)buttons.insertAdjacentHTML('beforeend',button('예고편 고르기','movieRefs()','link')+button('예시 스타일','styleView()','link'))
-if(id===87)buttons.innerHTML=button('바이브 코딩 알아보기','go(97)','gold')
 if(id===85)buttons.innerHTML=button('출처 문구 복사','sourceLine()','gold')+button('내보내기로','go(53)','link')
 if(id===59||ids.filter(i=>i!==15&&i!==21).includes(id))$('.actions').insertAdjacentHTML('afterbegin',button('내 수업','setting()','link'))
 
@@ -186,13 +186,12 @@ if(id===47){const bx=$('.buttons');if(bx)bx.insertAdjacentHTML('beforeend',butto
 if(id===45){const bx=$('.buttons');if(bx)bx.insertAdjacentHTML('beforeend',button('처음 접속하기','vidsStart()','link')+button('AI로 장면 고치기','vidsEdit()','link'))}
 if(id===84)$('.stage').classList.add('remixGain')
 if(id===91)$('.buttons').innerHTML=button('도구·템플릿 위치 보기','flowView()','gold')
-if(id===108)forkView()
+if(id===112)toolView()
+if(id===104)$('.buttons').innerHTML=button('쉬는 시간 시작','restStart(104)','gold')
+if(demo.includes(id))$('header .tag').insertAdjacentHTML('afterend','<span class="lanes"><span><b>강사 시연</b>화면을 봐 주세요</span></span>')
 if(id===109){$('.buttons').innerHTML='';$('.stage .desc').insertAdjacentHTML('afterend','<a target="_blank" rel="noopener noreferrer" class="gold shareWork" href="'+tools['결과물 공유']+'">작품 올리러 가기 ↗</a>')}
-if(lanes[id])$('header .tag').insertAdjacentHTML('afterend','<span class="lanes"><span><b>직접 제작</b>'+lanes[id][0]+'</span><span><b>리믹스 사용</b>'+lanes[id][1]+'</span></span>')
-if(freeScreens[id])$('.actions').insertAdjacentHTML('afterbegin',button('리믹스 화면 보기','freeView('+id+')','link'))
-if(id===40)$('.actions').insertAdjacentHTML('afterbegin',link('리믹스 스토리보드'))
 if(id===106)$('.buttons').innerHTML=button('예시 스타일 보기','styleView()','gold')
-if(id===97)$('.buttons').innerHTML=button('길 고르기','go(108)','gold')
+if(id===97)$('.buttons').innerHTML=button('시연 시작','go(100)','gold')
 if(id===101){$('.buttons').insertAdjacentHTML('beforeend',button('한국어 뜻 보기','askView()','link'));$('.actions').insertAdjacentHTML('afterbegin',link('Flow'))}
 if(id===99)$('.actions').insertAdjacentHTML('afterbegin',link('Gemini'))
 // 15번(021)은 프롬프트 대신 만든 스크립트를 입력한다. 겹친 도구 링크는 하나만 남긴다.
@@ -219,21 +218,8 @@ function scriptSave(){show('Flow 스크립트 보관','<p>Gemini가 쓴 장면 �
 let a=$('#box textarea');a.value=savedScript;a.oninput=()=>{savedScript=a.value;box.querySelectorAll('.row button').forEach(b=>b.disabled=!savedScript.trim())};a.oninput()}
 function saveScriptFile(){if(savedScript.trim())save('Flow_스크립트',savedScript)}
 
-// 직접 제작과 리믹스 스토리보드 사용으로 갈라지는 장과, 그 뒤 장에서 각자 할 일
-const lanes={100:['직접 고치기','시연 보기'],101:['직접 고치기','시연 보기'],104:['직접 고치기','시연 보기'],94:['Autofill 누르기','일괄 생성 누르기'],95:['장면 그리기','3단계로 이동'],40:['내 도구 4단계','3단계']}
-// 만들어진 리믹스 스토리보드는 단계와 버튼 이름이 달라 따로 보여 준다.
-const freeScreens={
- 93:['seo4','‘1단계: 대본 및 대사’의 ‘대본 입력’에 스크립트를 붙여 넣습니다.',[425,340,1350,200]],
- 94:['seo6','‘2단계: 캐릭터 및 배경’에서 오른쪽 ‘전체 이미지 에셋 일괄 생성’을 한 번 누릅니다.',[1515,125,260,55]],
- 95:['seo7','인물과 장소가 모두 있으면 아래 ‘3단계: 영상 생성으로 이동’을 누릅니다.',[1505,798,290,62]]}
-function freeView(id){const [k,t,f]=freeScreens[id];show('리믹스 스토리보드에서는 이렇게 해요','<p>'+t+'</p>'+markedCapture(k,'리믹스 스토리보드 화면',[...f,1920,905]));box.className='big'}
-function forkView(){
- const steps=[['Storyboard Studio 창으로 가기','지금 도구 직접 고치기','내가 고친 도구로 영상 만들기'],['리믹스 스토리보드 열어 두기','지금 강사 시연 보기','리믹스 스토리보드로 영상 만들기']]
- const go1=['<span class="forkNow">열어 둔 도구를 그대로 쓰세요</span>','<a target="_blank" rel="noopener noreferrer" class="gold" href="'+remix+'">리믹스 스토리보드 열기 ↗</a>']
- $('.stage').classList.add('forkStage')
- $('.stage .rows').innerHTML=[['직접 제작','나만의 스토리보드에 도전하기'],['리믹스 사용','만들어진 리믹스 스토리보드 쓰기']].map(([k,t],i)=>'<section class="fork"><small>'+k+'</small><h2>'+t+'</h2><ol>'+steps[i].map(s=>'<li>'+s+'</li>').join('')+'</ol>'+go1[i]+'</section>').join('')
- $('.buttons').innerHTML=button('도구 리믹스 시작','go(100)','gold')
-}
+// 강사만 하고 참여자는 보기만 하는 장.
+const demo=[97,100,101]
 // 쉬는 시간 타이머: 1·2차시 마지막 장 위쪽의 작은 버튼. 누르지 않으면 그냥 지나간다.
 // 끝나는 시각을 저장해 두어 장을 옮기거나 새로고침해도 이어진다.
 const BREAK=600,restPages=[104,42]
@@ -246,11 +232,25 @@ function restChip(){$('.actions').insertAdjacentHTML('afterbegin','<span class="
 function restDraw(all){
  const id=+cur[0],el=$('.rest');if(!el)return
  const t=restOf(id),left=restLeft(t),state=!left?'done':t.end?'run':left===BREAK?'idle':'stop'
+ const time=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')
  if(all||el.dataset.state!==state){
   el.dataset.state=state
-  el.innerHTML=state==='idle'?button('쉬는 시간 10분','restToggle('+id+')'):'<b role="timer"></b>'+(state==='done'?'<span role="status">다시 시작해요</span>':button(state==='run'?'멈춤':'이어서','restToggle('+id+')'))+button('1분 더','restMore('+id+')')+'<button aria-label="쉬는 시간 타이머 닫기" onclick="restReset('+id+')">×</button>'
+  el.innerHTML=state==='idle'?button('쉬는 시간 10분','restStart('+id+')'):'<button aria-label="쉬는 시간 타이머 크게 보기" onclick="restOpen('+id+')"><b></b> '+(state==='done'?'다시 시작해요':'크게 보기')+'</button>'
  }
- const b=el.querySelector('b');if(b)b.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')
+ const b=el.querySelector('b');if(b)b.textContent=time
+ const big=box.open&&$('#box .restBig');if(!big)return
+ big.dataset.state=state
+ big.querySelector('strong').textContent=time
+ big.querySelector('.go').style.strokeDasharray=Math.min(1,left/BREAK)+' 1'
+ const say=big.querySelector('[role=status]'),text=state==='done'?'다시 시작할 시간이에요':state==='run'?new Date(t.end).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})+'에 다시 시작해요':'잠시 멈췄어요'
+ if(say.textContent!==text)say.textContent=text
+ const p=big.querySelector('.gold');p.hidden=state==='done';p.textContent=state==='run'?'멈춤':'이어서'
+}
+function restStart(id){restToggle(id);restOpen(id)}
+// 크게 보기: 창을 닫아도 시간은 계속 가고, 장 위쪽에 작은 시간이 남는다.
+function restOpen(id){
+ show('쉬는 시간','<div class="restBig"><div class="restClock"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="55"/><circle class="go" cx="60" cy="60" r="55" pathLength="1"/></svg><div><strong role="timer"></strong><span role="status"></span></div></div><div class="restButtons">'+button('멈춤','restToggle('+id+')','gold')+button('1분 더','restMore('+id+')')+button('작게 보기','box.close()')+button('끝내기','restReset('+id+')')+'</div></div>')
+ box.className='restBox';restDraw()
 }
 function restRun(){clearInterval(restTick);restTick=setInterval(()=>{
  for(const t of Object.values(rest))if(t.end&&!restLeft(t)){t.end=0;t.left=0;restSave();restBell()}
@@ -260,7 +260,7 @@ function restReady(){try{chime??=new AudioContext();chime.resume()}catch{}}
 function restBell(){if(!chime)return;[659,784,1047].forEach((f,i)=>{const at=chime.currentTime+i*.35,o=chime.createOscillator(),g=chime.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.3,at+.03);g.gain.exponentialRampToValueAtTime(.0001,at+1.2);o.connect(g).connect(chime.destination);o.start(at);o.stop(at+1.3)})}
 function restToggle(id){const t=restOf(id),left=restLeft(t);restReady();if(t.end){t.left=left;t.end=0}else t.end=Date.now()+left*1000;restSave();restRun();restDraw()}
 function restMore(id){const t=restOf(id);restReady();if(t.end)t.end+=60000;else if(t.left)t.left+=60;else t.end=Date.now()+60000;restSave();restRun();restDraw()}
-function restReset(id){rest[id]={left:BREAK};restSave();restDraw()}
+function restReset(id){rest[id]={left:BREAK};restSave();if($('#box .restBig'))box.close();restDraw()}
 addEventListener('pointerdown',()=>{if(Object.values(rest).some(t=>t.end))restReady()})
 restRun()
 function flowView(){show('도구와 템플릿 위치',markedCapture('flow-tools','왼쪽 도구와 위쪽 템플릿',[13,142,211,48,1916,943]).replace('</div>','<span class="clickTarget" style="left:52.2%;top:2%;width:4.8%;height:4.2%"></span></div>'));box.className='big'}
@@ -334,7 +334,11 @@ const musicShots=[
  ['music-download','곡 더보기에서 MP3 내려받기',[1917,906],[1070,320,800,400],[[1201,405,44,44],[1258,404,302,45],[1567,450,288,44]]]]
 const musicShot=([key,label,[W,H],[x,y,w,h],marks])=>'<span class="musicWhole" style="width:'+100*W/w+'%;left:'+-100*x/w+'%;top:'+-100*y/h+'%"><img alt="'+label+'" src="'+screens[key]+'">'+marks.map(([a,b,c,d])=>'<i class="clickTarget" style="left:'+100*a/W+'%;top:'+100*b/H+'%;width:'+100*c/W+'%;height:'+100*d/H+'%"></i>').join('')+'</span>'
 function musicView(){$('.stage').classList.add('musicStage');document.querySelectorAll('.stage .entry').forEach((e,i)=>e.insertAdjacentHTML('afterbegin','<button class="musicShot" onclick="musicZoom('+i+')">'+musicShot(musicShots[i])+'</button>'))}
-function musicZoom(i){const s=musicShots[i];show(s[1],'<div class="musicShot full">'+musicShot([s[0],s[1],s[2],[0,0,...s[2]],s[4]])+'</div>');box.className='big'}
+// 도구 체험 장: 템플릿 화면에서 도구 네 개만 잘라 보여 준다.
+const toolShots=[['Character X-Ray',244,215],['Style Writer',658,215],['Prompt Tree',1486,215],['Story Sketch',244,578]].map(([t,x,y])=>['flow-templates',t+' 위치',[1915,938],[x,y,390,218],[[x-8,y-8,406,332]]])
+const cropOnly=s=>musicShot([...s.slice(0,4),[]])
+function toolView(){$('.stage').classList.add('musicStage','toolStage');document.querySelectorAll('.stage .entry').forEach((e,i)=>e.insertAdjacentHTML('afterbegin','<button class="musicShot" onclick="musicZoom('+i+',toolShots)">'+cropOnly(toolShots[i])+'</button>'))}
+function musicZoom(i,set=musicShots){const s=set[i];show(s[1],'<div class="musicShot full">'+musicShot([s[0],s[1],s[2],[0,0,...s[2]],s[4]])+'</div>');box.className='big'}
 function vidsMusic(){show('노래 생성: 전체 길이 · 연주곡',markedCapture('vids-music','노래 생성 설정',[1440,325,345,275,1919,908]));box.className='big'}
 function vidsEdit(){show('AI로 장면 고치기 (Vids 동영상 수정)','<p>오른쪽 ‘AI 생성 동영상’ → ‘수정’ → ‘동영상 추가’에서 고칠 10초 구간을 고르고, 바꿀 내용을 적어 보냅니다. 그 구간만 새로 만들어집니다.</p>'+markedCapture('vids-edit','수정 탭',[1290,510,104,46,1919,910])+markedCapture('vids-segment','10초 구간 선택',[377,703,325,93,1919,899]));box.className='big'}
 // 088·017: 유튜브 검색 시간을 줄이는 예고편 모음. 모두 국내 전체관람가(KOBIS 확인), 배급사 등 공식 채널 영상이다.

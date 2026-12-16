@@ -1,7 +1,7 @@
 // 캡처의 비율과 실습 동작에 따라 화면을 배치한다.
 const compositions={
   skillIntro:[16],routeArt:[7],chapter:[14],sequence:[],glossary:[15],editor:[22],
-  reverse:[13,45,51,90,92,93,94,100,106],panorama:[19,40,53,91,95],
+  reverse:[13,45,51,90,92,93,94,100,106],panorama:[19,40,53,91,95,113,114],
   spotlight:[58,63],journal:[105],illustrated:[42,55],
   credits:[50],ledger:[74],directory:[59,60]
 }
@@ -24,9 +24,9 @@ function composeSlide(id){
  }
  if(id===7)stage.querySelectorAll('.rows button').forEach((b,i)=>still(b,[1,3,2][i]))
  if(id===14||type==='illustrated')still(lead,({14:3,42:5,55:1})[id])
- // 042: 영상 저장은 실제 Flow 다운로드 메뉴를 보여 준다.
+ // 042: 영상 저장은 리믹스 스토리보드의 다운로드 버튼을 보여 준다.
  if(id===55)stage.classList.add('tightLead')
- if(id===42){const art=lead.querySelector('.art.still');if(art){stage.classList.add('saveShot');art.style.background='none';art.removeAttribute('aria-hidden');art.innerHTML=markedCapture('flow-download','Flow 다운로드: 360p 원본 크기',[475,265,340,145,830,520])}}
+ if(id===42){const art=lead.querySelector('.art.still');if(art){stage.classList.add('saveShot');art.style.background='none';art.removeAttribute('aria-hidden');art.innerHTML=markedCapture('step-save','만든 영상 오른쪽 아래의 다운로드 버튼',[584,386,94,34,684,426])}}
  if(type==='panorama'){
    const heading=document.createElement('div')
    heading.className='headband'
