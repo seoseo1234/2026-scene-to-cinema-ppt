@@ -140,10 +140,17 @@ dialog label input,dialog label textarea{margin:.35em 0 .7em}
 #app .cinemaEnd .filmScene{background-position:99% 99.4%}
 #app .cinemaEnd .filmTitle h1{font-size:5.1cqw;line-height:1.26;letter-spacing:-.33cqw}
 #app .cinemaEnd .filmTitle{top:30%}
+#app .cinemaEnd .surveyQr{position:absolute;right:7%;top:50%;transform:translateY(-50%);margin:0;width:min(17cqw,40vh);text-align:center;z-index:2}
+#app .cinemaEnd .surveyQr img{display:block;width:100%;height:auto;box-sizing:border-box;background:#fff;padding:7%;border-radius:1.2cqw;box-shadow:0 .6cqw 2cqw #0006}
+#app .cinemaEnd .surveyQr figcaption{margin-top:.9cqw;font-size:1.05cqw;line-height:1.45;color:#f2f4fb}
+#app .cinemaEnd .surveyQr figcaption b{display:block;font-size:1.5cqw;color:#ffd787}
 .filmFoot button{background:none;color:inherit;padding:0}
 .filmFoot button:hover{text-decoration:underline}
 @media(max-aspect-ratio:4/3){
  #app .cinemaEnd .filmTitle{top:44%}
+ #app .cinemaEnd .surveyQr{top:12%;transform:none;right:6%;width:min(30cqw,24vh)}
+ #app .cinemaEnd .surveyQr figcaption{font-size:max(1.9cqw,11px)}
+ #app .cinemaEnd .surveyQr figcaption b{font-size:max(2.6cqw,13px)}
  #app .cinemaEnd .filmTitle h1{font-size:7.4cqw!important}
 }
 @media(max-width:932px) and (orientation:landscape),(max-width:1024px) and (orientation:portrait){
