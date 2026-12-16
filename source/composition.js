@@ -150,7 +150,7 @@ function showPreparation(){
 document.querySelector('.stage').innerHTML='<h1>연수 시작 전 <em>세 가지를 준비해 주세요</em></h1><div class="prep">'+[
 ['<path d="M2 8q10-9 20 0M5 12q7-6.5 14 0M8 16q4-4 8 0"/><circle cx="12" cy="19" r="1"/>','와이파이 연결',''],
 ['<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2q5 4.5 5 10t-5 10q-5-4.5-5-10t5-10"/>','연수 홈페이지 열기','<p>Chrome 주소창에 아래 주소를 입력하세요.</p><a class="siteUrl" href="https://cinema-ppt.vercel.app" target="_blank" rel="noopener noreferrer">cinema-ppt.vercel.app</a>'],
-['<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2Z"/>','Google 로그인','<p>Chrome 오른쪽 위에서 프로필을 누르고 실습에 쓸 계정으로 로그인하세요.</p>']
+['<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2Z"/>','구글 로그인 후 제미나이 채팅창 켜 놓기','<p>Chrome에서 실습에 쓸 구글 계정으로 로그인하고 아래 주소를 여세요.</p><a class="siteUrl" href="https://gemini.google.com/app?hl=ko" target="_blank" rel="noopener noreferrer">gemini.google.com</a>']
 ].map(([icon,title,copy],i)=>'<article><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+icon+'</svg><h2>0'+(i+1)+'　'+title+'</h2>'+copy+'</article>').join('')+'</div>'
 
  stage.querySelector('article').append(wifi)
