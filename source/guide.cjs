@@ -1,6 +1,6 @@
 // 따라하기 장(steps.txt)을 본 슬라이드 뒤에 끼워 넣고, 화면 캡처와 함께 템플릿에 담는다.
 const fs=require('fs'),read=f=>fs.readFileSync('source/'+f,'utf8')
-const remix='https://flow.google.com/shared/tool/c8c661d0-a538-41a8-b5bc-41f738bd35ef'
+const remix='https://flow.google.com/shared/tool/5432e06f-1c85-4e03-b699-2addd8d60b26'
 const urls=require('./ko.json'),web={web1:'https://gemini.google.com/app?hl=ko',web2:'https://labs.google/fx/tools/flow',remix}
 // steps.txt 열: 앞 슬라이드|번호|태그|제목|1단계|2단계|3단계|도움말|도구|화면 키|확대 영역(x,y,w,h)
 module.exports=(data,template)=>{
