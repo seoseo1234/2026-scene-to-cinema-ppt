@@ -144,6 +144,7 @@ mark{background:#ffdf65;color:#092747;padding:0 .2em;border-radius:.2em}.stage.c
 .skillPicture{text-align:center;min-width:0}
 .skillPicture button{padding:0;cursor:zoom-in;display:block;width:100%;background:none}
 .skillPicture .whole{width:100%;height:auto;border-radius:.5em;box-shadow:0 .4em 1.6em #0c33531c}
+.skillPicture[data-shot=form] button{width:72%;margin:auto}
 .skillPicture small{display:block;margin-top:1.4em;color:#476685}
 .skillPicture .clickTarget{outline-width:2px;outline-offset:1px}
 @media(max-width:932px),(max-width:1024px) and (orientation:portrait){

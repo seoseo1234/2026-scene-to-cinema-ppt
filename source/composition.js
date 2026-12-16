@@ -59,31 +59,33 @@ function captureKeys(){
  '<p><strong>아무 변화가 없어 보여도 복사된 상태예요</strong>끌고 손을 떼면 화면이 원래대로 돌아옵니다. 다음 장에서 Ctrl + V를 누르면 나타납니다.</p></div>'
 }
 
+// 만든 스킬을 맞춤설정에서 열어 내용을 확인하는 순서
 const skillPath=[
- ['personalize','맞춤설정','왼쪽 메뉴에서 맞춤설정을 누릅니다.',[12,236,338,40,1460,655]],
- ['skills','스킬','위쪽 탭에서 스킬을 선택합니다.',[878,13,85,51,1620,480]],
- ['create','만들기','검색창 오른쪽 만들기 ▾를 누릅니다.',[779,150,121,50,960,450]],
- ['manual','Gemini로 만들기','펼친 메뉴에서 첫 번째 항목을 고릅니다.',[214,88,186,44,470,268]]
+ ['personalize','맞춤설정 누르기','Gemini 왼쪽 메뉴에서 ‘맞춤설정’을 누릅니다.',[12,236,338,40,1460,655]],
+ ['skills','스킬 탭 열기','위쪽 탭에서 ‘스킬’을 선택합니다.',[878,13,85,51,1620,480]],
+ ['create','내 스킬 열기','목록에서 ‘flow-storyboard’를 찾아 누릅니다.',[45,340,870,80,960,450],'예시 화면입니다. 내 목록에서는 flow-storyboard를 찾으세요.'],
+ ['form','내용 확인하기','장면 길이, 같은 인물, 영어 스크립트 규칙이 ‘요청 사항’에 있는지 봅니다.',[41,448,823,376,912,830],'빈 양식입니다. 내 스킬에는 이 칸이 채워져 있어야 합니다.']
 ]
-function markedCapture(key,label,rect){
- const [x,y,a,b,w,h]=rect
- return '<div class="captureOverview"><img class="whole" alt="'+label+'" src="'+screens[key]+'"><span class="clickTarget" style="left:'+100*x/w+'%;top:'+100*y/h+'%;width:'+100*a/w+'%;height:'+100*b/h+'%"></span></div>'
-}
 function captureHelp(key){
- let [file,label,,rect]=skillPath.find(s=>s[0]===key)
+ const [file,label,,rect]=skillPath.find(s=>s[0]===key)
  show(label,markedCapture(file,label,rect));box.className='big'
 }
 function skillStep(i){
- const [key,label,,rect]=skillPath[i]
+ const [key,label,,rect,note]=skillPath[i]
  document.querySelectorAll('.skillPath button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
- $('.skillPicture').innerHTML='<button aria-label="'+label+' 확대" onclick="captureHelp(&quot;'+key+'&quot;)">'+markedCapture(key,label,rect)+'</button><small>사진을 누르면 확대됩니다.</small>'
+ $('.skillPicture').dataset.shot=key
+ $('.skillPicture').innerHTML='<button aria-label="'+label+' 확대" onclick="captureHelp(&quot;'+key+'&quot;)">'+markedCapture(key,label,rect)+'</button><small>'+(note||'사진을 누르면 확대됩니다.')+'</small>'
 }
-function manualSkill(st,id){
+function checkSkill(st){
  $('.panel').hidden=true
- $('.actions').insertAdjacentHTML('afterbegin',link('Gemini'))
+ if(!$('.actions').textContent.includes('Gemini'))$('.actions').insertAdjacentHTML('afterbegin',link('Gemini'))
  st.className='stage skillGuide'
- st.innerHTML='<div><h1>Gemini에게 스킬 만들기 부탁하기</h1><p>위쪽 Gemini 링크를 눌러 새 탭을 여세요. 네 번째 단계에서 ‘Gemini로 만들기’를 누르면 스킬을 만들어 주는 대화창이 열립니다.</p><div class="skillPath">'+skillPath.map((s,i)=>'<button onclick="skillStep('+i+')"><b>'+(i+1)+'　'+s[1]+'</b>'+s[2]+'</button>').join('')+'</div></div><div class="skillPicture"></div>'
+ st.innerHTML='<div><h1>스킬이 잘 만들어졌는지 확인해요</h1><div class="skillPath">'+skillPath.map((s,i)=>'<button onclick="skillStep('+i+')"><b>'+(i+1)+'　'+s[1]+'</b>'+s[2]+'</button>').join('')+'</div><p>'+cur[7]+'</p></div><div class="skillPicture"></div>'
  skillStep(0)
+}
+function markedCapture(key,label,rect){
+ const [x,y,a,b,w,h]=rect
+ return '<div class="captureOverview"><img class="whole" alt="'+label+'" src="'+screens[key]+'"><span class="clickTarget" style="left:'+100*x/w+'%;top:'+100*y/h+'%;width:'+100*a/w+'%;height:'+100*b/h+'%"></span></div>'
 }
 
 // 실습 링크와 도입부의 역할 그림. 제목과 링크 이름은 그대로 읽히도록 한다.

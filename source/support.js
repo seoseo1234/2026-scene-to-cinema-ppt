@@ -64,9 +64,9 @@ $('#record').onsubmit=e=>{e.preventDefault();save('검증기록',Array.from(e.ta
 }
 const helpSets=[
 [[69,1,75,76,77,78,79,80],'원하는 슬라이드를 어떻게 찾나요?','메뉴에서 차시를 열고 화면 하단과 같은 번호를 찾으세요. 번호로 찾기에 숫자를 입력해도 됩니다.',7,'1차시 시작'],
-[[7,14,88],'어떤 영상을 골라야 할지 모르겠어요','줄거리보다 그림체와 색감, 빛이 마음에 드는 영상을 고르세요. 주소를 ‘내 레퍼런스 링크’에 입력해 두면 나중에 바꿀 수도 있습니다.',88,'예고편 고르기'],
+[[14,88],'어떤 영상을 골라야 할지 모르겠어요','줄거리보다 그림체와 색감, 빛이 마음에 드는 영상을 고르세요. 주소를 ‘내 레퍼런스 링크’에 입력해 두면 나중에 바꿀 수도 있습니다.',88,'예고편 고르기'],
 [[15],'영상이 분석되지 않아요','직접 본 그림체, 색감, 빛, 분위기를 적어 같은 대화로 보내세요. 그래도 안 되면 ‘예시 스타일’을 복사해 쓰면 됩니다.',88,'다른 예고편 고르기'],
-[[16,17,107,18],'저장한 스킬이 보이지 않아요','스킬을 만든 Google 계정으로 로그인했는지 확인하세요. 만들던 대화를 다시 열어 저장을 마친 뒤 새 채팅에서 @를 입력하세요.',17,'스킬 메뉴 찾기'],
+[[7,16,107,18],'저장한 스킬이 보이지 않아요','스킬을 만든 Google 계정으로 로그인했는지 확인하세요. 만들던 대화를 다시 열어 저장을 마친 뒤 ‘맞춤설정’ → ‘스킬’ 목록을 다시 보세요.',18,'확인하는 위치'],
 [[13,19,21],'영어 스크립트가 한 번에 나오지 않아요','같은 대화에 “모든 장면을 코드 블록 하나에 넣어 다시 써 줘.”라고 보내세요. 이미지가 흐리다고 하면 다시 캡처해 올립니다.',13,'한 컷 다시 캡처'],
 [[55,74],'원문과 다른 장면이 있어요','수정 요청문에 장면 번호와 원문 근거를 넣고 대본을 만든 Gemini 대화에 보내세요. 수정된 전체 대본은 프롬프트3으로 다시 대조하세요.',74,'대본 수정하기'],
 [[90,91],'Storyboard Studio가 안 보여요','프로젝트 안에서 왼쪽 ‘도구’를 누르고 위쪽 ‘템플릿’ 탭인지 확인하세요. 아래로 내리면 ‘프롬프트 입력’ 묶음에 파란 책 아이콘이 있습니다.',91,'도구 찾는 위치'],
@@ -203,17 +203,17 @@ function lessonOne(id){
  const st=$('.stage'),strip=$('.panel')
  if([7,22].includes(id))strip.hidden=true
  if(id===13)st.querySelector('h1').insertAdjacentHTML('afterend','<div class="guideDownload"><button type="button" onclick="downloadGuide()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>학생용 가이드라인 PDF 다운로드<small>30쪽　·　1.48 MB</small></span></button></div>')
- if(id===17)manualSkill(st,id)
+ if(id===18)checkSkill(st)
  if(id===7){
  st.classList.add('route')
  st.querySelectorAll('.entry').forEach((e,i)=>{
- let b=document.createElement('button');b.innerHTML=e.innerHTML;b.onclick=()=>go([14,16,90][i]);e.replaceWith(b)})
+ let b=document.createElement('button');b.innerHTML=e.innerHTML;b.onclick=()=>go([16,97,47][i]);e.replaceWith(b)})
  }
  if(id===15){
  const desc=st.querySelector('.desc')
  desc.insertAdjacentHTML('afterend','<div class="refBox">'+refBox()+'</div>');wireRef()
  }
- if(id===16)$('.buttons').innerHTML=button('스킬 만들기','go(17)','gold')
+ if(id===16)$('.buttons').innerHTML=button('스킬 만들기','go(107)','gold')
  if(id===22){
  $('.rows').innerHTML='<label for="scriptText">Gemini가 작성한 대본</label><textarea id="scriptText" placeholder="장면 1부터 마지막 장면까지 붙여 넣으세요."></textarea><div class="row">'+copyBtn('대본 전체 복사','savedScript')+button('파일 저장','saveScriptFile()','link')+link('리믹스 스토리보드')+'</div><small>새로고침하면 사라집니다. 파일로 저장해 두세요.</small>'
  let a=$('#scriptText');a.value=savedScript;a.oninput=()=>{savedScript=a.value;st.querySelectorAll('.row button').forEach(b=>b.disabled=!savedScript.trim())};a.oninput()
