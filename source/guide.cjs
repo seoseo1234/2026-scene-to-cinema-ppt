@@ -1,6 +1,6 @@
 // 따라하기 장(steps.txt)을 본 슬라이드 뒤에 끼워 넣고, 화면 캡처와 함께 템플릿에 담는다.
 const fs=require('fs'),read=f=>fs.readFileSync('source/'+f,'utf8')
-const remix='https://flow.google.com/shared/tool/c8c661d0-a538-41a8-b5bc-41f738bd35ef'
+const remix='https://flow.google.com/shared/tool/5432e06f-1c85-4e03-b699-2addd8d60b26'
 const urls=require('./ko.json'),web={web1:'https://gemini.google.com/app?hl=ko',web2:'https://labs.google/fx/tools/flow',remix}
 // steps.txt 열: 앞 슬라이드|번호|태그|제목|1단계|2단계|3단계|도움말|도구|화면 키|확대 영역(x,y,w,h)
 module.exports=(data,template)=>{
@@ -74,6 +74,8 @@ require('./compact.cjs')(data)
  // 3차시 Vids 새 화면(시작 화면, 배지 올리기, 노래 생성, MP4 다운로드, Omni 수정)으로 바꾼다.
  for(const k of ['flow-download','vids-upload','vids-assets','vids-search','vids-music-panel','vids-start','vids-badge','vids-music','vids-export','vids-edit','vids-segment'])data.screens[k]='data:image/png;base64,'+fs.readFileSync('source/screens/'+k+'.png').toString('base64')
  data.badge=fs.readFileSync('source/badge.png').toString('base64')
+ // 연수 마무리 장에 넣는 사후 설문 QR
+ data.surveyQr=fs.readFileSync('source/survey-qr.png').toString('base64')
  remixStep(45,['위쪽 Vids를 열고 시작 화면에서 ‘가로 모드’를 확인합니다.','‘업로드’를 눌러 저장한 영상을 엽니다. 클립이 여러 개면 ＋로 순서대로 추가합니다.','첫 장면을 선택해 재생하고 대사가 잘린 곳은 타이밍을 조정합니다.'],at(45)[7],'vids-start',[0,0,1245,660],[40,382,222,272])
  at(42)[4]='Flow 영상 오른쪽 위 점 세 개 → ‘다운로드’ → ‘360p 원본 크기’로 내려받아 다시 열어 보세요. 클립이 여러 개면 파일 이름 앞에 01, 02를 붙이세요.'
  at(47)[4]='Vids 오른쪽 ‘음악’ 탭을 눌러 ‘노래 생성’을 열고, 아래 요청문을 붙여 넣어 ‘전체 · 연주곡’으로 생성합니다.'
@@ -98,7 +100,7 @@ const out=template.replace('/*DATA*/',()=>JSON.stringify(data))
   .replace('</style>',()=>read('guide.css')+read('composition.css')+read('motion.css')+read('mobile.css')+'</style>')
   .replace('window.onpopstate=load;load()',()=>require('./marks.cjs')+'\n'+read('guide.js')+'\n'+read('support.js')+'\n'+read('composition.js')+'\n'+read('motion.js')+'\nwindow.onpopstate=load;load()')
   .replace(/function note\(\)\{show\('강사 메모　'\+pad\(cur\[0\]\),.*\r?\n/,'')
-  .replace('studentGuide,remix}=','studentGuide,remix,remixPrompt,badge,toolAsks}=')
+  .replace('studentGuide,remix}=','studentGuide,remix,remixPrompt,badge,toolAsks,surveyQr}=')
   .replace('enhance(+id);let bs=','enhance(+id);support(+id);composeSlide(+id);illustrateWorkshop(+id);let bs=')
   // 연수명은 PRD의 정식 명칭을 쓴다(사이드바 로고 이미지 대신 글자).
   .replace('<button class="logo" onclick="go(1)" aria-label="AI 영상 제작 워크숍 처음으로"></button>','<button class="logo brand" onclick="go(S[0][0])" aria-label="상상을 장면으로, 장면을 영화로 처음으로"><b>상상을 장면으로,<br>장면을 영화로</b><small>AI 스킬 제작부터 시네마틱 영상·음악 완성까지</small></button>')

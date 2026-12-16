@@ -99,7 +99,7 @@ dialog label input,dialog label textarea{margin:.35em 0 .7em}
 #app .cover .filmScene{left:19%;mask-image:linear-gradient(90deg,transparent,black 34%);background-position:99% 50%;background-size:204% 310%;background-repeat:no-repeat}
 .filmShade{background:linear-gradient(90deg,#041123f7 0%,#07162bde 25%,#061326aa 46%,transparent 75%),linear-gradient(0deg,#051225dd,transparent 36%,transparent 79%,#09112266)}
 #app .filmTitle{position:absolute;left:6.94%;top:27.28%;display:block}
-#app .filmTitle h1{color:#fff;font:900 6.11cqw/1.17 "Malgun Gothic",sans-serif;letter-spacing:-.417cqw;margin:0 0 2cqw;transform:none;-webkit-text-stroke:.11cqw}
+#app .filmTitle h1{color:#fff;font:900 6.11cqw/1.17 "Malgun Gothic","Noto Sans KR",Pretendard,sans-serif;letter-spacing:-.1cqw;margin:0 0 2cqw;transform:none;-webkit-text-stroke:.05cqw}
 .filmTitle strong{color:#ffd787}
 #app .filmTitle p{font-size:1.67cqw;letter-spacing:-.07cqw;margin:0;color:#f2f4fb;font-weight:500}
 .filmHead,.filmFoot{display:flex;align-items:center;position:absolute;left:7.22%;right:6.94%;justify-content:space-between;font-size:1.18cqw;font-weight:700}
@@ -140,10 +140,17 @@ dialog label input,dialog label textarea{margin:.35em 0 .7em}
 #app .cinemaEnd .filmScene{background-position:99% 99.4%}
 #app .cinemaEnd .filmTitle h1{font-size:5.1cqw;line-height:1.26;letter-spacing:-.33cqw}
 #app .cinemaEnd .filmTitle{top:30%}
+#app .cinemaEnd .surveyQr{position:absolute;right:7%;top:50%;transform:translateY(-50%);margin:0;width:min(17cqw,40vh);height:auto;min-height:0;display:block;text-align:center;z-index:2}
+#app .cinemaEnd .surveyQr img{display:block;width:100%;height:auto;box-sizing:border-box;background:#fff;padding:7%;border-radius:1.2cqw;box-shadow:0 .6cqw 2cqw #0006}
+#app .cinemaEnd .surveyQr figcaption{margin-top:.9cqw;font-size:1.05cqw;line-height:1.45;color:#f2f4fb}
+#app .cinemaEnd .surveyQr figcaption b{display:block;font-size:1.5cqw;color:#ffd787}
 .filmFoot button{background:none;color:inherit;padding:0}
 .filmFoot button:hover{text-decoration:underline}
 @media(max-aspect-ratio:4/3){
  #app .cinemaEnd .filmTitle{top:44%}
+ #app .cinemaEnd .surveyQr{top:12%;transform:none;right:6%;width:min(30cqw,24vh)}
+ #app .cinemaEnd .surveyQr figcaption{font-size:max(1.9cqw,11px)}
+ #app .cinemaEnd .surveyQr figcaption b{font-size:max(2.6cqw,13px)}
  #app .cinemaEnd .filmTitle h1{font-size:7.4cqw!important}
 }
 @media(max-width:932px) and (orientation:landscape),(max-width:1024px) and (orientation:portrait){

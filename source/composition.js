@@ -1,7 +1,7 @@
 // 캡처의 비율과 실습 동작에 따라 화면을 배치한다.
 const compositions={
   skillIntro:[16],routeArt:[7],chapter:[14],sequence:[],glossary:[15],editor:[22],
-  reverse:[13,45,51,90,92,93,94,100,106],panorama:[19,40,53,91,95],
+  reverse:[13,45,51,92,93,94,100,106],panorama:[19,40,53,95],
   spotlight:[58,63],journal:[105],illustrated:[42,47,55],
   credits:[50],ledger:[74],directory:[59,60]
 }
@@ -161,6 +161,7 @@ function showCinemaEnd(){
  stage.innerHTML=`<div class="filmScene art"></div><div class="filmShade"></div>
  <div class="filmHead"><button onclick="step(-1)" title="앞 장으로" aria-label="교원 연수 이전 장">${workshopIcon('cinema')}교원 연수</button><small>END CREDITS</small></div>
  <div class="filmTitle"><h1>${cur[3].replace('~','<br><strong>')}</strong></h1><p>${cur[4]}</p></div>
+ <figure class="surveyQr"><img src="data:image/png;base64,${surveyQr}" alt="사후 설문 QR 코드"><figcaption><b>사후 설문</b>휴대폰 카메라로 찍어 참여해 주세요</figcaption></figure>
  <div class="filmFoot">서울특별시교육청<i></i><button title="연수 자료 열기" onclick="step(1)">상상을 장면으로, 장면을 영화로</button></div>`
 }
 
