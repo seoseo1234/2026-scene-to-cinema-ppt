@@ -122,10 +122,11 @@ const promptOf=id=>{let n=ids.indexOf(id)+1;if(n)return{text:()=>currentText(n-1
 function askView(){show('프롬프트5의 한국어 뜻','<div class="askPair"><section><b>한국어 뜻</b><p>'+toolAsks[0].ko.replaceAll('\n','<br>')+'</p></section><section lang="en"><b lang="ko">도구 빌더에 보낼 영어</b><p></p>'+copyBtn('영어 복사','currentText(4)')+'</section></div>');const p=$('#box [lang=en] p');p.style.whiteSpace='pre-line';p.textContent=currentText(4)}
 function promptPanel(id){let q=promptOf(id),p=$('.panel p');if(!q||!p)return
 let use=p.textContent;p.className='preview';p.removeAttribute('title');p.innerHTML='<span class="use"><b>붙여 넣을 곳</b>　'+q.where+(use.trim()?'　·　'+use:'')+'　<span class="editHint">✎ 바로 수정 가능</span><button type="button" class="undoEdit" onclick="undoEdit()" hidden>↺ 처음 내용으로</button></span><textarea class="src" spellcheck="false" aria-label="프롬프트 내용. 직접 고친 뒤 복사할 수 있습니다"></textarea>';const src=p.querySelector('.src');src.value=q.text();src.oninput=()=>q.set(src.value);src.onblur=()=>{if(!src.value.trim())src.value=q.text()};showEdited(q.edited())}
-// 와이파이 정보는 강사가 연수 당일 교안에서 직접 입력한다. 이 브라우저에만 저장되고 서버로 보내지 않는다.
+// 연수 장소 와이파이 기본값. 강사 확인을 받아 공개한다. 칸에서 고친 값은 이 브라우저에만 저장된다.
+const wifiDefault={ssid:'woolim',pass:'woo2346!'}
 function wifiForm(){let e=$('.stage .entry');if(!e)return;let w=JSON.parse(localStorage.getItem('wifi')||'{}')
 e.innerHTML='<b>1. 와이파이 연결하기</b><div class="wifi"><label>네트워크 이름<input name="ssid" placeholder="앞의 화면에서 표시" autocomplete="off"></label><label>비밀번호<input name="pass" placeholder="앞의 화면에서 표시" autocomplete="off"></label></div>'
-e.querySelectorAll('input').forEach(i=>{i.value=w[i.name]||'';i.oninput=()=>{w[i.name]=i.value;localStorage.setItem('wifi',JSON.stringify(w))}})}
+e.querySelectorAll('input').forEach(i=>{i.value=w[i.name]||wifiDefault[i.name];i.oninput=()=>{w[i.name]=i.value;localStorage.setItem('wifi',JSON.stringify(w))}})}
 // 화면 구성: 내용 성격에 따라 장마다 다른 배치를 쓴다(따라 하기 장은 같은 틀 유지).
 const layouts={center:[75],compare:[76,97,99],grid:[77,34,61,62,84,87,96],flow:[78,104],paper:[28,50],check:[69,42,73],record:[74,56],quote:[79],media:[80],flip:[]}
 const full=['center','compare','grid','flow','timeline','story']
