@@ -92,10 +92,11 @@ const helpSets=[
 [[13,19,21],'영어 스크립트가 한 번에 나오지 않아요','같은 대화에 “모든 장면을 코드 블록 하나에 넣어 다시 써 줘.”라고 보내세요. 이미지가 흐리다고 하면 다시 캡처해 올립니다.',13,'한 컷 다시 캡처'],
 [[55,74],'원문과 다른 장면이 있어요','수정 요청문에 장면 번호와 원문 근거를 넣고 대본을 만든 Gemini 대화에 보내세요. 수정된 전체 대본은 프롬프트3으로 다시 대조하세요.',74,'대본 수정하기'],
 [[90,91],'Storyboard Studio가 안 보여요','프로젝트 안에서 왼쪽 ‘도구’를 누르고 위쪽 ‘템플릿’ 탭인지 확인하세요. 아래로 내리면 ‘프롬프트 입력’ 묶음에 파란 책 아이콘이 있습니다.',91,'도구 찾는 위치'],
+[[115],'차이점을 찾기 어려워요','위쪽 단계 이름부터 하나씩 비교해 보세요. 도구가 열리지 않으면 화면의 그림을 눌러 크게 보면 됩니다.',91,'기존 도구 다시 보기'],
 [[108],'리믹스 스토리보드가 열리지 않아요','Chrome에서 실습용 Google 계정으로 로그인했는지 확인하고 ‘리믹스 스토리보드 열기’를 다시 누르세요.',63,'접속 문제 해결'],
 [[92,106],'시작 창이 사라졌어요','화면 오른쪽 위의 Style 메뉴를 확인하거나 Storyboard Studio를 다시 여세요. 시간이 부족하면 기본 스타일로 시작해도 됩니다.',92,'스타일 메뉴 위치'],
 [[93,94,95],'그림이 만들어지지 않아요','‘Generating images’가 보이면 기다리세요. 멈췄다면 Stop을 누르고 Autofill을 다시 누릅니다. 남은 크레딧도 확인하세요.',95,'스토리보드 단계'],
-[[112],'어떤 도구를 열어야 할지 모르겠어요','그림이 마음에 드는 도구를 하나만 골라 보세요. 영어가 어려우면 화면을 마우스 오른쪽 버튼으로 눌러 ‘한국어로 번역’을 고릅니다.',108,'리믹스 스토리보드 열기'],
+[[112],'어떤 도구를 열어야 할지 모르겠어요','그림이 마음에 드는 도구를 하나만 골라 보세요. 영어가 어려우면 화면을 마우스 오른쪽 버튼으로 눌러 ‘한국어로 번역’을 고릅니다.',91,'Storyboard Studio 찾기'],
 [[97,100,101,104],'도구 ‘수정’이나 리믹스가 안 돼요','도구 고치기는 Google AI 유료 요금제 계정에서만 됩니다. 되지 않거나 여러 번 막히면 강사가 나눠 준 리믹스 스토리보드를 그대로 쓰세요.',108,'리믹스 스토리보드 열기'],
 [[113],'고를 그림이 없어요','‘3. 스토리보드’에서 그림을 먼저 만들어야 합니다. 장면마다 한 장만 있어도 다음 단계로 갈 수 있어요.',95,'장면 그리기'],
 [[40,114,42],'영상이 만들어지지 않아요','남은 크레딧을 확인하세요. 정책 안내가 나오면 위험한 행동이나 실제 인물 이름을 빼고 다시 보냅니다. 버튼이 움직이지 않으면 링크로 도구를 다시 여세요.',63,'리믹스 스토리보드 쓰기'],
@@ -186,7 +187,8 @@ if(id===47){const bx=$('.buttons');if(bx)bx.insertAdjacentHTML('beforeend',butto
 if(id===45){const bx=$('.buttons');if(bx)bx.insertAdjacentHTML('beforeend',button('처음 접속하기','vidsStart()','link')+button('AI로 장면 고치기','vidsEdit()','link'))}
 if(id===84)$('.stage').classList.add('remixGain')
 if(id===91)$('.buttons').innerHTML=button('도구·템플릿 위치 보기','flowView()','gold')
-if(id===112)toolView()
+if(id===112){toolView();$('.buttons').insertAdjacentHTML('afterbegin',button('도구·템플릿 위치 보기','flowView()','gold'))}
+if(id===115)diffView()
 if(id===104)$('.buttons').innerHTML=button('쉬는 시간 시작','restStart(104)','gold')
 if(demo.includes(id))$('header .tag').insertAdjacentHTML('afterend','<span class="lanes"><span><b>강사 시연</b>화면을 봐 주세요</span></span>')
 if(id===109){$('.buttons').innerHTML='';$('.stage .desc').insertAdjacentHTML('afterend','<a target="_blank" rel="noopener noreferrer" class="gold shareWork" href="'+tools['결과물 공유']+'">작품 올리러 가기 ↗</a>')}
@@ -338,6 +340,10 @@ function musicView(){$('.stage').classList.add('musicStage');document.querySelec
 const toolShots=[['Character X-Ray',244,215],['Style Writer',658,215],['Prompt Tree',1486,215],['Story Sketch',244,578]].map(([t,x,y])=>['flow-templates',t+' 위치',[1915,938],[x,y,390,218],[[x-8,y-8,406,332]]])
 const cropOnly=s=>musicShot([...s.slice(0,4),[]])
 function toolView(){$('.stage').classList.add('musicStage','toolStage');document.querySelectorAll('.stage .entry').forEach((e,i)=>e.insertAdjacentHTML('afterbegin','<button class="musicShot" onclick="musicZoom('+i+',toolShots)">'+cropOnly(toolShots[i])+'</button>'))}
+// 차이점 찾기 장: 두 도구의 마지막 단계를 같은 비율로 나란히 보여 준다.
+const diffShots=[['sb-board','기존 스토리보드 화면',[1915,933],[245,139,1646,735],[]],['step-video','리믹스 스토리보드 화면',[1578,704],[0,0,1578,704],[]]]
+function diffView(){$('.stage').classList.add('musicStage','diffStage');document.querySelectorAll('.stage .entry').forEach((e,i)=>e.insertAdjacentHTML('afterbegin','<button class="musicShot" onclick="diffZoom('+i+')">'+musicShot(diffShots[i])+'</button>'));$('.buttons').insertAdjacentHTML('afterbegin',link('Flow'))}
+function diffZoom(i){show(diffShots[i][1],'<div class="musicShot diffFull">'+musicShot(diffShots[i])+'</div><div class="row">'+button(i?'기존 화면 보기':'리믹스 화면 보기','diffZoom('+(1-i)+')','gold')+'</div>');box.className='big'}
 function musicZoom(i,set=musicShots){const s=set[i];show(s[1],'<div class="musicShot full">'+musicShot([s[0],s[1],s[2],[0,0,...s[2]],s[4]])+'</div>');box.className='big'}
 function vidsMusic(){show('노래 생성: 전체 길이 · 연주곡',markedCapture('vids-music','노래 생성 설정',[1440,325,345,275,1919,908]));box.className='big'}
 function vidsEdit(){show('AI로 장면 고치기 (Vids 동영상 수정)','<p>오른쪽 ‘AI 생성 동영상’ → ‘수정’ → ‘동영상 추가’에서 고칠 10초 구간을 고르고, 바꿀 내용을 적어 보냅니다. 그 구간만 새로 만들어집니다.</p>'+markedCapture('vids-edit','수정 탭',[1290,510,104,46,1919,910])+markedCapture('vids-segment','10초 구간 선택',[377,703,325,93,1919,899]));box.className='big'}
@@ -413,7 +419,7 @@ function fixScene(){
  scene.oninput=reason.oninput=fill;fill()
 }
 function copyRange(){
- show('영어 스크립트 한 번에 복사하기','<p>Gemini 답변에서 ‘Flow용 영어 스크립트’ 코드 블록의 복사 버튼을 누르세요. 모든 장면이 함께 복사됩니다.</p><section class="rangeKeep"><b>Flow용 영어 스크립트</b><p>Scene 1 (8s)<br>Minjun leans back and says, “씨앗은 3일이면 싹이 튼대. 발표 준비 끝!”<br><br>Scene 2 (8s)<br>Seoyun lowers the laptop lid and asks, “정말 3일이야? 수업 자료에서 봤어?”</p></section><section class="rangeSkip"><b>한글 번역 (이해용)</b><p>장면 1 (8초)　민준이 의자에 기대며 말한다. “씨앗은 3일이면 싹이 튼대. 발표 준비 끝!”</p><p>장면 2 (8초)　서윤이 노트북을 덮으며 묻는다. “정말 3일이야? 수업 자료에서 봤어?”</p></section>')
+ show('영어 스크립트 한 번에 복사하기','<p>Gemini 답변에서 ‘Flow용 영어 스크립트’ 코드 블록의 복사 버튼을 누르세요. 모든 장면이 함께 복사됩니다.</p><section class="rangeKeep"><b>Flow용 영어 스크립트</b><p>Scene 1 (8s)<br>Minjun smiles and says, “오, 씨앗은 3일이면 싹이 난대. 발표 준비 끝!”<br><br>Scene 2 (8s)<br>Seoyun tilts her head and asks, “3일? 우리 건 더 걸리지 않았어?”</p></section><section class="rangeSkip"><b>한글 번역 (이해용)</b><p>장면 1 (8초)　민준이 웃으며 기지개를 켠다. “오, 씨앗은 3일이면 싹이 난대. 발표 준비 끝!”</p><p>장면 2 (8초)　서윤이 고개를 갸웃하며 묻는다. “3일? 우리 건 더 걸리지 않았어?”</p></section>')
 }
 function sourceLine(){
  show('출처 문구 만들기','<p>검증할 때 기록한 내용으로 바꿔 주세요. 복사한 문구를 Vids 텍스트 상자에 붙여 넣으세요.</p><label>자료명<input id="refTitle" value="AI·에듀테크 공교육 도입 및 활용 가이드라인(학생용)"></label><label>발행 기관<input id="refOrg" value="서울특별시교육청"></label><label>발행 연도<input id="refYear" placeholder="원문에 적힌 발행 연도"></label><p id="refLine"></p>'+copyBtn('출처 복사','document.getElementById(&quot;refLine&quot;).textContent'))

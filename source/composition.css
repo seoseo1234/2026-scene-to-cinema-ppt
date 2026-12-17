@@ -353,3 +353,13 @@ dialog .movieTop p{margin:0}
 #app main .toolStage .rows{grid-template-columns:repeat(4,1fr)}
 .toolStage .musicShot{aspect-ratio:1.79}
 @media(max-width:932px){#app main .musicStage .rows{grid-template-columns:1fr}#app main .toolStage .rows{grid-template-columns:1fr 1fr}}
+
+/* 시작 전 준비: 크롬으로 열기를 가장 먼저 보이게 한다. */
+.prep .mustChrome{display:block;margin:0 0 .6em;padding:.5em .6em;border-radius:.5em;background:#c62f1d;color:#fff;font-size:1.16em;font-weight:800;letter-spacing:-.03em;line-height:1.35;text-align:center;word-break:keep-all}
+.prep .otherBrowser{margin-top:.75em;font-size:.94em;word-break:keep-all}
+
+/* 차이점 찾기: 두 화면을 나란히 크게 놓는다. */
+#app main .diffStage .rows{grid-template-columns:1fr 1fr}
+.diffStage .musicShot,.diffFull{aspect-ratio:2.24}
+@media(max-width:932px){#app main .diffStage .rows{grid-template-columns:1fr}}
+@media(min-width:933px){#app.present main .diffStage .rows,.present #app main .diffStage .rows{width:80%;margin:0 auto}#app.present main .diffStage,.present #app main .diffStage{gap:.5em}}
