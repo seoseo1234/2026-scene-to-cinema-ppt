@@ -134,7 +134,7 @@ function trimNotes(id){
 const strip=$('.note-strip')
 if(!strip)return
 const hide=()=>{strip.replaceChildren();strip.hidden=true}
-if([69,75,76,77,79,30,31,34,42,46,64].includes(id)){hide();return}
+if([69,75,76,77,79,80,30,31,34,42,46,64].includes(id)){hide();return}
 if(steps[id]&&!strip.querySelector('button,a')){
  const hint=strip.querySelector('p').textContent
  const line=document.createElement('p')
