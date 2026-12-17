@@ -825,7 +825,8 @@ aside .eduLogo{mix-blend-mode:multiply}
  #app.open aside .brand{margin:.4em 0 .7em}
  #app.open .sidefoot{display:flex;justify-content:space-between;font-size:.9em}
  #app.open nav{display:block;overflow-y:auto;min-height:9em;overscroll-behavior:contain}
- #app.open nav .children{overflow:visible}
+ /* 목록 칸이 스크롤 영역으로 남으면 터치를 붙잡아 메뉴가 움직이지 않는다. motion.css의 !important보다 앞서야 한다. */
+ #app.open nav .children{overflow:visible!important;overscroll-behavior:auto}
  #app.open nav .group>button,#app.open nav .child{min-height:44px;white-space:normal;padding:8px 10px;font-size:.96em}
  #app.open nav .child{font-size:.93em}
  #app.open nav .child span{overflow:visible}
