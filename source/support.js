@@ -10,23 +10,32 @@ let custom=false
 const settings=['학교급','대상','활용 장면','주제','음악 정보']
 // 직접 채우는 자리: 프롬프트 첫머리의 괄호를 노랗게 표시하고, 누르면 괄호 전체가 선택되어 붙여 넣기만 하면 된다.
 const blanks={2:['(여기에 내 스크립트를 붙여 넣으세요)','스크립트를'],3:['(여기에 유튜브 주소를 붙여 넣으세요)','유튜브 주소를']}
-let savedScript=''
+
 function currentText(i){return accepted[i]??filled[i]}
+function blankValue(text,i){
+ if(text.includes(blanks[i][0]))return ''
+ if(i===2)return (text.match(/###\s*검증할 스크립트\s*([\s\S]*?)\s*###\s*요청/)?.[1]||'').trim()
+ const url=text.split('\n')[0].replace(/^참고할 유튜브 영상\s*[:：]\s*/,'').trim()
+ try{const u=new URL(url);return /^https?:$/.test(u.protocol)&&(/^(?:www\.|m\.|music\.)?youtube\.com$/.test(u.hostname)?(u.searchParams.get('v')||/^\/(?:shorts|live|embed)\/[\w-]+/.test(u.pathname)):u.hostname==='youtu.be'&&u.pathname.length>1)?url:''}catch{return ''}
+}
 function markBlank(src,i){
 const [blank,what]=blanks[i],back=src.previousElementSibling,hint=$('.panel .blankHint')
 const sync=()=>{
+if(!src.isConnected){observer.disconnect();return}
 const c=getComputedStyle(src),at=src.value.indexOf(blank)
 for(const k of ['fontFamily','fontSize','fontWeight','letterSpacing','lineHeight','paddingTop','paddingLeft','paddingRight','wordBreak','overflowWrap'])back.style[k]=c[k]
 back.style.width=src.clientWidth+'px';back.style.height=src.clientHeight+'px'
 back.textContent=at<0?'':src.value.slice(0,at)
 if(at>=0){const m=document.createElement('mark');m.textContent=blank;back.append(m,src.value.slice(at+blank.length))}
 back.scrollTop=src.scrollTop
-hint.textContent=at<0?'✓ '+what+' 넣었어요. 이제 복사하세요.':'노란 괄호에 '+what+' 넣으세요.'
-hint.classList.toggle('ok',at<0)
+const valid=!!blankValue(src.value,i)
+hint.textContent=valid?'✓ '+what+' 넣었어요. 이제 복사하세요.':at>=0?'노란 괄호에 '+what+' 넣으세요.':i===2?'스크립트가 비어 있어요. 처음 내용으로 되돌린 뒤 붙여 넣으세요.':'첫 줄에 유튜브 영상 주소를 넣으세요.'
+$('.panel .buttons .gold').disabled=!valid
+hint.classList.toggle('ok',valid)
 }
 src.onclick=()=>{const at=src.value.indexOf(blank);if(at>=0&&src.selectionStart===src.selectionEnd&&src.selectionStart>=at&&src.selectionStart<=at+blank.length)src.setSelectionRange(at,at+blank.length)}
 src.onscroll=()=>back.scrollTop=src.scrollTop
-src.sync=sync;new ResizeObserver(sync).observe(src);sync()
+const observer=new ResizeObserver(sync);src.sync=sync;observer.observe(src);sync()
 }
 // 프롬프트가 없는 장 아래에, 다음에 쓸 것을 어디서 복사하는지 알려 준다.
 function tipPanel(label,text,buttons=''){const p=$('.panel');p.hidden=false;p.className='panel prompt-strip tipPanel';p.innerHTML='<span class="label">'+label+'</span><p>'+text+'</p><div class="buttons">'+buttons+'</div>'}
@@ -48,6 +57,7 @@ go(cur[0],false);toast(use?'내 수업에 맞춰 프롬프트를 바꿨습니다
 }
 function useEdit(n,raw,el){
 let text=$('#box textarea').value.trim()
+if(n===3&&!blankValue(text,2)){ $('#editWarn').textContent='검증할 스크립트와 요청 사이에 대본을 붙여 넣으세요.';return }
 if(!text||/{{.*?}}/.test(text)){ $('#editWarn').textContent='빈칸과 {{ }} 표시를 실제 내용으로 바꾼 뒤 복사하세요.';return }
 accepted[n-1]=text;draftKeys[n-1]=raw
 copy(text,el);refreshLabels()
@@ -133,7 +143,36 @@ if([36,39,44,73,80].includes(id)){
  hide()
 }
 }
+let previewUrl
+function showFilm(){
+ const st=$('.stage')
+ st.className='stage filmPreview'
+ $('.panel').hidden=true
+ st.innerHTML='<div class="filmHeading"><h1>오늘 만들 수업 영상</h1><span>00:40</span></div><video controls playsinline preload="auto" aria-label="완성작 미리보기"></video><div class="previewControls"><span>장면과 대사, 배경음악이 어떻게 어우러지는지 살펴보세요.</span>'+button('1차시 시작 →','go(7)','gold')+'</div>'
+ if(!previewUrl){
+  const parts=[]
+  if(Uint8Array.fromBase64)parts.push(Uint8Array.fromBase64(middleVideo))
+  else for(let i=0;i<middleVideo.length;i+=65536){
+   const binary=atob(middleVideo.slice(i,i+65536)),bytes=new Uint8Array(binary.length)
+   for(let j=0;j<bytes.length;j++)bytes[j]=binary.charCodeAt(j)
+   parts.push(bytes)
+  }
+  previewUrl=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}))
+ }
+ const video=st.querySelector('video')
+ video.onerror=()=>{st.querySelector('.previewControls span').innerHTML='재생이 어려우면 <a download="middle.mp4" href="'+previewUrl+'">영상 파일 내려받기</a>'}
+ video.src=previewUrl
+}
 function support(id){
+ if(id===124){showFilm();return}
+ if(id===119){
+  const stage=$('.stage')
+  stage.className='stage programCompare'
+  stage.innerHTML=[['「라파엘」 예고편','Kling','Kling'],['오늘 실습','Google Flow','Flow']].map(([label,name,key])=>'<div><span>'+label+'</span><img alt="" src="'+workshopMarks[key]+'"><strong>'+name+'</strong></div>').join('')
+  $('.panel').className='panel compareNext'
+  $('.panel').innerHTML='<div class="buttons">'+button('완성작 보기 →','go(124)','gold')+'</div>'
+  return
+ }
 layout(id)
 if(id>=7&&id<=22||[120,107,121,55].includes(id))lessonOne(id)
 if([83,84].includes(id)){
@@ -185,7 +224,7 @@ if(restPages.includes(id))restChip()
 refreshLabels()
 trimNotes(id)
 if(id===21)tipPanel('복사할 곳','답변에서 ‘Flow용 영어 스크립트’ 상자의 복사 버튼을 누르세요. 다음 장에서 바로 붙여 넣습니다.',button('복사할 곳 보기','copyRange()','gold'))
-if(id===93)tipPanel('복사할 곳','Gemini 답변의 ‘Flow용 영어 스크립트’ 상자에서 복사 버튼을 누르세요. 아직 스크립트가 없다면 예시로 체험하세요.',button('복사할 곳 보기','copyRange()','gold')+button('예시 스크립트 보기','reviewScript()','link'))
+if(id===93)tipPanel('파일이 없다면','Gemini 답변에서 ‘Flow용 영어 스크립트’를 복사하세요.',button('복사할 곳 보기','copyRange()','link')+button('예시 스크립트 보기','reviewScript()','link'))
 if(id===14)$('.panel').hidden=true
 if(id===88)tipPanel('다음에 쓸 곳','마음에 드는 영화에서 ‘주소 복사’를 누르세요. '+pageOf(15)+'번의 노란 괄호에 붙여 넣습니다.')
 const extra={45:[46,'재생 위치']}
@@ -197,12 +236,11 @@ if(extra[id]){
  else $('.stage .desc').insertAdjacentHTML('afterend',control)
 }
 if(id===58)$('.actions').insertAdjacentHTML('afterbegin',button('최종 검수표','check()','gold'))
+tidy(id)
 }
 
 
-function scriptSave(){show('Flow 스크립트 보관','<p>Gemini가 쓴 장면 전체를 붙여 넣으세요. 새로고침하기 전에 파일로 저장하세요.</p><textarea aria-label="완성 스크립트"></textarea><div class="row">'+copyBtn('전체 복사','savedScript')+button('텍스트 파일 저장','saveScriptFile()','selected')+link('리믹스 스토리보드')+'</div>')
-let a=$('#box textarea');a.value=savedScript;a.oninput=()=>{savedScript=a.value;box.querySelectorAll('.row button').forEach(b=>b.disabled=!savedScript.trim())};a.oninput()}
-function saveScriptFile(){if(savedScript.trim())save('Flow_스크립트',savedScript)}
+
 
 // 강사만 하고 참여자는 보기만 하는 장.
 const demo=[97,100,116,117,118]
@@ -274,10 +312,7 @@ function lessonOne(id){
  if(id===121)$('.buttons').innerHTML=button('PDF 받으러 가기','go(13)','gold')
  // 055: 원문 대조 순서와 이유를 그림으로 보여 준다.
  if(id===55)checkPics(st)
- if(id===22){
- $('.rows').innerHTML='<label for="scriptText">Gemini가 작성한 대본</label><textarea id="scriptText" placeholder="장면 1부터 마지막 장면까지 붙여 넣으세요."></textarea><div class="row">'+copyBtn('대본 전체 복사','savedScript')+button('파일 저장','saveScriptFile()','link')+link('리믹스 스토리보드')+'</div><small>새로고침하면 사라집니다. 파일로 저장해 두세요.</small>'
- let a=$('#scriptText');a.value=savedScript;a.oninput=()=>{savedScript=a.value;st.querySelectorAll('.row button').forEach(b=>b.disabled=!savedScript.trim())};a.oninput()
- }
+
 }
 
 // 016: 무엇을 넣으면 무엇이 나오는지, 스킬이 있으면 무엇이 편한지 그림으로 보여 준다.
@@ -307,7 +342,7 @@ function checkPics(st){
 // 074: 불일치가 있으면 한 문장만 보낸다. 글은 최소로, 보낼 문장을 크게.
 function fixOne(st){
  st.classList.add('checkStage','fixStage')
- st.innerHTML='<div class="skillHead"><h1><em>불일치</em>가 있으면 한 문장만 보내요</h1></div><div class="fixSay"><span class="bubble">불일치하는 부분 수정해줘</span>'+copyBtn('문장 복사',"'불일치하는 부분 수정해줘'")+'</div><p class="fixNext"><span>모두 일치</span>→ 다음 장으로</p>'
+ st.innerHTML='<div class="skillHead"><h1><em>불일치</em>가 있으면 한 문장만 보내요</h1></div><div class="fixSay"><span class="bubble">불일치하는 부분 수정해줘</span>'+copyBtn('문장 복사',"'불일치하는 부분 수정해줘'")+'</div><p class="fixNext"><span>모두 일치하면 원본</span>을, 고쳤다면 수정본을 복사하세요.</p>'
 }
 // 123: Gemini에 배지와 학교 로고를 함께 올려 한 장으로 합친다.
 const logoAsk='첫 번째 그림의 서울특별시교육청 로고 아래에, 두 번째 그림의 학교 로고와 학교 이름을 넣어줘. 나머지 글자와 모양은 그대로 둬.'
@@ -479,4 +514,63 @@ function sourceLine(){
  const fields=[...box.querySelectorAll('input')]
  function fill(){const parts=fields.map(f=>f.value.trim());$('#refLine').textContent='출처: '+parts.join(' · ');box.querySelector('.gold').disabled=parts.some(t=>!t)}
  fields.forEach(f=>f.oninput=fill);fill()
+}
+
+// 화면 정리: 글을 줄이고 한눈에 보이게 다시 그린다.
+function tidy(id){
+ const st=$('.stage');if(!st)return
+ const steps=(list)=>'<ol class="tidySteps">'+list.map((t,i)=>'<li><b>'+(i+1)+'</b><span>'+t+'</span></li>').join('')+'</ol>'
+ const ico=k=>'<img alt="" src="'+workshopMarks[k]+'">'
+ // 16번 한 컷 캡처: 키보드 그림과 세 단계만 남긴다.
+ if(id===13){
+  st.classList.add('tidyCapture')
+  st.querySelector('.keyGuide')?.remove()
+  const ol=st.querySelector('ol');if(ol)ol.outerHTML=steps(['위 버튼으로 PDF를 열고 <mark>10쪽</mark>을 펼쳐요.','<kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>를 눌러요.','보여 줄 부분을 마우스로 끌고, 바로 다음 장으로!'])
+  const h=st.querySelector('.step-hint');if(h)h.innerHTML='화면에 변화가 없어도 이미 복사됐어요.　<small>Mac: ⌘ + Control + Shift + 4</small>'
+ }
+ // 13번 스킬 만들기: 단계를 둘로 줄인다.
+ if(id===107){
+  st.classList.add('tidyTwo')
+  const d=st.querySelector('.desc');if(d)d.textContent='프롬프트1을 보내면 Gemini에 스크립트 스킬이 저장돼요.'
+  const r=st.querySelector('.rows');if(r)r.outerHTML=steps(['노란 <mark>프롬프트 복사</mark> → Gemini 새 대화에 붙여 넣고 보내요.','‘<mark>저장되어 활성화되었습니다</mark>’가 보이면 완료!'])
+ }
+ // 14번 스킬 확인: 확인 하나 + 안 보일 때의 경로 한 줄.
+ if(id===18){
+  const p=st.querySelector('.skillPath');if(!p)return
+  const b=[...p.querySelectorAll('button')]
+  b[0].innerHTML='<b>답변에서 확인</b>‘저장되어 활성화되었습니다’가 보이면 다음 장으로!'
+  ;['맞춤설정','스킬 탭','flow-storyboard'].forEach((t,i)=>b[i+1].innerHTML=t)
+  p.innerHTML='';p.append(b[0]);const row=document.createElement('div');row.className='pathRow';row.innerHTML='<small>안 보이면 이 순서로 찾아요</small>'
+  const line=document.createElement('div');line.className='pathLine';b.slice(1).forEach((x,i)=>{if(i)line.insertAdjacentHTML('beforeend','<i aria-hidden="true">→</i>');line.append(x)});row.append(line);p.append(row)
+  st.querySelector('.skillPath+p')?.remove();st.classList.add('tidyPath')
+ }
+ // 19번 원문 대조: ‘왜?’ 상자를 제목 아래 한 줄로.
+ if(id===55){
+  st.querySelector('.whyPic')?.remove()
+  st.querySelector('.skillHead')?.insertAdjacentHTML('beforeend','<p class="whyLine"><b>왜?</b> AI도 틀려요. 틀린 영상은 학생이 그대로 믿어요.</p>')
+ }
+ // 27~29번 도구 빌더 요청: 글 목록 대신 바뀌는 모습.
+ const req=[116,117,118].indexOf(id)
+ if(req>=0){
+  st.classList.add('tidyReq')
+  const d=st.querySelector('.desc')
+  const tab=(t,c='')=>'<span class="'+c+'">'+t+'</span>'
+  let art=''
+  if(req===0){d.textContent='영어로 된 도구 화면이 한국어로 바뀌어요.';art='<div class="reqTabs">'+['Script','Assets','Storyboard'].map(t=>tab(t,'old')).join('')+'</div><i class="reqDown" aria-hidden="true">↓</i><div class="reqTabs">'+['1. 대본','2. 에셋','3. 스토리보드'].map(t=>tab(t,'new')).join('')+'</div>'}
+  if(req===1){d.textContent='그림을 고르고 영상을 만드는 단계가 생겨요.';art='<div class="reqTabs">'+['1. 대본','2. 에셋','3. 스토리보드'].map(t=>tab(t)).join('')+tab('＋ 4. 이미지 선택','add')+tab('＋ 5. 동영상 생성','add')+'</div>'}
+  if(req===2){d.textContent='5단계 영상 만들기에 편한 기능을 더해요.';art='<div class="reqFeats">'+[['⏱','장면 길이','장면마다 길이 고르기'],['➕','장면 연장','끝에서 이어 만들기'],['📝','프롬프트 확인','만들기 전에 읽고 고치기'],['🛟','막힘 방지','걸리는 표현 순하게']].map(([e,t,s])=>'<span><i aria-hidden="true">'+e+'</i><b>'+t+'</b><small>'+s+'</small></span>').join('')+'</div>'}
+  const r=st.querySelector('.rows');if(r)r.outerHTML='<div class="reqArt">'+art+'<p class="reqHow">복사해서 도구 빌더에 보내고 <b>1~2분</b> 뒤 미리보기에서 확인해요.</p></div>'
+ }
+ // 11번 스킬이란?: 같은 구조를 두 번 보여 주지 않는다.
+ if(id===120){st.querySelector('.skillMatch')?.remove();st.classList.add('tidyLetter')}
+ // 35번 스타일 묘사: 주소 → Gemini → 스타일 글 그림.
+ if(id===15){
+  st.classList.add('tidyStyle')
+  const r=st.querySelector('.rows');if(r)r.outerHTML='<div class="styleFlow"><span>'+ico('YouTube')+'<b>유튜브 주소</b><small>노란 괄호에 붙여 넣기</small></span><i aria-hidden="true">→</i><span>'+ico('Gemini')+'<b>Gemini 새 대화</b><small>프롬프트 복사 → 보내기</small></span><i aria-hidden="true">→</i><span class="out"><b>스타일 글</b><small>Style Name</small><em>Warm School Animation</em><small>Style Description</small><em>soft light, gentle colors…</em></span></div>'
+ }
+ // 50번 최종 확인: 화면을 크게, 글은 짧게.
+ if(id===58){
+  st.classList.add('tidyShare')
+  const ol=st.querySelector('ol');if(ol)ol.outerHTML=steps(['위쪽 <mark>최종 검수표</mark>로 AI 표시와 오류 확인','오른쪽 위 <mark>공유</mark> → 볼 수 있는 사람 정하기','링크를 열어 다른 사람에게도 보이는지 확인'])
+ }
 }

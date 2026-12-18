@@ -8,6 +8,7 @@ if(prompts.length!==6)throw Error('프롬프트 확인')
 const data={slides,prompts,studentGuide:fs.readFileSync('source/student-guide.pdf').toString('base64'),scene:img('source/scene.png')}
 // 교안에 쓰는 캡처는 계정 이름과 브라우저 탭을 잘라 낸 source/captures/ 파일만 쓴다(원본 '자료 캡쳐/'는 저장소에 올리지 않는다).
 async function build(){
+ data.middleVideo=fs.readFileSync('middle.mp4').toString('base64')
  data.captures={}
  for(const key of ['personalize','skills','create','manual','form','chat','templates','remixtool','request'])data.captures[key]=img('source/captures/'+key+'.png')
  fs.writeFileSync('상상을 장면으로, 장면을 영화로.html',require('./guide.cjs')(data,read('source/template.html')))

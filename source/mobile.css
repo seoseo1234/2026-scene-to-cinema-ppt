@@ -262,3 +262,32 @@ dialog label input,dialog label textarea{margin:.35em 0 .7em}
 .filmSpeaker b{font-weight:800;color:#fff;font-size:1.08em}
 .filmSpeaker i{font-style:normal;color:#ffffffb8}
 @media(max-width:932px),(max-width:1024px) and (orientation:portrait){#app .filmTitle .filmSpeaker{font-size:clamp(12px,3.2cqw,15px);margin-top:2.2vh}}
+
+.stage.filmPreview{display:grid;grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch;gap:.65em;min-height:0;padding-block:.4em}
+.filmHeading,.previewControls{display:flex;align-items:center;justify-content:space-between;gap:1em;word-break:keep-all}
+.filmPreview .filmHeading h1{font-size:1.65em;line-height:1.25;margin:0}
+.filmHeading span{font-weight:800;color:#006fc2;font-variant-numeric:tabular-nums}
+.filmPreview video{display:block;width:100%;height:100%;min-height:0;object-fit:contain;background:#071628;border-radius:.7em}
+.previewControls span{font-size:.98em;font-weight:600}
+.previewControls button{flex:none;padding:.65em 1.15em}
+@media (max-width:932px),(max-width:1024px) and (orientation:portrait){
+.stage.filmPreview{grid-template-rows:auto auto auto}
+.filmPreview video{height:auto;aspect-ratio:16/9}
+.previewControls{flex-wrap:wrap}
+}
+
+.stage.programCompare{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0;text-align:center}
+.programCompare>div{display:flex;flex-direction:column;align-items:center;gap:1.25em;padding:1.2em 0}
+.programCompare>div+div{border-left:1px solid #c8dceb}
+.programCompare img{width:7em;height:7em;object-fit:contain}
+.programCompare span{font-size:1.35em;font-weight:700;color:#49627c}
+.programCompare>div+div span{color:#0075c8}
+.programCompare strong{font-size:2.1em;letter-spacing:-.04em;line-height:1.2}
+main .panel.compareNext{display:flex;justify-content:center;align-items:center;background:none;border:0;padding:.4em}
+.compareNext .gold{padding:.7em 1.4em}
+@media(max-width:932px),(max-width:1024px) and (orientation:portrait){
+.stage.programCompare{grid-template-columns:1fr 1fr!important;min-height:40vh;display:grid!important}
+.programCompare strong{font-size:clamp(17px,5vw,30px)}
+.programCompare img{width:19vw;height:19vw;max-height:120px}
+.programCompare span{font-size:clamp(14px,4vw,22px)}
+}

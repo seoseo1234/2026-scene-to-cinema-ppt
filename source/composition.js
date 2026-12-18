@@ -61,10 +61,11 @@ function captureKeys(){
 
 // 만든 스킬을 맞춤설정에서 열어 내용을 확인하는 순서
 const skillPath=[
+ ['reply','답변에서 저장 확인','완료 문구와 스킬 이름이 보이면 다음 장으로 넘어가세요.'],
  ['personalize','맞춤설정 누르기','Gemini 왼쪽 메뉴에서 ‘맞춤설정’을 누릅니다.',[12,236,338,40,1460,655]],
  ['skills','스킬 탭 열기','위쪽 탭에서 ‘스킬’을 선택합니다.',[878,13,85,51,1620,480]],
  ['create','내 스킬 열기','목록에서 ‘flow-storyboard’를 찾아 누릅니다.',[45,340,870,80,960,450],'예시 화면입니다. 내 목록에서는 flow-storyboard를 찾으세요.'],
- ['form','내용 확인하기','앞 장의 네 가지 규칙이 ‘요청 사항’에 들어 있는지 봅니다.',[41,448,823,376,912,830],'빈 양식입니다. 내 스킬에는 이 칸이 채워져 있어야 합니다.']
+
 ]
 function captureHelp(key){
  const [file,label,,rect]=skillPath.find(s=>s[0]===key)
@@ -73,14 +74,20 @@ function captureHelp(key){
 function skillStep(i){
  const [key,label,,rect,note]=skillPath[i]
  document.querySelectorAll('.skillPath button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
- $('.skillPicture').dataset.shot=key
+ const picture=$('.skillPicture')
+ if(key==='reply'){
+  delete picture.dataset.shot
+  picture.innerHTML='<div class="skillReply"><small>Gemini 답변 예시 · 일부 발췌</small><p>‘flow-storyboard’ 스킬이 <strong>저장되어 활성화되었습니다.</strong></p><div><b>flow-storyboard</b><br>더보기</div><p>이제 스킬을 쓸 수 있어요.</p></div>'
+  return
+ }
+ picture.dataset.shot=key
  $('.skillPicture').innerHTML='<button aria-label="'+label+' 확대" onclick="captureHelp(&quot;'+key+'&quot;)">'+markedCapture(key,label,rect)+'</button><small>'+(note||'사진을 누르면 확대됩니다.')+'</small>'
 }
 function checkSkill(st){
  $('.panel').hidden=true
  if(!$('.actions').textContent.includes('Gemini'))$('.actions').insertAdjacentHTML('afterbegin',link('Gemini'))
  st.className='stage skillGuide'
- st.innerHTML='<div><h1>스킬이 잘 만들어졌는지 확인해요</h1><div class="skillPath">'+skillPath.map((s,i)=>'<button onclick="skillStep('+i+')"><b>'+(i+1)+'　'+s[1]+'</b>'+s[2]+'</button>').join('')+'</div><p>'+cur[7]+'</p></div><div class="skillPicture"></div>'
+ st.innerHTML='<div><h1>스킬 저장을 확인해요</h1><div class="skillPath">'+skillPath.map((s,i)=>'<button onclick="skillStep('+i+')"><b>'+(i+1)+'　'+s[1]+'</b>'+s[2]+'</button>').join('')+'</div><p>'+cur[7]+'</p></div><div class="skillPicture"></div>'
  skillStep(0)
 }
 function markedCapture(key,label,rect){

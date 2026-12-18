@@ -1,4 +1,6 @@
 
+.skillGuide .skillReply{font-size:1.12em;line-height:1.55;word-break:keep-all;text-align:left;color:#132c48;width:100%;padding:1em}.skillReply strong{background:#ffe77c}.skillGuide .skillReply p{margin:.8em 0;font-size:1em}.skillReply>div{padding:.75em 1em;border:1px solid #b4c9e1;border-radius:.8em;background:#f4f7fb;font-size:.88em;color:#476384}.skillReply b{color:#12375a;font-size:1.18em}.askList .row{padding:.7em 0;border-bottom:1px solid #d8e4ef}.askList b{flex:1;min-width:9em}
+
 /* 실습 목차와 장면 이미지 */
 .stage .art.still,.present .stage .art.still{width:100%;transform:none;box-shadow:none;border-radius:.7em;justify-self:auto;aspect-ratio:1.52}
 .stage .still{margin:0 0 .8em}
@@ -475,3 +477,61 @@ dialog .movieTop p{margin:0}
 .badgeSteps li button{flex:none}
 @media(max-width:800px){.badgeFlow{flex-direction:column;gap:.4em}.badgeFlow figure,.badgeFlow .logoIcon{flex:none;width:85%}.badgeFlow>i{transform:rotate(90deg)}.badgeSteps li{flex-wrap:wrap}.badgeSteps li button{margin-left:auto}}
 /* /skillPics */
+/* tidy: 글을 줄인 장들 */
+.tidySteps{list-style:none;margin:1.1em 0 0;padding:0;display:grid;gap:.7em;counter-reset:none}
+.tidySteps li{display:flex;align-items:center;gap:.8em;font-size:1.12em;font-weight:700;line-height:1.45;color:#16304d}
+.tidySteps li>b{flex:none;width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;background:#0a6fb8;color:#fff;font-size:.9em}
+.tidySteps mark{background:#ffe58a;padding:0 .2em;border-radius:.2em}
+.tidySteps kbd{display:inline-block;font:inherit;font-size:.9em;padding:.05em .45em;border-radius:.35em;background:#fff;border:1px solid #b9cde0;box-shadow:0 2px 0 #b9cde0}
+.stage.tidyCapture .step-hint{margin-top:1em;font-size:.98em}.stage.tidyCapture .step-hint small{color:#6a7d93;margin-left:.4em}
+.stage.tidyCapture .keyFigure{align-self:center}
+.stage.tidyTwo .tidySteps{align-self:center;gap:1em}.stage.tidyTwo .tidySteps li{font-size:1.2em}
+.stage.tidyPath .skillPath{display:grid;gap:1em}
+.stage.tidyPath .skillPath>button{font-size:1.12em;padding:1em 1.2em}
+.stage.tidyPath .skillPath>button b{display:block;margin-bottom:.25em}
+.stage.tidyPath .pathRow small{display:block;color:#5b6d82;font-weight:700;margin-bottom:.45em}
+.stage.tidyPath .pathLine{display:flex;align-items:center;gap:.5em;flex-wrap:wrap}
+.stage.tidyPath .pathLine button{padding:.55em 1em!important;border-radius:2em!important;font-weight:800;font-size:1em}
+.stage.tidyPath .pathLine i{font-style:normal;color:#0a6fb8;font-weight:900}
+.checkStage .whyLine{margin:.5em 0 0;text-align:center;font-size:1.12em;font-weight:700;color:#5a4300}
+.checkStage .whyLine b{display:inline-block;margin-right:.4em;padding:.1em .6em;border-radius:2em;background:#ffe58a;color:#5a4300}
+.stage.tidyReq .reqArt{align-self:center;display:flex;flex-direction:column;align-items:center;gap:.9em;padding:1.6em 1.2em;border-radius:1.1em;background:#f3f8fd;border:1px solid #d6e4f2}
+.reqTabs{display:flex;flex-wrap:wrap;justify-content:center;gap:.45em}
+.reqTabs span{padding:.5em .95em;border-radius:.6em;background:#fff;border:1px solid #c9dbeb;font-weight:800;color:#2a4766;font-size:1.02em}
+.reqTabs span.old{color:#8a98a8;background:#eef2f6;font-family:system-ui,sans-serif}
+.reqTabs span.new{border-color:#0a6fb8;color:#0a6fb8}
+.reqTabs span.add{background:#fff3c4;border:2px solid #f0c400;color:#5a4300}
+.reqDown{font-style:normal;font-size:1.5em;font-weight:900;color:#0a6fb8;line-height:1}
+.reqFeats{display:grid;grid-template-columns:1fr 1fr;gap:.6em;width:100%}
+.reqFeats span{display:grid;grid-template-columns:auto 1fr;column-gap:.6em;align-items:center;padding:.7em .9em;border-radius:.8em;background:#fff;border:1px solid #c9dbeb}
+.reqFeats i{grid-row:span 2;font-style:normal;font-size:1.5em}
+.reqFeats b{font-size:1.05em;color:#16304d}.reqFeats small{color:#5b6d82;font-weight:600}
+.reqHow{margin:0;color:#3d5677;font-weight:600;text-align:center}.reqHow b{color:#0a6fb8}
+.stage.tidyLetter .letterDemo{font-size:1.12em;margin-top:.6em}
+.styleFlow{align-self:center;display:flex;align-items:center;gap:.7em}
+.styleFlow>span{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.25em;padding:1em .8em;border-radius:1em;background:#f3f8fd;border:1px solid #d6e4f2}
+.styleFlow>span img{width:2.4em;height:2.4em;object-fit:contain}
+.styleFlow b{font-size:1.05em;color:#16304d}.styleFlow small{color:#5b6d82;font-weight:600}
+.styleFlow>i{font-style:normal;font-size:1.5em;font-weight:900;color:#0a6fb8}
+.styleFlow .out{background:#fffbea;border-color:#f0d46a;align-items:stretch;text-align:left}
+.styleFlow .out em{font-style:normal;font-family:system-ui,sans-serif;font-size:.9em;padding:.25em .5em;border-radius:.4em;background:#fff;border:1px solid #eadca0;color:#3d2c00}
+.styleFlow .out b{text-align:center}
+@media(min-width:933px) and (orientation:landscape),(min-width:1025px){
+ .stage.tidyShare{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);grid-template-rows:auto auto;align-content:center;row-gap:1.6em;column-gap:2.2em;align-items:center}
+ .stage.tidyShare>h1{grid-column:1/-1}
+ .stage.tidyShare>figure{max-width:none!important;width:100%}
+}
+@media(max-width:800px){.styleFlow{flex-direction:column}.styleFlow>i{transform:rotate(90deg)}.reqFeats{grid-template-columns:1fr}}
+#app .stage .tidySteps li{border:0!important;padding:0!important;margin:0!important;counter-increment:none}
+#app .stage .tidySteps li::before{content:none!important;display:none!important}
+.stage.tidyCapture .keyGuide ul,.stage.tidyCapture .keyGuide>p{display:none!important}
+.stage.tidyLetter .letterDemo{font-size:1.06em}.stage.tidyLetter .skillDoc li{white-space:nowrap}
+@media(min-width:933px) and (orientation:landscape),(min-width:1025px){
+ .stage.tidyStyle{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-content:center;gap:1.8em}
+ .stage.tidyStyle>div:first-child{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:2em}
+ .stage.tidyStyle .desc{margin:0}
+ .stage.tidyStyle .styleFlow{width:100%;max-width:56em;justify-self:center}
+}
+.styleFlow .out{flex:1.3!important}.styleFlow .out em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:933px) and (orientation:landscape),(min-width:1025px){#app .stage.tidyShare{grid-template-rows:auto auto!important;align-content:center!important}#app .stage.tidyShare>h1{margin:0!important}}
+/* /tidy */
