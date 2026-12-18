@@ -373,7 +373,9 @@ dialog .movieTop p{margin:0}
 #app .stage.skillIntro{gap:.6em!important}
 @media(min-width:801px){#app .stage.skillIntro .entry{grid-template-columns:17% 1fr}#app .stage.skillIntro h1{margin-bottom:.1em}}
 @media(max-width:800px){.skillFlow{grid-template-columns:1fr;gap:.3em}.skillFlow i{justify-self:center;rotate:90deg;font-size:1.2em}}
-.tipPanel .buildText{flex:1;min-width:0;max-height:3em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:.85em;opacity:.85}
+.tipPanel .buildText{flex:1;min-width:0;max-height:7.2em;overflow-y:auto;overscroll-behavior:contain;white-space:pre-line;font-size:.85em;line-height:1.5;padding:.5em .8em;border-radius:.7em;background:#fff;border:1px solid #cfe4f4;scrollbar-width:thin;scrollbar-color:#a9c9e6 transparent;mask-image:linear-gradient(to bottom,#000 calc(100% - 1.2em),transparent);transition:mask-image .2s}
+.tipPanel .buildText.end{mask-image:none}
+.tipPanel .buildText:focus-visible{outline:2px solid #1583cf;outline-offset:2px}
 
 /* skillPics: 스킬 장 그림 설명 */
 #app .stage.skillIntro{display:flex!important;flex-direction:column;justify-content:center;gap:1.1em!important}
@@ -422,10 +424,6 @@ dialog .movieTop p{margin:0}
 .fixNext{margin:.4em 0 0;font-size:1.2em;font-weight:700;color:#5b6678}.fixNext span{color:#2f9a57;margin-right:.4em}
 @media(max-width:800px){.fixSay .bubble{font-size:1.4em}}
 .logoStage{align-items:center;text-align:center}#app .logoStage .skillHead{display:block!important;text-align:center}
-.logoRow{display:flex;flex-direction:column;align-items:center;gap:1.1em;margin-top:.4em}
-.logoRow img{width:min(30em,100%);border-radius:1em;box-shadow:0 .6em 1.4em rgba(20,40,80,.15)}
-.logoSteps{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6em 1.6em;list-style:none;margin:0;padding:0;font-weight:800;font-size:1.1em}
-.logoSteps li{display:flex;align-items:center;gap:.4em}.logoSteps b{color:#1583cf}
 .letterDemo{display:flex;align-items:stretch;justify-content:center;gap:.8em;margin:.2em 0}
 .letterDemo>i{align-self:center;font-style:normal;font-size:1.8em;font-weight:800;color:#1583cf}
 .letterDemo>div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:.4em}
@@ -453,4 +451,28 @@ dialog .movieTop p{margin:0}
 .tryCard q{display:block;margin:auto 0;font-size:1.35em;font-weight:800;color:#3d2c00;quotes:'“' '”'}
 @media(max-width:800px){.tryRow{flex-direction:column;align-items:center}.tryRow>i{transform:rotate(90deg)}.tryCard{max-width:none;width:100%}}
 .stage.route button.core{position:relative;outline:3px solid #f0b400;outline-offset:6px;border-radius:1em}.stage.route button.core::before{content:"1차시 핵심 · 스킬";position:absolute;z-index:2;top:.6em;left:.6em;padding:.25em .8em;border-radius:99em;background:#ffe479;color:#3d2c00;font-weight:800;font-size:.95em;box-shadow:0 .2em .6em rgba(0,0,0,.2)}
+#app .tryStage{justify-content:center;gap:.7em!important}#app .tryStage .skillHead h1{font-size:2.1em;margin:0}
+.tryStage .tryRow{margin-top:0}.tryStage .tryCard{padding:.7em 1.1em;gap:.35em}.tryStage .tryCard q{font-size:1.2em}
+.credit{width:100%;max-width:46em;padding:.6em 1em!important;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.5em 1em;padding:.8em 1.1em;border-radius:1em;background:#f3f8fd;border:2px dashed #9cc3e4;text-align:left}
+.credit>b{font-size:1.15em;color:#1583cf}.credit .what{font-weight:700}
+.credit .cost{grid-column:1/-1;display:flex;gap:.7em}
+.credit .cost span{flex:1;display:flex;flex-direction:column;align-items:center;padding:.5em;border-radius:.8em;background:#fff;border:1px solid #d6e4f2;font-weight:700}
+.credit .cost em{font-style:normal;font-weight:800;color:#5b6678;font-size:.9em}.credit .cost i{font-style:normal}.credit .cost strong{font-size:1.5em;color:#1583cf;margin:0 .1em}.credit .cost small{color:#5b6678}
+.credit .cost .free{background:#fff8d6;border-color:#f0c400}.credit .cost .free strong{color:#b07800}
+@media(max-width:800px){.credit .cost{flex-direction:column}}
+#app .logoStage{gap:.6em!important}#app .logoStage .skillHead h1{font-size:2.1em;margin:0}
+.badgeFlow{display:flex;align-items:center;justify-content:center;gap:.8em;width:100%}
+#app .badgeFlow figure{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}.badgeFlow figure{margin:0;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.35em}
+.badgeFlow figure img{width:100%;max-width:16em;border-radius:.7em}
+.badgeFlow .logoIcon{flex:0 0 6em}.badgeFlow .logoIcon svg{width:3.4em}
+.badgeFlow figcaption{font-weight:800;font-size:.9em;color:#5b6678}
+.badgeFlow>i{font-style:normal;font-size:1.8em;font-weight:800;color:#1583cf}
+.badgeSteps{list-style:none;margin:0;padding:0;width:100%;max-width:52em;display:grid;gap:.4em;text-align:left}
+.badgeSteps li{display:flex;align-items:center;gap:.8em;padding:.4em .9em;font-size:.95em;border-radius:.9em;background:#f3f8fd;border:1px solid #d6e4f2}
+.badgeSteps li>b{font-size:1.3em;color:#1583cf}
+.badgeSteps li>span{flex:1;min-width:0}
+.badgeSteps strong{display:block;font-size:1.05em}
+.badgeSteps q{display:block;margin-top:.2em;padding:.35em .7em;border-radius:.6em;background:#fff8d6;border:1px solid #f0c400;font-weight:700;color:#3d2c00;quotes:'“' '”'}
+.badgeSteps li button{flex:none}
+@media(max-width:800px){.badgeFlow{flex-direction:column;gap:.4em}.badgeFlow figure,.badgeFlow .logoIcon{flex:none;width:85%}.badgeFlow>i{transform:rotate(90deg)}.badgeSteps li{flex-wrap:wrap}.badgeSteps li button{margin-left:auto}}
 /* /skillPics */

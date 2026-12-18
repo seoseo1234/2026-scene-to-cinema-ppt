@@ -75,7 +75,7 @@ const helpSets=[
 [[92,106],'시작 창이 사라졌어요','화면 오른쪽 위의 Style 메뉴를 확인하거나 Storyboard Studio를 다시 여세요. 시간이 부족하면 기본 스타일로 시작해도 됩니다.',92,'스타일 메뉴 위치'],
 [[93,94,95],'그림이 만들어지지 않아요','‘Generating images’가 보이면 기다리세요. 멈췄다면 Stop을 누르고 Autofill을 다시 누릅니다. 남은 크레딧도 확인하세요.',95,'스토리보드 단계'],
 [[112],'어떤 도구를 열어야 할지 모르겠어요','그림이 마음에 드는 도구를 하나만 골라 보세요. 영어가 어려우면 화면을 마우스 오른쪽 버튼으로 눌러 ‘한국어로 번역’을 고릅니다.',91,'Storyboard Studio 찾기'],
-[[97,100,116,117,118,104],'도구 ‘수정’이나 리믹스가 안 돼요','도구 고치기는 Google AI 프로 이상의 유료 요금제 계정에서만 됩니다. 플러스 요금제에서는 되지 않습니다. 되지 않거나 여러 번 막히면 강사가 나눠 준 리믹스 스토리보드를 그대로 쓰세요.',108,'리믹스 스토리보드 열기'],
+[[97,100,116,117,118,104],'도구 ‘수정’이나 리믹스가 안 돼요','도구 고치기는 Google AI PRO 이상의 유료 요금제 계정에서만 됩니다. PLUS 요금제에서는 되지 않습니다. 되지 않거나 여러 번 막히면 강사가 나눠 준 리믹스 스토리보드를 그대로 쓰세요.',108,'리믹스 스토리보드 열기'],
 [[113],'고를 그림이 없어요','‘3. 스토리보드’에서 그림을 먼저 만들어야 합니다. 장면마다 한 장만 있어도 다음 단계로 갈 수 있어요.',95,'장면 그리기'],
 [[40,114,42],'영상이 만들어지지 않아요','남은 크레딧을 확인하세요. 정책 안내가 나오면 위험한 행동이나 실제 인물 이름을 빼고 다시 보냅니다. 버튼이 움직이지 않으면 링크로 도구를 다시 여세요.',63,'리믹스 스토리보드 쓰기'],
 [[63],'리믹스 스토리보드도 열리지 않아요','Chrome에서 개인 구글 계정으로 로그인했는지 확인하고 링크를 다시 여세요. 그래도 안 되면 강사가 준비한 예비 영상으로 3차시를 시작합니다.',45,'영상 합치기'],
@@ -97,7 +97,7 @@ function showEdited(on){const b=$('.panel .undoEdit'),h=$('.panel .editHint');if
 function undoEdit(){const q=promptOf(+cur[0]),src=$('.panel .src');q.set('');src.value=q.text();src.sync?.()}
 const promptOf=id=>{let n=ids.indexOf(id)+1;if(n)return{text:()=>currentText(n-1),where:where[n-1],set:v=>setPrompt(n,v),edited:()=>!!accepted[n-1]}}
 // 강사 시연: 도구 수정 요청을 세 번에 나눠 보낸다. 요청마다 영어를 복사하고 한국어 뜻을 본다.
-function buildPanel(k){tipPanel(toolAsks[k].title,'',copyBtn('요청 '+'①②③'[k]+' 복사','toolAsks['+k+'].en')+button('한국어 뜻 보기','askView('+k+')','link'));const p=$('.tipPanel p');p.className='buildText';p.lang='en';p.textContent=toolAsks[k].en}
+function buildPanel(k){tipPanel(toolAsks[k].title,'',copyBtn('요청 '+'①②③'[k]+' 복사','toolAsks['+k+'].en')+button('한국어 뜻 보기','askView('+k+')','link'));const p=$('.tipPanel p');p.className='buildText';p.lang='en';p.textContent=toolAsks[k].en;p.tabIndex=0;p.setAttribute('aria-label','도구 빌더에 보낼 영어 요청 전체. 스크롤해서 끝까지 볼 수 있어요.');const end=()=>p.classList.toggle('end',p.scrollTop+p.clientHeight>=p.scrollHeight-2);end();p.addEventListener('scroll',end,{passive:true})}
 function askView(k=0){const a=toolAsks[k];show(a.title,'<div class="askPair"><section><b>한국어 뜻</b><p></p></section><section lang="en"><b lang="ko">도구 빌더에 보낼 영어</b><p></p>'+copyBtn('영어 복사','toolAsks['+k+'].en')+'</section></div>');const [ko,en]=box.querySelectorAll('.askPair p');for(const [p,t] of [[ko,a.ko],[en,a.en]]){p.style.whiteSpace='pre-line';p.textContent=t}}
 function promptPanel(id){let q=promptOf(id),p=$('.panel p');if(!q||!p)return
 const n=ids.indexOf(id),blank=blanks[n];let use=p.textContent;p.className='preview';p.removeAttribute('title');p.innerHTML='<span class="use"><b>붙여 넣을 곳</b>　'+q.where+(use.trim()?'　·　'+use:'')+'　'+(blank?'<span class="blankHint" role="status"></span>':'<span class="editHint">✎ 바로 수정 가능</span>')+'<button type="button" class="undoEdit" onclick="undoEdit()" hidden>↺ 처음 내용으로</button></span>'+(blank?'<span class="srcWrap"><span class="srcBack" aria-hidden="true"></span>':'')+'<textarea class="src" spellcheck="false" aria-label="프롬프트 내용. 직접 고친 뒤 복사할 수 있습니다"></textarea>'+(blank?'</span>':'');const src=p.querySelector('.src');src.value=q.text();src.oninput=()=>{q.set(src.value);src.sync?.()};src.onblur=()=>{if(!src.value.trim()){src.value=q.text();src.sync?.()}};showEdited(q.edited());if(blank)markBlank(src,n)}
@@ -170,6 +170,7 @@ if(id===112){toolView();$('.buttons').insertAdjacentHTML('afterbegin',button('�
 if(id===115)diffView()
 if(id===122)$('.actions').insertAdjacentHTML('afterbegin',link('Flow'))
 if(id===122){$('.buttons').innerHTML='';flowTry($('.stage'))}
+if(id===104)$('.buttons').innerHTML=''
 if(id===112)$('.buttons').insertAdjacentHTML('afterbegin',button('쉬는 시간 시작','restStart(112)','gold'))
 if(id===123){$('.buttons').innerHTML='';logoBadge($('.stage'));$('.actions').insertAdjacentHTML('afterbegin',link('Gemini'))}
 if(demo.includes(id))$('header .tag').insertAdjacentHTML('afterend','<span class="lanes"><span><b>강사 시연</b>화면을 봐 주세요</span></span>')
@@ -312,15 +313,19 @@ function fixOne(st){
 const logoAsk='첫 번째 그림의 서울특별시교육청 로고 아래에, 두 번째 그림의 학교 로고와 학교 이름을 넣어줘. 나머지 글자와 모양은 그대로 둬.'
 function logoBadge(st){
  st.classList.add('checkStage','logoStage')
- st.innerHTML='<div class="skillHead"><h1>배지에 <em>우리 학교 로고</em>를 합쳐요</h1></div><div class="logoRow"><img src="'+screens['badge-school']+'" alt="학교 로고를 합친 배지 예시"><ol class="logoSteps"><li><b>①</b>'+button('배지 내려받기','downloadBadge()','gold')+'</li><li><b>②</b>Gemini에 배지 + 학교 로고 올리기</li><li><b>③</b>'+copyBtn('문장 복사','logoAsk')+'</li></ol></div>'
+ const logoIcon='<svg viewBox="30 10 60 60" aria-hidden="true"><circle cx="60" cy="40" r="26" fill="#eef5fc" stroke="#1583cf" stroke-width="3"/><path d="M60 22l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#f2c938"/></svg>'
+ st.innerHTML='<div class="skillHead"><h1>배지에 <em>우리 학교 로고</em>를 합쳐요</h1></div>'
+  +'<div class="badgeFlow"><figure><img src="data:image/png;base64,'+badge+'" alt="서울특별시교육청 AI 생성 영상 배지"><figcaption>기존 교육청 배지</figcaption></figure><i aria-hidden="true">+</i><figure class="logoIcon">'+logoIcon+'<figcaption>우리 학교 로고</figcaption></figure><i aria-hidden="true">→</i><figure><img src="'+screens['badge-school']+'" alt="학교 로고를 합친 배지 예시"><figcaption>합친 배지 (예시)</figcaption></figure></div>'
+  +'<ol class="badgeSteps"><li><b>①</b><span><strong>배지 내려받기</strong>교육청 ‘AI 생성 영상’ 배지 PNG를 저장해요.</span>'+button('배지 내려받기','downloadBadge()','gold')+'</li>'
+  +'<li><b>②</b><span><strong>두 그림 올리기</strong>Gemini 새 대화에 배지와 학교 로고를 함께 올려요.</span></li>'
+  +'<li><b>③</b><span><strong>이 문장 보내기</strong><q>'+logoAsk+'</q></span>'+copyBtn('문장 복사','logoAsk')+'</li></ol>'
 }
-// 120: 스킬 예시 — 가정통신문 쓰기 스킬. 스킬 → 한 줄 → 완성 가정통신문
 // 122: 이미지 프롬프트와 영상 프롬프트를 카드로 보여 주고 따로 복사한다.
 const tryAsks=['눈 내리는 운동장에서 눈사람을 만드는 아이들','아이들이 웃으며 눈사람에 모자를 씌우는 5초 길이의 360P 동영상 하나를 만들어줘']
 function flowTry(st){
  st.classList.add('checkStage','tryStage')
  const card=(n,t,pre,i)=>'<div class="tryCard"><p class="cap">'+n+' '+t+'</p>'+(pre?'<small>'+pre+'</small>':'')+'<q>'+tryAsks[i]+'</q>'+copyBtn('복사','tryAsks['+i+']')+'</div>'
- st.innerHTML='<div class="skillHead"><h1>이미지를 먼저 만들고 <em>영상으로 움직여요</em></h1></div><div class="tryRow">'+card('①','이미지 프롬프트','',0)+'<i aria-hidden="true">→</i>'+card('②','영상 프롬프트','',1)+'</div><p class="fixNext"><span>③</span>1~2분 기다려 재생해 봐요</p>'
+ st.innerHTML='<div class="skillHead"><h1>이미지를 먼저 만들고 <em>영상으로 움직여요</em></h1></div><div class="tryRow">'+card('①','이미지 프롬프트','',0)+'<i aria-hidden="true">→</i>'+card('②','영상 프롬프트','',1)+'</div><div class="credit"><b>크레딧이란?</b><span class="what">영상을 만들 때 쓰는 <mark>포인트</mark>예요.</span><div class="cost"><span><em>360P</em><i>1초 = <strong>1</strong>크레딧</i><small>5초 영상 = 5크레딧</small></span><span><em>720P</em><i>1초 = <strong>3</strong>크레딧</i><small>5초 영상 = 15크레딧</small></span><span class="free"><em>무료 계정</em><i>하루 <strong>50</strong>크레딧</i><small>매일 다시 채워져요</small></span></div></div>'
 }
 function skillMean(st){
  st.classList.add('letterStage')

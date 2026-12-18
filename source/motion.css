@@ -174,3 +174,55 @@ aside .eduLogo{margin:.45em auto .5em}
 .keyGuide ul b{display:block;color:#c03f1a;font-size:1.08em}
 .keyGuide p{margin:0;padding:.7em 1em;border-radius:.7em;background:#fff4c4;color:#3d3411;font-size:.96em;line-height:1.5}
 .keyGuide p strong{display:block;font-size:1.1em;color:#082848}
+
+/* ── 새로 만든 그림 장(스킬·원문 대조·영상 하나·크레딧·배지)의 차례 등장과 반응 ── */
+@keyframes mRise{from{opacity:0;translate:0 18px;scale:.97;filter:blur(3px)}}
+@keyframes mNudge{0%,100%{translate:0 0}50%{translate:5px 0}}
+@keyframes mNudgeDown{0%,100%{translate:0 0}50%{translate:0 5px}}
+@keyframes mBob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes mCount{0%{opacity:0;scale:.4}70%{scale:1.18}100%{opacity:1;scale:1}}
+@keyframes mTilt{from{opacity:0;rotate:-12deg;scale:.85}}
+:is(.badgeFlow,.badgeSteps,.skillPics,.letterDemo,.tryRow,.credit .cost,.logoSteps,.whyPic,.skillCompare,.skillMatch,.ruleChips,.checkPics,.fixSay)>*{animation:mRise .55s cubic-bezier(.2,.8,.2,1) backwards}
+:is(.badgeFlow,.badgeSteps,.skillPics,.letterDemo,.tryRow,.credit .cost,.logoSteps,.whyPic,.skillCompare,.skillMatch,.ruleChips,.checkPics,.fixSay)>*:nth-child(1){animation-delay:.2s}
+:is(.badgeFlow,.badgeSteps,.skillPics,.letterDemo,.tryRow,.credit .cost,.logoSteps,.whyPic,.skillCompare,.skillMatch,.ruleChips,.checkPics,.fixSay)>*:nth-child(2){animation-delay:.3s}
+:is(.badgeFlow,.badgeSteps,.skillPics,.letterDemo,.tryRow,.credit .cost,.logoSteps,.whyPic,.skillCompare,.skillMatch,.ruleChips,.checkPics,.fixSay)>*:nth-child(3){animation-delay:.4s}
+:is(.badgeFlow,.badgeSteps,.skillPics,.letterDemo,.tryRow,.credit .cost,.logoSteps,.whyPic,.skillCompare,.skillMatch,.ruleChips,.checkPics,.fixSay)>*:nth-child(4){animation-delay:.5s}
+:is(.badgeFlow,.badgeSteps,.skillPics,.letterDemo,.tryRow,.credit .cost,.logoSteps,.whyPic,.skillCompare,.skillMatch,.ruleChips,.checkPics,.fixSay)>*:nth-child(5){animation-delay:.6s}
+:is(.badgeFlow,.badgeSteps,.skillPics,.letterDemo,.tryRow,.credit .cost,.logoSteps,.whyPic,.skillCompare,.skillMatch,.ruleChips,.checkPics,.fixSay)>*:nth-child(n+6){animation-delay:.7s}
+.stage :is(.credit,.whyPic,.skillMatch,.fixNext,.logoRow img,.ruleChips){animation:mRise .6s .55s cubic-bezier(.2,.8,.2,1) backwards}
+.stage .skillMatch{animation-delay:.75s}
+.guideCover{animation:mTilt .7s .25s cubic-bezier(.3,1.3,.5,1) backwards}
+.credit .cost strong{display:inline-block;margin:0 .15em;animation:mCount .6s cubic-bezier(.3,1.4,.5,1) backwards}
+.credit .cost span:nth-child(1) strong{animation-delay:.75s}.credit .cost span:nth-child(2) strong{animation-delay:.9s}.credit .cost span:nth-child(3) strong{animation-delay:1.05s}
+/* 화살표는 다음 단계를 가리키듯 살짝 움직이고, 말풍선은 떠 있는 듯 */
+:is(.skillPics,.letterDemo,.tryRow,.checkPics,.skillMatch)>i[aria-hidden]{animation:mRise .5s .35s backwards,mNudge 1.6s 1.2s ease-in-out infinite}
+.fixSay .bubble,.oneLine .bubble{animation:mBob 3s 1s ease-in-out infinite}
+.oneLine .skillCall{animation:mPop .5s .6s cubic-bezier(.3,1.4,.5,1) backwards}
+.whyPic .neq,.whyPic>i{animation:mPop .5s .8s cubic-bezier(.3,1.4,.5,1) backwards}
+/* 카드 호버: 살짝 떠오르고 그림자 */
+.stage :is(.skillCard,.tryCard,.skillDoc,.letterOut .paper,.credit .cost span,.oneLine .bubble,.logoRow img,.stage.route>div button,.ruleChips span){transition:translate .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,rotate .28s,scale .28s}
+@media(hover:hover){
+ .stage :is(.skillCard,.tryCard,.skillDoc,.letterOut .paper,.credit .cost span,.ruleChips span):hover{translate:0 -5px;box-shadow:0 1em 2em #1c4a7a26}
+ .stage.route button:hover{translate:0 -6px;box-shadow:0 1.1em 2.2em #1c4a7a2e}
+ .stage.route button:hover img{scale:1.04}
+ .stage.route button img{transition:scale .5s cubic-bezier(.2,.8,.2,1)}
+ .guideCover{transition:rotate .35s cubic-bezier(.2,.8,.2,1),scale .35s}
+ .guideCover:hover{rotate:0deg;scale:1.05}
+ .logoRow img:hover{scale:1.02}
+ .tryCard:hover button,.skillCard:hover .pic svg{animation:mPop .45s cubic-bezier(.3,1.4,.5,1)}
+}
+.stage.route button.core::before{animation:mPop .55s .6s cubic-bezier(.3,1.4,.5,1) backwards}
+@media(max-width:800px){:is(.tryRow,.letterDemo,.skillPics,.checkPics)>i[aria-hidden]{animation:mRise .5s .35s backwards,mNudgeDown 1.6s 1.2s ease-in-out infinite}}
+
+/* ── 왼쪽 메뉴 스크롤: 얇은 막대는 마우스를 올렸을 때만, 위아래 끝은 부드럽게 흐려진다 ── */
+nav,nav .children{scrollbar-width:thin;scrollbar-color:transparent transparent;overscroll-behavior:contain;transition:scrollbar-color .3s}
+nav:hover,nav .children:hover{scrollbar-color:#a9c9e6 transparent}
+nav .children{--fadeT:0px;--fadeB:0px;mask-image:linear-gradient(to bottom,transparent 0,#000 var(--fadeT),#000 calc(100% - var(--fadeB)),transparent 100%);padding:.15em 0;margin:.1em 0}
+nav .children.fadeTop{--fadeT:1.6em}nav .children.fadeBottom{--fadeB:2em}
+nav .child{border-radius:.7em;margin:1px .2em;transition:background-color .2s,color .2s,translate .2s}
+@media(hover:hover){nav .child:not(.active):hover{background:#e6f2fc;translate:3px 0}}
+nav .child.active{box-shadow:0 .25em .7em #f0b40040}
+nav .children.opening .child{animation:mRise .4s cubic-bezier(.2,.8,.2,1) backwards}
+nav .group>button{border-radius:.8em;transition:background-color .2s}
+@media(hover:hover){nav .group>button:hover{background:#eaf4fc}}
+nav .group>button[aria-expanded]:after{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
