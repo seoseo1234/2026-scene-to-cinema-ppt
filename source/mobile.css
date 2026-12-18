@@ -291,3 +291,9 @@ main .panel.compareNext{display:flex;justify-content:center;align-items:center;b
 .programCompare img{width:19vw;height:19vw;max-height:120px}
 .programCompare span{font-size:clamp(14px,4vw,22px)}
 }
+
+/* 완성작 미리보기: 영상 비율(16:9) 그대로, 양옆 검은 여백 없이 */
+#app .stage.filmPreview .videoPoster{display:flex;justify-content:center;align-items:center;height:100%;min-height:0}
+#app .stage.filmPreview video{width:auto!important;height:100%!important;max-width:100%;max-height:100%;aspect-ratio:16/9;object-fit:cover;background:none!important;margin-inline:auto}
+#app .stage.filmPreview .videoPoster button{inset:0;margin:auto;aspect-ratio:16/9;height:100%;width:auto;max-width:100%}
+@media (max-width:932px),(max-width:1024px) and (orientation:portrait){#app .stage.filmPreview video{width:100%!important;height:auto!important}#app .stage.filmPreview .videoPoster{height:auto}}

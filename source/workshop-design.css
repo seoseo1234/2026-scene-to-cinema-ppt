@@ -1,0 +1,126 @@
+
+/* Opening screens share one panoramic illustration sheet. */
+dialog#box.chapterFilm{width:min(96vw,180vh);height:auto;aspect-ratio:2;max-width:none;max-height:95dvh;overflow:hidden;border:0;border-radius:1.2vw;padding:0;background:#04182d;container-type:inline-size;color:white}
+#box.chapterFilm::backdrop{background:#041326ed}
+.chapterFilm .filmCopy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:100%;padding:0 6%;position:relative;isolation:isolate}
+.filmCopy>b{color:#88d9ff;letter-spacing:.1em;font-size:1.48cqw}
+#box .filmCopy h2{color:white;font-size:6.2cqw;line-height:1.17;letter-spacing:-.065em;margin:.35em 0 .25em;font-weight:900}
+.filmCopy h2 span{color:#ffdc51}
+#box .filmCopy p{color:white;font-size:1.82cqw;line-height:1.55;max-width:46%;word-break:keep-all;margin:0 0 1.55em;text-shadow:0 1px 6px #00142b}
+.filmCopy button.gold{font-size:1.45cqw;padding:.75em 1.45em}
+.navTopic{font-size:.85em;color:#486381;font-weight:800;margin:.65em .5em .18em;border-top:1px solid #c9deee;padding-top:.48em}
+.navTopic:first-child{border:0;margin-top:0}
+#app nav .group .children .child{line-height:1.42;padding-block:.23em;font-size:.95em}
+#app nav .children .active{box-shadow:inset 3px 0 #0069bb;border-radius:.4em;background:#ffe26c}
+header .tag.withTrack{display:flex;align-items:center;gap:.7em;background:none;padding-inline:0;white-space:nowrap;font-size:.94em}
+.withTrack>span:first-child{color:#075599}
+.stepTrack{display:flex;align-items:center;gap:.32em}
+.stepTrack button{display:inline-flex;gap:.35em;align-items:center;border-radius:1.7em;padding:.45em .62em;font-weight:700;color:#4b6379;background:#f1f5f8;font-size:.96em}
+.stepTrack button b{color:#607994;font-variant-numeric:tabular-nums}
+.stepTrack button.past{background:#e2f3fd;color:#066aaf}
+.stepTrack button.on{background:#ffdc56;color:#06203d}
+.stepTrack button.on b{color:inherit}
+.stepTrack button:hover{outline:2px solid #1a8edd}
+#app .stage.demoView{display:grid;grid-template-columns:60% 1fr;grid-template-rows:auto minmax(0,1fr);gap:1.05em 1.6em;align-content:stretch;align-items:stretch;padding-block:.6em}
+#app .stage.demoView.broad{grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) auto;row-gap:.65em}
+.demoView .lessonHead{display:flex;align-items:center;grid-column:1/-1;gap:1em;justify-content:space-between}
+#app .demoView h1{font-size:2.05em;line-height:1.18;margin:0;letter-spacing:-.05em}
+#app .lessonHead .step-hint{margin:0;padding:0 0 0 .75em;border-left:3px solid #ffce39;max-width:41%;font-size:.94em;line-height:1.42;color:#344f66}
+#app .stage.demoView figure{margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;align-self:stretch;gap:.28em;width:100%;height:100%;min-height:0;overflow:hidden}
+#app .demoView figure .photo{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:0;padding:0;border:0;background:#f2f6fa;overflow:hidden;border-radius:.85em;cursor:zoom-in}
+.demoView .shot{border-radius:.5em}
+.demoView .clickTarget:before{content:attr(data-target);position:absolute;top:-.12em;left:-.12em;transform:translate(-40%,-70%);color:#071f41;background:#ffda42;box-shadow:0 0 0 2px white,0 2px 8px #0006;display:grid;place-items:center;height:1.55em;width:1.55em;font:bold 1em/1 sans-serif;border-radius:50%}
+.demoView .clickTarget.lowPin:before{top:100%;transform:translate(-30%,-20%)}
+#app .demoView figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.65em;font-size:.9em}
+.demoView .zoomTarget{border-radius:2em;padding:.35em .8em;background:#fff2ba;color:#15305d}
+#app .demoView ol{display:grid;align-self:center;gap:.9em;padding:0;margin:0;list-style:none;counter-reset:action;font-size:1.14em;line-height:1.48;word-break:keep-all;font-weight:650}
+#app .demoView.broad ol{grid-template-columns:repeat(3,minmax(0,1fr));font-size:1.01em;gap:1.1em}
+.demoView ol li{counter-increment:action;position:relative;padding-left:2em}
+.demoView ol li:before{content:counter(action);background:#dfedfa;color:#125b98;position:absolute;left:0;top:.04em;display:grid;place-items:center;border-radius:50%;width:1.55em;height:1.55em;font-weight:900}
+.demoView li.pinStep:before{background:#ffdc55;color:#122f4f}
+.detailShot{width:100%;position:relative;overflow:hidden;border-radius:.6em}
+.detailShot img,.detailShot i{position:absolute;max-width:none}
+.detailShot i{border:3px solid #ff6931;box-shadow:0 0 0 2px #fff;border-radius:8px}
+main .panel.plainTip{background:none;border:0;border-top:1px solid #cfdae5;border-radius:0;display:flex;gap:.9em;padding:.5em 0;align-items:center;font-size:.94em}
+.plainTip p{flex:1;margin:0}
+.plainTip .label{font-weight:800;color:#365772}
+.plainTip .buttons{display:flex;flex-wrap:wrap;gap:.4em}
+#app .plainTip .gold{background:#f4f6f8;color:#19304c;border:1px solid #ccd8e5}
+#app .prompt-strip .buttons .gold,#app .stage .promptGrid .pick .gold{border-radius:.65em;font-weight:800;padding:.75em 1em;min-width:5em;background:#ffdc4d;color:#0b2548}
+#app button.copySuccess{background:#daf6d9!important;color:#145d40!important;box-shadow:inset 0 0 0 1px #48ad7c}
+.prompt-strip .srcWrap:has(mark){outline:2px solid #fbc432;border-radius:.55em}
+#app .prompt-strip .src{font-size:1em;line-height:1.45}
+#app .mustChrome{display:flex;align-items:center;justify-content:center;gap:.55em;background:#e9f5ff;color:#074475}
+.chromeLogo{display:inline-block;width:1.45em;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#1981f5 31%,white 32% 38%,transparent 39%),conic-gradient(from -60deg,#e94434 0 33%,#fbbf06 33% 66%,#22a25a 66%)}
+.roles span{display:flex;align-items:center;justify-content:center;gap:.5em}
+#app .roles img{width:1.28em;height:1.28em}
+.videoPoster{position:relative;min-height:0}
+.videoPoster button:not([hidden]){position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1em;background:linear-gradient(180deg,#031d3311,#00173484);color:white;border-radius:.7em;letter-spacing:.08em}
+.videoPoster button b{font-size:1.8em;border-radius:50%;background:#ffda43;color:#0b253e;width:2.6em;height:2.6em;line-height:2.6em;text-indent:.13em;box-shadow:0 6px 30px #0005}
+.videoPoster button[hidden]{display:none}
+#app .stage .guideCover{transform:rotate(-4deg) scale(1.15);margin:1.1em}
+#app .guideNext button.gold{background:#ffdb45;color:#092547;font-weight:850;padding:.7em 1.2em}
+.whyLine del{color:#ad3c25}.whyLine strong{color:#036542;background:#dafae6;padding:0 .3em}
+#app .saveGuide .fixSay .bubble{font-size:1.38em;padding:.7em 1.15em}
+.savePath{display:flex;align-items:center;justify-content:center;gap:1em;border-block:1px solid #cfddea;padding:1.05em 0;font-weight:750;text-align:center;width:100%;font-size:1.1em}
+.savePath b{color:#166ba8}.savePath i{color:#628099}
+.savePath kbd{display:block;font:inherit;font-size:.86em;color:#395979}
+.waveMark{display:inline-flex;align-items:center;gap:.065em;vertical-align:middle;margin-right:.45em}
+.waveMark i{background:#0077d0;width:.09em;border-radius:2em}
+.waveMark i:nth-child(3n){background:#f7bc00}
+#app .badgeFlow figure:last-child{flex-grow:1.35}
+#app .badgeFlow figure:last-child img{max-width:22em}
+#app .stage.directory .promptGrid{display:grid;grid-template-columns:1fr;gap:.9em;width:100%}
+#app .promptGrid section{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6em;border-top:1px solid #ccdce9;padding-top:.62em}
+#app .promptGrid h2{grid-column:1/-1;font-size:1.12em;color:#0069ae;margin:0}
+#app .stage.directory .promptGrid .pick{gap:.35em;padding:.2em 0;border:0;display:flex;justify-content:space-between;align-items:center}
+#app .stage.directory .promptGrid .pick button:first-child{font-size:.94em;padding:.2em;text-align:left;white-space:normal;word-break:keep-all}
+#app .stage.directory .promptGrid .pick button b{display:block;margin-bottom:.2em}
+@media(max-width:932px),(max-width:1024px) and (orientation:portrait){
+ dialog#box.chapterFilm{width:96vw;max-height:96dvh;aspect-ratio:1/1.08}
+ .chapterFilm .filmCopy{justify-content:flex-end;padding:8%}
+ #box .filmCopy h2{font-size:9cqw}
+ #box .filmCopy p{font-size:4cqw;max-width:95%;margin-bottom:.8em}
+ .filmCopy>b,.filmCopy button.gold{font-size:3.6cqw}
+ #app .stage.demoView{display:flex!important;flex-direction:column;gap:.85em}
+ .demoView .lessonHead{flex-direction:column;align-items:flex-start;gap:.7em}
+ #app .lessonHead .step-hint{max-width:100%}
+ #app .stage.demoView figure{order:3;display:flex!important;flex-direction:column}
+ #app .demoView figure .photo{height:min(62vw,365px);flex:none}
+ #app .demoView ol,#app .demoView.broad ol{grid-template-columns:1fr;font-size:1em;width:100%;gap:.7em}
+ #app .demoView h1{font-size:1.65em}
+ #app .demoView figcaption{gap:.35em;font-size:.87em}
+ #app .panel.plainTip{display:block;padding:.8em 0}
+ .plainTip p{margin:.55em 0}
+ .withTrack{flex-wrap:wrap}
+ #app .stepTrack{gap:3px;flex-wrap:wrap}
+ #app .stepTrack button{padding:.54em .45em;gap:.18em}
+ #app .promptGrid section{grid-template-columns:1fr}
+ .savePath{flex-direction:column;gap:.55em}
+ .savePath i{display:none}
+ #app .stage .guideCover{transform:none;margin:.4em auto}
+ #app nav .group .children .child{font-size:1em;min-height:40px}
+}
+
+.videoPoster{align-self:stretch;height:100%;width:100%}
+.videoPoster video{display:block}
+
+.filmCopy:before,.filmCopy:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none}
+.filmCopy:before{background-size:100% 301%;background-position:center var(--frame);background-repeat:no-repeat}
+.filmCopy:after{background:linear-gradient(90deg,#001732ab 24%,transparent 78%)}
+@media(max-width:932px) and (orientation:portrait),(max-width:1024px) and (orientation:portrait){
+.filmCopy:before{bottom:42%;background-size:125% 301%;background-position:right var(--frame)}
+.filmCopy:after{background:linear-gradient(0deg,#021832 43%,transparent 81%)}
+}
+@media(max-width:932px) and (orientation:landscape){
+dialog#box.chapterFilm{width:min(96vw,180dvh);aspect-ratio:2}
+.chapterFilm .filmCopy{padding:0 6%;justify-content:center}
+#box .filmCopy h2{font-size:6cqw}
+#box .filmCopy p{font-size:2.1cqw;max-width:46%}
+.filmCopy>b,.filmCopy button.gold{font-size:2cqw}
+}
+
+#app .prompt-strip .buttons button.gold{min-height:2.8em}
+@media(max-width:932px),(max-width:1024px) and (orientation:portrait){
+ #app .prompt-strip .buttons button.gold{min-height:44px}
+}

@@ -148,7 +148,7 @@ function showFilm(){
  const st=$('.stage')
  st.className='stage filmPreview'
  $('.panel').hidden=true
- st.innerHTML='<div class="filmHeading"><h1>오늘 만들 수업 영상</h1><span>00:40</span></div><video controls playsinline preload="auto" aria-label="완성작 미리보기"></video><div class="previewControls"><span>장면과 대사, 배경음악이 어떻게 어우러지는지 살펴보세요.</span>'+button('1차시 시작 →','go(7)','gold')+'</div>'
+ st.innerHTML='<div class="filmHeading"><h1>오늘 만들 수업 영상</h1><span>00:40</span></div><video controls playsinline preload="auto" aria-label="완성작 미리보기"></video><div class="previewControls"><span>장면과 대사, 배경음악이 어떻게 어우러지는지 살펴보세요.</span>'+button('1차시 시작 →','go(7);openChapter(7)','gold')+'</div>'
  if(!previewUrl){
   const parts=[]
   if(Uint8Array.fromBase64)parts.push(Uint8Array.fromBase64(middleVideo))
@@ -224,7 +224,7 @@ if(restPages.includes(id))restChip()
 refreshLabels()
 trimNotes(id)
 if(id===21)tipPanel('복사할 곳','답변에서 ‘Flow용 영어 스크립트’ 상자의 복사 버튼을 누르세요. 다음 장에서 바로 붙여 넣습니다.',button('복사할 곳 보기','copyRange()','gold'))
-if(id===93)tipPanel('파일이 없다면','Gemini 답변에서 ‘Flow용 영어 스크립트’를 복사하세요.',button('복사할 곳 보기','copyRange()','link')+button('예시 스크립트 보기','reviewScript()','link'))
+if(id===93)tipPanel('복사할 곳','Gemini 답변에서 ‘Flow용 영어 스크립트’ 상자의 복사 버튼을 누르세요.',button('복사할 곳 보기','copyRange()','link')+button('예시 스크립트 보기','reviewScript()','link'))
 if(id===14)$('.panel').hidden=true
 if(id===88)tipPanel('다음에 쓸 곳','마음에 드는 영화에서 ‘주소 복사’를 누르세요. '+pageOf(15)+'번의 노란 괄호에 붙여 넣습니다.')
 const extra={45:[46,'재생 위치']}
@@ -534,15 +534,14 @@ function tidy(id){
   const d=st.querySelector('.desc');if(d)d.textContent='프롬프트1을 보내면 Gemini에 스크립트 스킬이 저장돼요.'
   const r=st.querySelector('.rows');if(r)r.outerHTML=steps(['노란 <mark>프롬프트 복사</mark> → Gemini 새 대화에 붙여 넣고 보내요.','‘<mark>저장되어 활성화되었습니다</mark>’가 보이면 완료!'])
  }
- // 14번 스킬 확인: 확인 하나 + 안 보일 때의 경로 한 줄.
+ // 14번 스킬 확인: 맞춤설정 → 스킬 탭 → flow-storyboard 경로가 주인공, 답변 확인은 작게.
  if(id===18){
   const p=st.querySelector('.skillPath');if(!p)return
   const b=[...p.querySelectorAll('button')]
-  b[0].innerHTML='<b>답변에서 확인</b>‘저장되어 활성화되었습니다’가 보이면 다음 장으로!'
-  ;['맞춤설정','스킬 탭','flow-storyboard'].forEach((t,i)=>b[i+1].innerHTML=t)
-  p.innerHTML='';p.append(b[0]);const row=document.createElement('div');row.className='pathRow';row.innerHTML='<small>안 보이면 이 순서로 찾아요</small>'
-  const line=document.createElement('div');line.className='pathLine';b.slice(1).forEach((x,i)=>{if(i)line.insertAdjacentHTML('beforeend','<i aria-hidden="true">→</i>');line.append(x)});row.append(line);p.append(row)
-  st.querySelector('.skillPath+p')?.remove();st.classList.add('tidyPath')
+  b[0].innerHTML='<small>답변에 ‘저장되어 활성화되었습니다’가 보여도 저장된 것이에요.</small>';b[0].className='replyNote'
+  ;[['맞춤설정','Gemini 왼쪽 메뉴에서 누르기'],['스킬 탭','위쪽 탭에서 ‘스킬’ 고르기'],['flow-storyboard','목록에 내 스킬이 있으면 저장 완료!']].forEach(([t,d],i)=>b[i+1].innerHTML='<b><i>'+(i+1)+'</i>'+t+'</b><span>'+d+'</span>')
+  st.querySelector('.skillPath+p')?.remove();st.classList.add('tidyPath2')
+  skillStep(1)
  }
  // 19번 원문 대조: ‘왜?’ 상자를 제목 아래 한 줄로.
  if(id===55){

@@ -47,6 +47,7 @@ function navigation(group){
  if(S.filter(s=>+s[1]===i).length>1)head.setAttribute('aria-expanded',i===+group)
  })
  {const L=S.filter(s=>+s[1]===+group);nav.querySelectorAll('.child').forEach((b,k)=>{b.title=(S.indexOf(L[k])+1)+'　'+title(L[k]);if(b.classList.contains('active'))b.setAttribute('aria-current','page')})}
+ groupTopics(nav,group)
  const target=nav.querySelector('.active')||nav.querySelector('.children')
  const now=nav.querySelector('.children')
  nav.scrollTop=keep[0]
@@ -76,7 +77,7 @@ let ctl=pr?(tip?button('프롬프트'+a+' 열기','edit('+a+')','gold'):button('
 main.innerHTML='<header>'+'<button class="mobile" aria-label="목차 열기" onclick="menu()">☰</button>'+'<span class="tag '+(tip?'tip':'')+'">'+(tip?"SEO’S "+tag:([1,2,3].includes(+g)?g+'차시　':'')+tag)+'</span><div class="actions">'+(id==14?link('YouTube'):'')+(pr?link(which[pr-1]):'')+button(app.classList.contains('present')?'학습 모드':'발표 모드','mode()')+'</div></header><section class="stage '+(id==1?'cover':tip?'tips':wide?'wide':'')+'">'+body+'</section><div class="panel"><span class="label">'+(l.startsWith('P')?'실습 프롬프트　'+l:l)+'</span><p>'+p+'</p><div class="buttons">'+ctl+'</div></div><footer><div class="row">'+button('번호 이동','search()')+'<progress max="'+S.length+'" value="'+(idx+1)+'"></progress></div><div class="row">'+button('← 이전','step(-1)')+'<strong>슬라이드 '+(idx+1)+'</strong> / '+S.length+'장 '+button('다음 →','step(1)')+'</div><div class="extra">'+button('전체 목차','search()')+button('프롬프트','go(59)')+'</div></footer>'
 enhance(+id);let bs=main.querySelectorAll('footer .row:nth-child(2) button');bs[0].disabled=!idx;bs[1].disabled=idx===S.length-1;window.scrollTo(0,0)
 }
-function step(k){if(S[idx+k])go(S[idx+k][0])}
+function step(k){if(S[idx+k]){go(S[idx+k][0]);if(k===1)openChapter(+cur[0])}}
 function show(t,b){box.className="";box.innerHTML=button('×','box.close()','close')+'<h2>'+t+'</h2>'+b;if(!box.open)box.showModal();box.scrollTop=0}
 function note(){show('강사 메모　'+pad(cur[0]),'<p>'+cur[9]+'</p><p class="link">연수계획 5절 및 강사 노하우 7A 기준</p>')}
 function copyText(el){copy($('#box textarea').value,el)}

@@ -551,4 +551,11 @@ dialog .movieTop p{margin:0}
 .checkTiles span{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.3em;padding:1.1em .8em;border-radius:1em;background:#f3f8fd;border:1px solid #d6e4f2}
 .checkTiles i{font-style:normal;font-size:1.9em}.checkTiles b{font-size:1.1em;color:#16304d}.checkTiles small{color:#5b6d82;font-weight:600}
 @media(max-width:800px){.skillVs,.checkTiles{grid-template-columns:1fr}.stage.tidyTeam .teamArt{flex-direction:column}.teamArt>i{transform:rotate(90deg)}}
+.stage.tidyPath2 .skillPath{display:grid;gap:.6em}
+.stage.tidyPath2 .skillPath button{display:grid;grid-template-columns:1fr;gap:.15em;text-align:left;padding:.85em 1.1em}
+.stage.tidyPath2 .skillPath button b{display:flex;align-items:center;gap:.6em;font-size:1.2em}
+.stage.tidyPath2 .skillPath button b i{font-style:normal;flex:none;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;background:#0a6fb8;color:#fff;font-size:.82em}
+.stage.tidyPath2 .skillPath button span{padding-left:2.25em;color:#3d5677;font-weight:600}
+.stage.tidyPath2 .skillPath button.replyNote{order:9;background:none!important;border:0!important;box-shadow:none!important;padding:.2em 0!important;color:#5b6d82}
+.stage.tidyPath2 .skillPath button.replyNote small{font-size:.92em;font-weight:600}
 /* /dup */
