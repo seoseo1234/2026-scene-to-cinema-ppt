@@ -200,18 +200,14 @@ aside .eduLogo{margin:.45em auto .5em}
 .oneLine .skillCall{animation:mPop .5s .6s cubic-bezier(.3,1.4,.5,1) backwards}
 .whyPic .neq,.whyPic>i{animation:mPop .5s .8s cubic-bezier(.3,1.4,.5,1) backwards}
 /* 카드 호버: 살짝 떠오르고 그림자 */
-.stage :is(.skillCard,.tryCard,.skillDoc,.letterOut .paper,.credit .cost span,.oneLine .bubble,.logoRow img,.stage.route>div button,.ruleChips span){transition:translate .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,rotate .28s,scale .28s}
+.stage :is(.skillCard,.tryCard,.skillDoc,.letterOut .paper,.credit .cost span,.oneLine .bubble,.logoRow img,.ruleChips span){transition:translate .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,rotate .28s,scale .28s}
 @media(hover:hover){
  .stage :is(.skillCard,.tryCard,.skillDoc,.letterOut .paper,.credit .cost span,.ruleChips span):hover{translate:0 -5px;box-shadow:0 1em 2em #1c4a7a26}
- .stage.route button:hover{translate:0 -6px;box-shadow:0 1.1em 2.2em #1c4a7a2e}
- .stage.route button:hover img{scale:1.04}
- .stage.route button img{transition:scale .5s cubic-bezier(.2,.8,.2,1)}
  .guideCover{transition:rotate .35s cubic-bezier(.2,.8,.2,1),scale .35s}
  .guideCover:hover{rotate:0deg;scale:1.05}
  .logoRow img:hover{scale:1.02}
  .tryCard:hover button,.skillCard:hover .pic svg{animation:mPop .45s cubic-bezier(.3,1.4,.5,1)}
 }
-.stage.route button.core::before{animation:mPop .55s .6s cubic-bezier(.3,1.4,.5,1) backwards}
 @media(max-width:800px){:is(.tryRow,.letterDemo,.skillPics,.checkPics)>i[aria-hidden]{animation:mRise .5s .35s backwards,mNudgeDown 1.6s 1.2s ease-in-out infinite}}
 
 /* ── 왼쪽 메뉴 스크롤: 얇은 막대는 마우스를 올렸을 때만, 위아래 끝은 부드럽게 흐려진다 ── */
@@ -226,3 +222,11 @@ nav .children.opening .child{animation:mRise .4s cubic-bezier(.2,.8,.2,1) backwa
 nav .group>button{border-radius:.8em;transition:background-color .2s}
 @media(hover:hover){nav .group>button:hover{background:#eaf4fc}}
 nav .group>button[aria-expanded]:after{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+/* 10번 차시 카드: 그림자 상자 없이 그림만 살짝 반응 */
+.stage.routeArt .rows>button{animation:mUp .55s calc(.15s + var(--i,0)*.1s) cubic-bezier(.2,.8,.2,1) backwards}
+@media(hover:hover){.stage.routeArt .rows>button:hover{translate:none;box-shadow:none}}
+.stage.routeArt .rows button .still{border-radius:.9em;overflow:hidden;transition:translate .4s cubic-bezier(.2,.8,.2,1),scale .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.stage.routeArt .rows button:is(:hover,:focus-visible) .still{scale:1;translate:0 -3px;box-shadow:0 .8em 1.6em #1c4a7a2a;filter:none}
+.stage.routeArt .rows button:hover b{text-decoration:none;color:#0986dd}
+@keyframes mUp{from{opacity:0;translate:0 14px}}
+@media(prefers-reduced-motion:reduce){.stage.routeArt .rows>button{animation:none}}

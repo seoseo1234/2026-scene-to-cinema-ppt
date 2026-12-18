@@ -2,7 +2,7 @@
 /* 실습 목차와 장면 이미지 */
 .stage .art.still,.present .stage .art.still{width:100%;transform:none;box-shadow:none;border-radius:.7em;justify-self:auto;aspect-ratio:1.52}
 .stage .still{margin:0 0 .8em}
-.routeArt .rows button{overflow:hidden}
+.routeArt .rows button{overflow:visible}
 .stage.routeArt .still{margin:0 0 .8em}
 .stage .headband .step-hint{margin:0}
 .stage.panorama figure,.stage.spotlight figure,.stage.journal figure{grid-row:2}
@@ -450,7 +450,6 @@ dialog .movieTop p{margin:0}
 .tryCard .cap{margin:0;font-weight:800;color:#1583cf}.tryCard small{color:#5b6678;font-weight:700}
 .tryCard q{display:block;margin:auto 0;font-size:1.35em;font-weight:800;color:#3d2c00;quotes:'“' '”'}
 @media(max-width:800px){.tryRow{flex-direction:column;align-items:center}.tryRow>i{transform:rotate(90deg)}.tryCard{max-width:none;width:100%}}
-.stage.route button.core{position:relative;outline:3px solid #f0b400;outline-offset:6px;border-radius:1em}.stage.route button.core::before{content:"1차시 핵심 · 스킬";position:absolute;z-index:2;top:.6em;left:.6em;padding:.25em .8em;border-radius:99em;background:#ffe479;color:#3d2c00;font-weight:800;font-size:.95em;box-shadow:0 .2em .6em rgba(0,0,0,.2)}
 #app .tryStage{justify-content:center;gap:.7em!important}#app .tryStage .skillHead h1{font-size:2.1em;margin:0}
 .tryStage .tryRow{margin-top:0}.tryStage .tryCard{padding:.7em 1.1em;gap:.35em}.tryStage .tryCard q{font-size:1.2em}
 .credit{width:100%;max-width:46em;padding:.6em 1em!important;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.5em 1em;padding:.8em 1.1em;border-radius:1em;background:#f3f8fd;border:2px dashed #9cc3e4;text-align:left}

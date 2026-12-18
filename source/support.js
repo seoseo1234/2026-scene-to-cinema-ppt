@@ -263,7 +263,7 @@ function lessonOne(id){
  if(id===7){
  st.classList.add('route')
  st.querySelectorAll('.entry').forEach((e,i)=>{
- let b=document.createElement('button');b.innerHTML=e.innerHTML;b.onclick=()=>go([120,91,47][i]);if(!i)b.className='core';e.replaceWith(b)})
+ let b=document.createElement('button');b.innerHTML=e.innerHTML;b.onclick=()=>go([120,91,45][i]);e.replaceWith(b)})
  }
  if(id===16)skillWhy(st)
  if(id===120)skillMean(st)
