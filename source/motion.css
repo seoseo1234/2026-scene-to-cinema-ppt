@@ -158,18 +158,6 @@ aside .eduLogo{margin:.45em auto .5em}
 .stage.tightLead>div:first-child .art.still{max-height:min(19vh,150px)}
 .stage>.movieShow{height:calc(100% - 14px)}
 
-/* 레퍼런스 링크를 적어 두는 칸(010·011장 아래, 스타일 프롬프트 장) */
-#app .refPanel:not([hidden]){display:flex!important}
-.refBox{display:flex;align-items:center;flex-wrap:wrap;gap:.4em .8em;text-align:left}
-.refPanel{padding:.75em 1.2em;border:1px solid #bfe0f6;border-radius:.9em;background:#eef8ff}
-.refBox label{font-weight:750;color:#005ea1;white-space:nowrap}
-.refBox input{flex:1 1 14em;min-width:0;font:inherit;padding:.5em .8em;border:1px solid #a9cfe8;border-radius:.6em;background:#fff;color:#082848}
-.refBox input:focus-visible{outline:3px solid #53b6f5;outline-offset:1px}
-.refBox button{border:1px solid #a9cfe8;border-radius:.6em;background:#fff;color:#005ea1;padding:.5em 1em;font-weight:700}
-.refBox button:disabled{opacity:.45}
-.refBox small{flex:1 0 100%;font-size:.86em;color:#3f6480}
-.refBox small.warn{color:#a33a00;font-weight:700}
-.stage .refBox{margin-top:1em}
 
 /* 013 캡처 키 위치 그림 */
 #app .stage.lesson figure.keyFigure{height:auto;display:flex;flex-direction:column;justify-content:center}

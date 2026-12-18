@@ -1,6 +1,6 @@
 // 캡처의 비율과 실습 동작에 따라 화면을 배치한다.
 const compositions={
-  skillIntro:[16],routeArt:[7],chapter:[14],sequence:[],glossary:[15],editor:[22],
+  skillIntro:[16],routeArt:[7],chapter:[14],sequence:[],glossary:[],editor:[22],
   reverse:[13,45,51,90,92,93,94,100,106],panorama:[19,40,53,91,95,113,114],
   spotlight:[58,63],journal:[105],illustrated:[42,55],
   credits:[50],ledger:[74],directory:[59,60]
@@ -20,7 +20,7 @@ function composeSlide(id){
    host.prepend(art)
  }
  if(id===16){
-   lead.querySelector('.desc').innerHTML=cur[4].replace('작업 설명서','<mark>작업 설명서</mark>')
+   lead.querySelector('.desc').innerHTML=cur[4].replace('우리 반 전용 작가','<mark>우리 반 전용 작가</mark>')
  }
  if(id===7)stage.querySelectorAll('.rows button').forEach((b,i)=>still(b,[1,3,2][i]))
  if(id===14||type==='illustrated')still(lead,({14:3,42:5,55:1})[id])

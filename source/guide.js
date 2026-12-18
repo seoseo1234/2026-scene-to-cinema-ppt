@@ -14,15 +14,15 @@ const ids=[107,21,55,15,101,47,51],drafts={},copyBtn=(label,expr)=>button(label,
 function edit(n,raw=draftKeys[n-1]??false){
 let i=n-1
 if(n===4){
- show('프롬프트4　'+names[3],'<p>Gemini 새 대화에 붙여 넣으세요. ‘내 레퍼런스 링크’에 입력한 주소가 첫 줄에 들어갑니다. <mark>(유튜브 주소)</mark>가 그대로 보이면 링크로 바꾼 뒤 전송합니다.</p><textarea aria-label="전체 프롬프트"></textarea><div class="row">'+copyBtn('프롬프트 복사','currentText(3)')+link('Gemini')+button('실습으로','go(15)','link')+'</div>')
+ show('프롬프트4　'+names[3],'<p>Gemini 새 대화에 붙여 넣으세요. 첫 줄의 <mark>(여기에 유튜브 주소를 붙여 넣으세요)</mark>를 괄호까지 지우고 고른 영상의 주소를 넣습니다.</p><textarea aria-label="전체 프롬프트"></textarea><div class="row">'+copyBtn('프롬프트 복사','currentText(3)')+link('Gemini')+button('실습으로','go(15)','link')+'</div>')
  {const area=$('#box textarea');area.value=currentText(3);area.oninput=()=>setPrompt(4,area.value)}
  return
 }
 show('프롬프트'+n+'　'+names[i],'<p class="guideTo">붙여 넣을 곳　'+where[i]+'</p><div class="row">'+button(custom?'내 수업':'연습 예시','edit('+n+',false)',raw?'':'selected')+button('교안 원문','edit('+n+',true)',raw?'selected':'')+(ids[i]===51?button('출처 직접 넣기','go(85)','link'):button('해당 단계로','go('+ids[i]+')','link'))+'</div><p>'+(raw?'중괄호 안의 항목을 내 수업 내용으로 바꾸세요.':'아래 내용을 직접 수정할 수 있습니다.')+' ‘적용 후 복사’를 누르면 이 탭의 복사 버튼에도 반영됩니다. 새로고침하면 초기화됩니다.</p><p id="editWarn" role="alert"></p><textarea aria-label="전체 프롬프트"></textarea><div class="row">'+button('적용 후 복사','useEdit('+n+','+raw+',this)','gold')+link(which[i])+button('수정 초기화','resetDraft('+n+','+raw+')','link')+'</div>')
-let key=n+'-'+raw,area=$('#box textarea');area.value=drafts[key]??withRef(i,raw?P[i]:filled[i]);area.oninput=()=>drafts[key]=area.value
+let key=n+'-'+raw,area=$('#box textarea');area.value=drafts[key]??(raw?P[i]:filled[i]);area.oninput=()=>drafts[key]=area.value
 }
 function resetDraft(n,raw){delete drafts[n+'-'+raw];delete accepted[n-1];delete draftKeys[n-1];refreshLabels();edit(n,raw)}
-function savePrompts(){save('연수 실습 프롬프트','1차시 준비물　「에듀테크 공교육 도입 가이드라인」 전체 PDF와 참고 유튜브 주소\n\n스킬 만들기　Gemini 새 대화에 프롬프트1(flow-storyboard)을 붙여 넣습니다. 1차시 도구 수정 요청은 영어로 된 프롬프트5를 Flow 도구 빌더에 바로 붙여 넣습니다.\n\n예시 스타일\nStyle Name　'+styleSample[0]+'\nStyle Description　'+styleSample[1]+'\n\n예시 영어 스크립트\n'+script4+'\n\n예시 스크립트의 한국어 뜻\n'+script4ko+'\n\n'+P.map((p,i)=>'프롬프트'+(i+1)+' '+names[i]+'　'+where[i]+'\n\n현재 적용본\n'+currentText(i)+'\n\n교안 원문\n'+p).join('\n\n')+'\n\n'+toolAsks.map(a=>'프롬프트5의 한국어 뜻\n\n'+a.ko).join('\n\n'))}
+function savePrompts(){save('연수 실습 프롬프트','1차시 준비물　「에듀테크 공교육 도입 가이드라인」 전체 PDF와 참고 유튜브 주소\n\n스킬 만들기　Gemini 새 대화에 프롬프트1(flow-storyboard)을 붙여 넣습니다. 1차시 도구 수정 요청(프롬프트5)은 요청 ①, ②, ③으로 나눠 Flow 도구 빌더에 하나씩 보냅니다.\n\n예시 스타일\nStyle Name　'+styleSample[0]+'\nStyle Description　'+styleSample[1]+'\n\n예시 영어 스크립트\n'+script4+'\n\n예시 스크립트의 한국어 뜻\n'+script4ko+'\n\n'+P.map((p,i)=>'프롬프트'+(i+1)+' '+names[i]+'　'+where[i]+'\n\n현재 적용본\n'+currentText(i)+'\n\n교안 원문\n'+p).join('\n\n')+'\n\n'+toolAsks.map(a=>'프롬프트5 '+a.title+'\n\n영어\n'+a.en+'\n\n한국어 뜻\n'+a.ko).join('\n\n'))}
 function practice(){show('붙여넣기 연습','<p>아래 칸을 누르고 Ctrl + V를 눌러 보세요.</p><textarea placeholder="이곳에 붙여 넣기" aria-label="연습 칸"></textarea><p id="result" role="status"></p>'+copyBtn('다시 복사','sample'));$('#box textarea').oninput=e=>$('#result').textContent=e.target.value.trim()===sample?'✓ 성공했습니다. 창을 닫고 다음 장으로 이동하세요.':'교안의 연습 원문을 복사해 다시 붙여 넣으세요.'}
 function screen(id){
 let {key,area}=steps[id]
