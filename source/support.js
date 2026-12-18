@@ -136,7 +136,7 @@ if([36,39,44,73,80].includes(id)){
 }
 function support(id){
 layout(id)
-if(id>=7&&id<=22)lessonOne(id)
+if(id>=7&&id<=22||id===120||id===107)lessonOne(id)
 if([83,84].includes(id)){
  const strip=$('.panel')
  strip.classList.remove('note-strip')
@@ -254,16 +254,19 @@ function remixPromptView(i=0){
 function lessonOne(id){
  const st=$('.stage'),strip=$('.panel')
  if([7,22].includes(id))strip.hidden=true
- if(id===13)st.querySelector('h1').insertAdjacentHTML('afterend','<div class="guideDownload"><button type="button" onclick="downloadGuide()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>학생용 가이드라인 PDF 다운로드<small>30쪽　·　1.48 MB</small></span></button></div>')
+ if(id===13)st.querySelector('h1').insertAdjacentHTML('afterend','<div class="guideDownload"><button type="button" onclick="downloadGuide()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>에듀테크 공교육 도입 활용가이드(학생용)<small>30쪽　·　1.48 MB</small></span></button></div>')
  if(id===18)checkSkill(st)
  if(id===21)sendCheck(st)
  if(id===7){
  st.classList.add('route')
  st.querySelectorAll('.entry').forEach((e,i)=>{
- let b=document.createElement('button');b.innerHTML=e.innerHTML;b.onclick=()=>go([16,14,47][i]);e.replaceWith(b)})
+ let b=document.createElement('button');b.innerHTML=e.innerHTML;b.onclick=()=>go([120,14,47][i]);e.replaceWith(b)})
  }
  if(id===16)skillWhy(st)
+ if(id===120)skillMean(st)
+ if(id===107)st.querySelector('.desc').insertAdjacentHTML('afterend','<div class="ruleChips"><b>이 양식에 적힌 약속</b>'+[['🌐','장면 설명은 영어로'],['💬','대사는 한국어로'],['📖','시작 · 갈등 · 깨달음'],['🧑','인물은 늘 같은 모습']].map(([e,t])=>'<span><i aria-hidden="true">'+e+'</i>'+t+'</span>').join('')+'</div>')
  if(id===16)$('.buttons').innerHTML=button('스킬 만들기','go(107)','gold')
+ if(id===120)$('.buttons').innerHTML=button('다음 장','go(16)','gold')
  if(id===22){
  $('.rows').innerHTML='<label for="scriptText">Gemini가 작성한 대본</label><textarea id="scriptText" placeholder="장면 1부터 마지막 장면까지 붙여 넣으세요."></textarea><div class="row">'+copyBtn('대본 전체 복사','savedScript')+button('파일 저장','saveScriptFile()','link')+link('리믹스 스토리보드')+'</div><small>새로고침하면 사라집니다. 파일로 저장해 두세요.</small>'
  let a=$('#scriptText');a.value=savedScript;a.oninput=()=>{savedScript=a.value;st.querySelectorAll('.row button').forEach(b=>b.disabled=!savedScript.trim())};a.oninput()
@@ -277,6 +280,14 @@ const skillArt={
  script:'<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="8" y="22" width="32" height="44" rx="3" fill="#fff" stroke="#9cc3e4" stroke-width="2"/><rect x="44" y="22" width="32" height="44" rx="3" fill="#fff" stroke="#9cc3e4" stroke-width="2"/><rect x="80" y="22" width="32" height="44" rx="3" fill="#fff" stroke="#9cc3e4" stroke-width="2"/><g fill="#d8ecfb"><rect x="12" y="26" width="24" height="16" rx="2"/><rect x="48" y="26" width="24" height="16" rx="2"/><rect x="84" y="26" width="24" height="16" rx="2"/></g><g stroke="#b9cde0" stroke-width="2" stroke-linecap="round"><path d="M13 50h22M13 57h16M49 50h22M49 57h16M85 50h22M85 57h16"/></g><g font-family="sans-serif" font-size="9" font-weight="700" fill="#0066ad" text-anchor="middle"><text x="24" y="16">1</text><text x="60" y="16">2</text><text x="96" y="16">3</text></g><path d="M50 72h40a5 5 0 0 1 5 5v1a5 5 0 0 1-5 5H66l-6 5v-5h-10a5 5 0 0 1-5-5v-1a5 5 0 0 1 5-5z" fill="#ffe479"/></svg>',
  long:'<svg viewBox="0 0 90 90" aria-hidden="true"><rect x="22" y="2" width="46" height="86" rx="3" fill="#fff" stroke="#c3ccd8" stroke-width="2"/><path d="M29 11h32M29 18h32M29 25h26M29 32h32M29 39h30M29 46h32M29 53h24M29 60h32M29 67h28M29 74h32M29 81h20" stroke="#c3ccd8" stroke-width="2.4" stroke-linecap="round"/></svg>',
  short:'<svg viewBox="0 0 90 90" aria-hidden="true"><rect x="10" y="12" width="40" height="34" rx="3" fill="#d8ecfb" stroke="#9cc3e4" stroke-width="2"/><path d="M13 42l11-12 8 7 6-5 10 10" fill="none" stroke="#5aa2d8" stroke-width="2.2" stroke-linejoin="round"/><text x="60" y="36" font-family="sans-serif" font-size="22" font-weight="800" fill="#1583cf">+</text><path d="M14 56h62a6 6 0 0 1 6 6v6a6 6 0 0 1-6 6H40l-8 7v-7H14a6 6 0 0 1-6-6v-6a6 6 0 0 1 6-6z" fill="#ffe479"/><path d="M18 65h50" stroke="#a37a00" stroke-width="2.6" stroke-linecap="round"/></svg>'
+}
+// 120: 스킬을 가정통신문 양식에 빗대어 그림으로 보여 준다.
+function skillMean(st){
+ const blank='<svg viewBox="0 0 120 100" aria-hidden="true"><rect x="26" y="6" width="64" height="88" rx="4" fill="#fff" stroke="#c3ccd8" stroke-width="2"/><path d="M36 22h30M36 32h44M36 42h38M36 52h44M36 62h26" stroke="#c3ccd8" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 5"/><path d="M84 78l20-30 6 4-20 30-8 3z" fill="#7a8597"/><path d="M14 16a9 9 0 1 1 3 9" fill="none" stroke="#e06c5c" stroke-width="2.6" stroke-linecap="round"/><path d="M12 22l5 3 2-6" fill="none" stroke="#e06c5c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+ const form='<svg viewBox="0 0 120 100" aria-hidden="true"><rect x="26" y="6" width="68" height="88" rx="4" fill="#fff" stroke="#9cc3e4" stroke-width="2"/><rect x="26" y="6" width="68" height="18" rx="4" fill="#1583cf"/><text x="60" y="19" font-family="sans-serif" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">가정통신문</text><circle cx="38" cy="34" r="5" fill="#d8ecfb" stroke="#5aa2d8" stroke-width="1.6"/><path d="M48 34h36M36 46h50" stroke="#9cc3e4" stroke-width="2.4" stroke-linecap="round"/><rect x="34" y="53" width="52" height="20" rx="3" fill="#ffe479" stroke="#f0b400" stroke-width="1.6"/><path d="M40 60h32M40 66h22" stroke="#a37a00" stroke-width="2" stroke-linecap="round"/><path d="M36 82h24M70 82h16" stroke="#9cc3e4" stroke-width="2.4" stroke-linecap="round"/></svg>'
+ st.innerHTML='<div class="skillHead"><h1>스킬이란? <span>가정통신문 양식과 같아요</span></h1><p class="desc">자주 하는 일을 한 번 적어 두고, <mark>필요할 때마다 꺼내 쓰는 것</mark>이 스킬이에요.</p></div>'
+  +'<div class="skillCompare letters"><div class="without">'+blank+'<p><b>양식이 없으면</b>쓸 때마다 학교 이름, 인사말, 날짜, <br>담임 이름을 <u>처음부터</u> 다시 적어요.</p></div><div class="with">'+form+'<p><b>양식이 있으면</b>저장해 둔 양식을 열고 <br><u>노란 칸의 내용만</u> 바꾸면 끝!</p></div></div>'
+  +'<div class="skillMatch"><b>Gemini도 똑같아요</b><span><em>가정통신문 양식</em>= 스킬</span><i aria-hidden="true">+</i><span><em>이번에 바꿀 내용</em>= 수업 자료 한 컷</span><i aria-hidden="true">→</i><span><em>완성된 가정통신문</em>= 영상 스크립트</span></div>'
 }
 function skillWhy(st){
  const card=(art,n,t,d)=>'<div class="skillCard"><div class="pic">'+skillArt[art]+'</div><b><span>'+n+'</span>'+t+'</b><small>'+d+'</small></div>'
@@ -308,7 +319,7 @@ function downloadGuide(){
  const file=new Blob([Uint8Array.from(atob(studentGuide),ch=>ch.charCodeAt(0))],{type:'application/pdf'})
  const a=document.createElement('a')
  a.href=URL.createObjectURL(file)
- a.download='에듀테크 공교육 도입 활용가이드(학생용).pdf'
+ a.download='별책_(학생용)AI 에듀테크 공교육 도입 및 활용 가이드라인(낱장-배부용).pdf'
  document.body.appendChild(a)
  a.click()
  a.remove()

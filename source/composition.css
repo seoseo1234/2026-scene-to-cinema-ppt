@@ -393,5 +393,16 @@ dialog .movieTop p{margin:0}
 .skillCompare .with{background:#fff6cc}.skillCompare .with b{color:#0066ad}
 .skillCompare q{font-weight:800;color:#7a5200}.skillCompare q::before{content:'“'}.skillCompare q::after{content:'”'}
 @media(max-width:800px){.skillPics{grid-template-columns:1fr;gap:.3em}.skillPics>i{justify-self:center;rotate:90deg;font-size:1.3em}.skillCard{grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:.8em}.skillCard .pic{grid-row:span 2}.skillCard .pic svg{width:4.8em;height:3.6em}.skillCompare{grid-template-columns:1fr}}
-.skillHead,.skillPics,.skillCompare{width:100%;box-sizing:border-box}
+.skillHead,.skillPics,.skillCompare,.skillMatch{width:100%;box-sizing:border-box}
+.skillHead h1 span{display:block;color:#1583cf}
+.skillCompare.letters svg{width:6.4em;height:5.4em}
+.skillCompare.letters p{font-size:1.2em}.skillCompare u{text-decoration:none;background:linear-gradient(transparent 60%,#ffe479 60%)}.skillCompare .without u{background:linear-gradient(transparent 60%,#f6c8c1 60%)}
+.skillMatch{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;text-align:center;gap:.5em .6em;padding:.8em 1em;border:2px dashed #9cc3e4;border-radius:1em;font-size:1.12em;font-weight:700}
+.skillMatch>b{grid-column:1/-1;color:#0066ad}.skillMatch span{display:grid;background:#f5faff;border-radius:.6em;padding:.4em .6em;font-size:1.05em}.skillMatch em{font-style:normal;color:#5b6678;font-size:.85em}
+.skillMatch i{font-style:normal;color:#1583cf;font-size:1.2em}
+@media(max-width:800px){.skillMatch{grid-template-columns:1fr}.skillCompare br{display:none}}
+.ruleChips{display:grid;grid-template-columns:1fr 1fr;gap:.4em;margin-top:1em;padding:.7em .8em;border-radius:.9em;background:#f5faff;border:1px solid #cfe4f4}
+.ruleChips b{grid-column:1/-1;color:#0066ad;font-size:.95em}
+.ruleChips span{display:flex;align-items:center;gap:.4em;padding:.35em .5em;border-radius:.6em;background:#fff;font-weight:700;font-size:.95em}
+.ruleChips i{font-style:normal}
 /* /skillPics */
