@@ -137,7 +137,7 @@ function showCinemaCover(){
  const speaker=cover.querySelector('.speaker')?.outerHTML||''
  cover.innerHTML=`<div class="filmScene art"></div><div class="filmShade"></div>
  <div class="filmHead"><button title="강사 소개" aria-label="교원 연수 강사 소개">${workshopIcon('cinema')}교원 연수</button><small>AI FILM WORKSHOP</small></div>
- <div class="filmTitle"><h1>상상을 장면으로,<br><strong>장면을 영화로</strong></h1><p>${cur[4]}</p><button onclick="go(75)"><span aria-hidden="true">▶　</span>연수 시작</button></div>
+ <div class="filmTitle"><h1>상상을 장면으로,<br><strong>장면을 영화로</strong></h1><p>${cur[4]}</p><button onclick="go(75)"><span aria-hidden="true">▶　</span>연수 시작</button><p class="filmSpeaker"><span>강사</span><b>윤서희</b><i>서울잠동초등학교 교사 · 서울특별시교육청 제2호 교사 개발자</i></p></div>
  <div class="filmFoot">서울특별시교육청<i></i>3차시　·　150분</div>`
  cover.querySelector('.filmHead button').onclick=()=>show('강사 소개',speaker+'<p>'+cur[7]+'</p>')
 }
