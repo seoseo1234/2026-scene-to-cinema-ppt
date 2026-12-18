@@ -535,3 +535,20 @@ dialog .movieTop p{margin:0}
 .styleFlow .out{flex:1.3!important}.styleFlow .out em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(min-width:933px) and (orientation:landscape),(min-width:1025px){#app .stage.tidyShare{grid-template-rows:auto auto!important;align-content:center!important}#app .stage.tidyShare>h1{margin:0!important}}
 /* /tidy */
+/* dup: 합친 장 */
+.skillVs{display:grid;grid-template-columns:1fr 1fr;gap:.8em;width:100%;margin-top:.9em}
+.skillVs span{padding:.7em 1em;border-radius:.9em;background:#f2f4f7;border:1px solid #dde3ea;color:#5b6678;font-weight:600}
+.skillVs span.yes{background:#fff6d6;border-color:#f0c400;color:#3d2c00}
+.skillVs b{display:block;font-size:1.05em;color:#16304d;margin-bottom:.15em}
+.stage.tidyTeam .teamArt{align-self:center;display:flex;align-items:center;justify-content:center;gap:1.2em}
+.teamArt .roles{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.teamArt .roles span{padding:.55em 1em;border-radius:.7em;background:#f3f8fd;border:1px solid #d6e4f2;font-weight:800;color:#2a4766;text-align:center}
+.teamArt .roles span:last-child{grid-column:1/-1}
+.teamArt>i{font-style:normal;font-size:2em;font-weight:900;color:#0a6fb8}
+.teamArt .oneMe{display:flex;flex-direction:column;align-items:center;justify-content:center;width:8.5em;height:8.5em;border-radius:50%;background:#fff3c4;border:3px solid #f0c400}
+.teamArt .oneMe b{font-size:1.35em;color:#3d2c00}.teamArt .oneMe small{font-size:1.1em;font-weight:800;color:#0a6fb8}
+.checkTiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.8em;align-self:center}
+.checkTiles span{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.3em;padding:1.1em .8em;border-radius:1em;background:#f3f8fd;border:1px solid #d6e4f2}
+.checkTiles i{font-style:normal;font-size:1.9em}.checkTiles b{font-size:1.1em;color:#16304d}.checkTiles small{color:#5b6d82;font-weight:600}
+@media(max-width:800px){.skillVs,.checkTiles{grid-template-columns:1fr}.stage.tidyTeam .teamArt{flex-direction:column}.teamArt>i{transform:rotate(90deg)}}
+/* /dup */

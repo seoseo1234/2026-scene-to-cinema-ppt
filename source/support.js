@@ -307,7 +307,7 @@ function lessonOne(id){
  if(id===120)skillMean(st)
  if(id===107)st.querySelector('.desc').insertAdjacentHTML('afterend','<div class="ruleChips"><b>이 양식에 적힌 약속</b>'+[['🌐','장면 설명은 영어로'],['💬','대사는 한국어로'],['📖','시작 · 갈등 · 깨달음'],['🧑','인물은 늘 같은 모습']].map(([e,t])=>'<span><i aria-hidden="true">'+e+'</i>'+t+'</span>').join('')+'</div>')
  if(id===16)$('.buttons').innerHTML=button('스킬 만들기','go(107)','gold')
- if(id===120)$('.buttons').innerHTML=button('다음 장','go(16)','gold')
+ if(id===120)$('.buttons').innerHTML=button('다음 장','go(107)','gold')
  if(id===121){const d=st.querySelector('.desc');d.insertAdjacentHTML('beforebegin','<button type="button" class="guideCover" onclick="go(13)" aria-label="표지: AI·에듀테크 공교육 도입 및 활용 가이드라인 학생용. 누르면 PDF 받는 장으로"><img alt="" src="'+screens['guide-cover']+'"></button>')}
  if(id===121)$('.buttons').innerHTML=button('PDF 받으러 가기','go(13)','gold')
  // 055: 원문 대조 순서와 이유를 그림으로 보여 준다.
@@ -562,15 +562,22 @@ function tidy(id){
   const r=st.querySelector('.rows');if(r)r.outerHTML='<div class="reqArt">'+art+'<p class="reqHow">복사해서 도구 빌더에 보내고 <b>1~2분</b> 뒤 미리보기에서 확인해요.</p></div>'
  }
  // 11번 스킬이란?: 같은 구조를 두 번 보여 주지 않는다.
- if(id===120){st.querySelector('.skillMatch')?.remove();st.classList.add('tidyLetter')}
+ if(id===120){st.querySelector('.skillMatch')?.remove();st.classList.add('tidyLetter');st.querySelector('.letterDemo')?.insertAdjacentHTML('afterend','<div class="skillVs"><span><b>스킬이 없으면</b>매번 긴 규칙을 처음부터 다시 적어요.</span><span class="yes"><b>스킬이 있으면</b>자료 한 컷과 한 줄이면 돼요.</span></div>')}
  // 35번 스타일 묘사: 주소 → Gemini → 스타일 글 그림.
  if(id===15){
   st.classList.add('tidyStyle')
   const r=st.querySelector('.rows');if(r)r.outerHTML='<div class="styleFlow"><span>'+ico('YouTube')+'<b>유튜브 주소</b><small>노란 괄호에 붙여 넣기</small></span><i aria-hidden="true">→</i><span>'+ico('Gemini')+'<b>Gemini 새 대화</b><small>프롬프트 복사 → 보내기</small></span><i aria-hidden="true">→</i><span class="out"><b>스타일 글</b><small>Style Name</small><em>Warm School Animation</em><small>Style Description</small><em>soft light, gentle colors…</em></span></div>'
  }
- // 50번 최종 확인: 화면을 크게, 글은 짧게.
+ // 51번 최종 검수: 공유는 다음 장 패들렛에서 하므로 검수만 남긴다.
+ // 6번 AI와 함께: 차시 안내는 11번에 있으므로 역할 그림 하나로.
+ if(id===78){
+  st.classList.add('tidyTeam')
+  const r=st.querySelector('.rows');if(r)r.outerHTML='<div class="teamArt"><div class="roles">'+['작가','감독','배우','장소·장비','편집'].map(t=>'<span>'+t+'</span>').join('')+'</div><i aria-hidden="true">→</i><div class="oneMe"><b>교사 한 명</b><small>+ AI</small></div></div>'
+ }
  if(id===58){
   st.classList.add('tidyShare')
-  const ol=st.querySelector('ol');if(ol)ol.outerHTML=steps(['위쪽 <mark>최종 검수표</mark>로 AI 표시와 오류 확인','오른쪽 위 <mark>공유</mark> → 볼 수 있는 사람 정하기','링크를 열어 다른 사람에게도 보이는지 확인'])
+  const ol=st.querySelector('ol');if(ol)ol.outerHTML=steps(['위쪽 <mark>최종 검수표</mark>를 열어요.','<mark>AI 표시</mark> · <mark>권리</mark> · <mark>내용 오류</mark>를 확인해요.','고칠 곳은 Vids에서 고치고 MP4로 다시 내보내요.'])
+  st.querySelector('figure')?.remove();st.querySelector('.step-hint')?.remove()
+  st.insertAdjacentHTML('beforeend','<div class="checkTiles">'+[['🏷️','AI 표시','배지가 보이나요?'],['©️','권리','음악·사진 출처가 괜찮나요?'],['✅','내용','자료와 맞나요?']].map(([e,t,s])=>'<span><i aria-hidden="true">'+e+'</i><b>'+t+'</b><small>'+s+'</small></span>').join('')+'</div>')
  }
 }
