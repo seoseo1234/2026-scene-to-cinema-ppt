@@ -7,7 +7,7 @@ function saveNotes(){
 save('강사 진행 메모','상상을 장면으로, 장면을 영화로\n\n목차와 같은 번호 순서로 진행하세요.\n'+pageOf(86)+'번에서 본 수업을 마치고 이후 자료는 필요할 때만 사용합니다.\n\n'+S.map((s,i)=>(i===0||S[i-1][1]!==s[1]?'\n'+groups[+s[1]]+'\n\n':'')+(i+1)+'　'+title(s)+'\n'+s[9]).join('\n\n'))
 }
 let custom=false
-const settings=['학교급','대상','활용 장면','주제','실제 사용한 자료 목록','음악 정보']
+const settings=['학교급','대상','활용 장면','주제','음악 정보']
 // 직접 채우는 자리: 프롬프트 첫머리의 괄호를 노랗게 표시하고, 누르면 괄호 전체가 선택되어 붙여 넣기만 하면 된다.
 const blanks={2:['(여기에 내 스크립트를 붙여 넣으세요)','스크립트를'],3:['(여기에 유튜브 주소를 붙여 넣으세요)','유튜브 주소를']}
 let savedScript=''
@@ -31,7 +31,7 @@ src.sync=sync;new ResizeObserver(sync).observe(src);sync()
 // 프롬프트가 없는 장 아래에, 다음에 쓸 것을 어디서 복사하는지 알려 준다.
 function tipPanel(label,text,buttons=''){const p=$('.panel');p.hidden=false;p.className='panel prompt-strip tipPanel';p.innerHTML='<span class="label">'+label+'</span><p>'+text+'</p><div class="buttons">'+buttons+'</div>'}
 function setting(){
-show('내 수업에 맞추기','<p>학교급과 대상, 활용 장면을 적으세요. 학생 이름은 쓰지 마세요.</p><form id="setup">'+settings.map((k,i)=>'<label>'+k+'<input '+(i<3?'required':'')+' placeholder="'+['중학교','2학년','역사 수업 도입','두 사료의 작성 시기 비교','자료명, 기관, 연도, 쪽수','사용한 음악의 제목 또는 제작 방식'][i]+'"></label>').join('')+'<p>적용하면 연습 자료와 이전 개별 수정본을 빼고 프롬프트를 다시 만듭니다. 새로고침하면 초기화됩니다.</p><button class="gold" type="submit">내 수업 적용</button></form>'+button('연습 예시로 돌아가기','applySettings(false)','link'))
+show('내 수업에 맞추기','<p>학교급과 대상, 활용 장면을 적으세요. 학생 이름은 쓰지 마세요.</p><form id="setup">'+settings.map((k,i)=>'<label>'+k+'<input '+(i<3?'required':'')+' placeholder="'+['중학교','2학년','역사 수업 도입','두 사료의 작성 시기 비교','사용한 음악의 제목 또는 제작 방식'][i]+'"></label>').join('')+'<p>적용하면 연습 자료와 이전 개별 수정본을 빼고 프롬프트를 다시 만듭니다. 새로고침하면 초기화됩니다.</p><button class="gold" type="submit">내 수업 적용</button></form>'+button('연습 예시로 돌아가기','applySettings(false)','link'))
 let form=$('#setup')
 settings.forEach((k,i)=>form.elements[i].value=personal[k]||'')
 form.onsubmit=e=>{e.preventDefault();if(settings.slice(0,3).some((k,i)=>!form.elements[i].value.trim())){form.querySelector('p').textContent='학교급, 대상, 활용 장면을 모두 입력하세요.';return}settings.forEach((k,i)=>personal[k]=form.elements[i].value.trim());applySettings(true)}
@@ -68,21 +68,20 @@ const helpSets=[
 [[15],'영상이 분석되지 않아요','직접 본 그림체, 색감, 빛, 분위기를 적어 같은 대화로 보내세요. 그래도 안 되면 ‘예시 스타일’을 복사해 쓰면 됩니다.',88,'다른 예고편 고르기'],
 [[7,16,107,18],'저장한 스킬이 보이지 않아요','스킬을 만든 개인 구글 계정으로 로그인했는지 확인하세요. 만들던 대화를 다시 열어 저장을 마친 뒤 ‘맞춤설정’ → ‘스킬’ 목록을 다시 보세요.',18,'확인하는 위치'],
 [[13,19,21],'영어 스크립트가 한 번에 나오지 않아요','같은 대화에 “모든 장면을 코드 블록 하나에 넣어 다시 써 줘.”라고 보내세요. 이미지가 흐리다고 하면 다시 캡처해 올립니다.',13,'한 컷 다시 캡처'],
-[[55,74],'원문과 다른 장면이 있어요','수정 요청문에 장면 번호와 원문 근거를 넣고 대본을 만든 Gemini 대화에 보내세요. 수정된 전체 대본은 프롬프트3으로 다시 대조하세요.',74,'대본 수정하기'],
+[[55,74],'원문과 다른 장면이 있어요','원문 대조를 한 Gemini 대화에 “불일치하는 부분 수정해줘” 한 문장만 보내세요.',74,'다시 쓰기로'],
 [[90,91],'Storyboard Studio가 안 보여요','프로젝트 안에서 왼쪽 ‘도구’를 누르고 위쪽 ‘템플릿’ 탭인지 확인하세요. 아래로 내리면 ‘프롬프트 입력’ 묶음에 파란 책 아이콘이 있습니다.',91,'도구 찾는 위치'],
 [[115],'차이점을 찾기 어려워요','위쪽 단계 이름부터 하나씩 비교해 보세요. 도구가 열리지 않으면 화면의 그림을 눌러 크게 보면 됩니다.',91,'기존 도구 다시 보기'],
 [[108],'리믹스 스토리보드가 열리지 않아요','Chrome에서 개인 구글 계정으로 로그인했는지 확인하고 ‘리믹스 스토리보드 열기’를 다시 누르세요.',63,'접속 문제 해결'],
 [[92,106],'시작 창이 사라졌어요','화면 오른쪽 위의 Style 메뉴를 확인하거나 Storyboard Studio를 다시 여세요. 시간이 부족하면 기본 스타일로 시작해도 됩니다.',92,'스타일 메뉴 위치'],
 [[93,94,95],'그림이 만들어지지 않아요','‘Generating images’가 보이면 기다리세요. 멈췄다면 Stop을 누르고 Autofill을 다시 누릅니다. 남은 크레딧도 확인하세요.',95,'스토리보드 단계'],
 [[112],'어떤 도구를 열어야 할지 모르겠어요','그림이 마음에 드는 도구를 하나만 골라 보세요. 영어가 어려우면 화면을 마우스 오른쪽 버튼으로 눌러 ‘한국어로 번역’을 고릅니다.',91,'Storyboard Studio 찾기'],
-[[97,100,116,117,118,104],'도구 ‘수정’이나 리믹스가 안 돼요','도구 고치기는 Google AI 유료 요금제 계정에서만 됩니다. 되지 않거나 여러 번 막히면 강사가 나눠 준 리믹스 스토리보드를 그대로 쓰세요.',108,'리믹스 스토리보드 열기'],
+[[97,100,116,117,118,104],'도구 ‘수정’이나 리믹스가 안 돼요','도구 고치기는 Google AI 프로 이상의 유료 요금제 계정에서만 됩니다. 플러스 요금제에서는 되지 않습니다. 되지 않거나 여러 번 막히면 강사가 나눠 준 리믹스 스토리보드를 그대로 쓰세요.',108,'리믹스 스토리보드 열기'],
 [[113],'고를 그림이 없어요','‘3. 스토리보드’에서 그림을 먼저 만들어야 합니다. 장면마다 한 장만 있어도 다음 단계로 갈 수 있어요.',95,'장면 그리기'],
 [[40,114,42],'영상이 만들어지지 않아요','남은 크레딧을 확인하세요. 정책 안내가 나오면 위험한 행동이나 실제 인물 이름을 빼고 다시 보냅니다. 버튼이 움직이지 않으면 링크로 도구를 다시 여세요.',63,'리믹스 스토리보드 쓰기'],
 [[63],'리믹스 스토리보드도 열리지 않아요','Chrome에서 개인 구글 계정으로 로그인했는지 확인하고 링크를 다시 여세요. 그래도 안 되면 강사가 준비한 예비 영상으로 3차시를 시작합니다.',45,'영상 합치기'],
 [[47],'Flow Music이 열리지 않아요','개인 구글 계정으로 로그인했는지 확인하세요. 접속할 수 없다면 Vids의 ‘음악’에서 같은 프롬프트로 만들 수 있습니다.',105,'음악 넣기'],
 [[45,105,50,53,58],'편집하다가 순서가 꼬였어요','Ctrl + Z로 되돌리세요. 원본 영상은 따로 남아 있으니 새 동영상에서 번호 순서대로 다시 넣어도 됩니다.',45,'영상 합치기'],
-[[109],'패들렛에 영상이 올라가지 않아요','파일이 크면 올라가지 않을 수 있어요. Vids 오른쪽 위 ‘공유’에서 링크를 복사해 게시물에 붙여 넣으세요. 다른 사람도 볼 수 있는 링크인지 확인합니다.',58,'공유 링크 만들기'],
-[[50,85],'출처가 틀리거나 읽기 어려워요','수정 전 영상을 열고 텍스트 상자로 직접 입력하세요. 마지막 두 초를 재생하며 배지와 겹치지 않는지 봅니다.',85,'출처 직접 넣기']]
+[[109],'패들렛에 영상이 올라가지 않아요','파일이 크면 올라가지 않을 수 있어요. Vids 오른쪽 위 ‘공유’에서 링크를 복사해 게시물에 붙여 넣으세요. 다른 사람도 볼 수 있는 링크인지 확인합니다.',58,'공유 링크 만들기']]
 function help(){
 let [_,q,a,n,t]=helpSets.find(g=>g[0].includes(+cur[0]))||helpSets[0]
 show('지금 단계에서 막혔나요?','<h3>'+q+'</h3><p>'+a+'</p>'+button(t,'go('+n+')','gold')+'<h3>다시 합류하기</h3><div class="row">'+button('번호로 찾기','search()','link')+button('한 컷 캡처','go(13)','link')+button('예시 지침','rule()','link')+button('4장면 대본','reviewScript()','link')+button('내 수업 설정','setting()','link')+'</div><p>원래 화면으로 돌아가려면 창을 닫으세요. 다른 장으로 이동했다면 브라우저의 뒤로 가기를 누르세요.</p>')
@@ -136,7 +135,7 @@ if([36,39,44,73,80].includes(id)){
 }
 function support(id){
 layout(id)
-if(id>=7&&id<=22||id===120||id===107)lessonOne(id)
+if(id>=7&&id<=22||[120,107,121,55].includes(id))lessonOne(id)
 if([83,84].includes(id)){
  const strip=$('.panel')
  strip.classList.remove('note-strip')
@@ -152,7 +151,7 @@ if(id===1)$('.stage .desc')?.insertAdjacentHTML('afterend','<div class="speaker"
 for(const [n,next,label] of [[75,76,'다음'],[76,77,'다음'],[77,78,'다음'],[78,79,'다음'],[79,80,'예고편 보기']])if(id===n)buttons.innerHTML=button(label,'go('+next+')','gold')
 if(id===80){$('.stage').insertAdjacentHTML('beforeend','<figure class="trailer"><a class="poster" href="'+trailerUrl+'" target="_blank" rel="noopener noreferrer" aria-label="라파엘 메인 예고편 YouTube 새 탭에서 보기" style="background-image:url(https://i.ytimg.com/vi/'+trailer+'/maxresdefault.jpg)"><span>▶</span></a><figcaption><span>출처　Mateo AI Studio 공식 채널</span><a target="_blank" rel="noopener noreferrer" href="'+trailerUrl+'">YouTube 새 탭에서 보기 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.hankookilbo.com/news/article/A2026111016360000753">근거: 한국일보 2026.11.16 ↗</a></figcaption></figure>');buttons.innerHTML=button('연수 시작','go(7)','gold')}
 if(id===69){wifiForm();$('.stage .desc')?.remove()}
-if(id===74)buttons.innerHTML=button('수정 요청문','fixScene()','gold')
+if(id===74){buttons.innerHTML='';fixOne(document.querySelector('.stage'))}
 if(id===15)buttons.insertAdjacentHTML('beforeend',button('예고편 고르기','movieRefs()','link')+button('예시 스타일','styleView()','link'))
 if(id===85)buttons.innerHTML=button('출처 문구 복사','sourceLine()','gold')+button('내보내기로','go(53)','link')
 if(id===59||ids.filter(i=>i!==15&&i!==21).includes(id))$('.actions').insertAdjacentHTML('afterbegin',button('내 수업','setting()','link'))
@@ -169,7 +168,10 @@ if(id===84)$('.stage').classList.add('remixGain')
 if(id===91)$('.buttons').innerHTML=button('도구·템플릿 위치 보기','flowView()','gold')
 if(id===112){toolView();$('.buttons').insertAdjacentHTML('afterbegin',button('도구·템플릿 위치 보기','flowView()','gold'))}
 if(id===115)diffView()
-if(id===104)$('.buttons').innerHTML=button('쉬는 시간 시작','restStart(104)','gold')
+if(id===122)$('.actions').insertAdjacentHTML('afterbegin',link('Flow'))
+if(id===122){$('.buttons').innerHTML='';flowTry($('.stage'))}
+if(id===112)$('.buttons').insertAdjacentHTML('afterbegin',button('쉬는 시간 시작','restStart(112)','gold'))
+if(id===123){$('.buttons').innerHTML='';logoBadge($('.stage'));$('.actions').insertAdjacentHTML('afterbegin',link('Gemini'))}
 if(demo.includes(id))$('header .tag').insertAdjacentHTML('afterend','<span class="lanes"><span><b>강사 시연</b>화면을 봐 주세요</span></span>')
 if(id===109){$('.buttons').innerHTML='';$('.stage .desc').insertAdjacentHTML('afterend','<a target="_blank" rel="noopener noreferrer" class="gold shareWork" href="'+tools['결과물 공유']+'">작품 올리러 가기 ↗</a>')}
 if(id===106)$('.buttons').innerHTML=button('예시 스타일 보기','styleView()','gold')
@@ -205,7 +207,7 @@ function saveScriptFile(){if(savedScript.trim())save('Flow_스크립트',savedSc
 const demo=[97,100,116,117,118]
 // 쉬는 시간 타이머: 1·2차시 마지막 장 위쪽의 작은 버튼. 누르지 않으면 그냥 지나간다.
 // 끝나는 시각을 저장해 두어 장을 옮기거나 새로고침해도 이어진다.
-const BREAK=600,restPages=[104,42]
+const BREAK=600,restPages=[112,42]
 let rest={};try{rest=JSON.parse(sessionStorage.getItem('rest')||'{}')}catch{}
 let chime,restTick
 const restOf=id=>rest[id]??={left:BREAK}
@@ -260,13 +262,17 @@ function lessonOne(id){
  if(id===7){
  st.classList.add('route')
  st.querySelectorAll('.entry').forEach((e,i)=>{
- let b=document.createElement('button');b.innerHTML=e.innerHTML;b.onclick=()=>go([120,14,47][i]);e.replaceWith(b)})
+ let b=document.createElement('button');b.innerHTML=e.innerHTML;b.onclick=()=>go([120,91,47][i]);if(!i)b.className='core';e.replaceWith(b)})
  }
  if(id===16)skillWhy(st)
  if(id===120)skillMean(st)
  if(id===107)st.querySelector('.desc').insertAdjacentHTML('afterend','<div class="ruleChips"><b>이 양식에 적힌 약속</b>'+[['🌐','장면 설명은 영어로'],['💬','대사는 한국어로'],['📖','시작 · 갈등 · 깨달음'],['🧑','인물은 늘 같은 모습']].map(([e,t])=>'<span><i aria-hidden="true">'+e+'</i>'+t+'</span>').join('')+'</div>')
  if(id===16)$('.buttons').innerHTML=button('스킬 만들기','go(107)','gold')
  if(id===120)$('.buttons').innerHTML=button('다음 장','go(16)','gold')
+ if(id===121){const d=st.querySelector('.desc');d.insertAdjacentHTML('beforebegin','<button type="button" class="guideCover" onclick="go(13)" aria-label="표지: AI·에듀테크 공교육 도입 및 활용 가이드라인 학생용. 누르면 PDF 받는 장으로"><img alt="" src="'+screens['guide-cover']+'"></button>')}
+ if(id===121)$('.buttons').innerHTML=button('PDF 받으러 가기','go(13)','gold')
+ // 055: 원문 대조 순서와 이유를 그림으로 보여 준다.
+ if(id===55)checkPics(st)
  if(id===22){
  $('.rows').innerHTML='<label for="scriptText">Gemini가 작성한 대본</label><textarea id="scriptText" placeholder="장면 1부터 마지막 장면까지 붙여 넣으세요."></textarea><div class="row">'+copyBtn('대본 전체 복사','savedScript')+button('파일 저장','saveScriptFile()','link')+link('리믹스 스토리보드')+'</div><small>새로고침하면 사라집니다. 파일로 저장해 두세요.</small>'
  let a=$('#scriptText');a.value=savedScript;a.oninput=()=>{savedScript=a.value;st.querySelectorAll('.row button').forEach(b=>b.disabled=!savedScript.trim())};a.oninput()
@@ -282,12 +288,51 @@ const skillArt={
  short:'<svg viewBox="0 0 90 90" aria-hidden="true"><rect x="10" y="12" width="40" height="34" rx="3" fill="#d8ecfb" stroke="#9cc3e4" stroke-width="2"/><path d="M13 42l11-12 8 7 6-5 10 10" fill="none" stroke="#5aa2d8" stroke-width="2.2" stroke-linejoin="round"/><text x="60" y="36" font-family="sans-serif" font-size="22" font-weight="800" fill="#1583cf">+</text><path d="M14 56h62a6 6 0 0 1 6 6v6a6 6 0 0 1-6 6H40l-8 7v-7H14a6 6 0 0 1-6-6v-6a6 6 0 0 1 6-6z" fill="#ffe479"/><path d="M18 65h50" stroke="#a37a00" stroke-width="2.6" stroke-linecap="round"/></svg>'
 }
 // 120: 스킬을 가정통신문 양식에 빗대어 그림으로 보여 준다.
+// 055 그림: ① 노란 괄호에 붙여 넣기 ② PDF와 함께 보내기 ③ 틀린 장면만 고치기, 아래에 왜 하는지
+const checkArt={
+ paste:'<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="10" y="10" width="44" height="58" rx="4" fill="#fff" stroke="#9cc3e4" stroke-width="2"/><path d="M18 24h28M18 33h28M18 42h20M18 51h26" stroke="#b9cde0" stroke-width="2.4" stroke-linecap="round"/><path d="M58 40h12" stroke="#1583cf" stroke-width="3" stroke-linecap="round"/><path d="M66 34l7 6-7 6" fill="none" stroke="#1583cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="76" y="26" width="38" height="28" rx="5" fill="#ffe479" stroke="#f0b400" stroke-width="2"/><text x="95" y="45" font-family="sans-serif" font-size="15" font-weight="800" fill="#7a5200" text-anchor="middle">( )</text></svg>',
+ send:'<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="12" y="12" width="36" height="48" rx="4" fill="#fff" stroke="#e06c5c" stroke-width="2"/><rect x="12" y="44" width="36" height="16" rx="0" fill="#e06c5c"/><text x="30" y="56" font-family="sans-serif" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">PDF</text><text x="58" y="44" font-family="sans-serif" font-size="18" font-weight="800" fill="#1583cf" text-anchor="middle">+</text><rect x="68" y="18" width="40" height="34" rx="4" fill="#fff" stroke="#9cc3e4" stroke-width="2"/><path d="M75 28h26M75 36h26M75 44h18" stroke="#b9cde0" stroke-width="2.2" stroke-linecap="round"/><path d="M60 70c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z" fill="#4c8df6"/></svg>',
+ fix:'<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="16" y="8" width="88" height="22" rx="5" fill="#e6f5ea" stroke="#5bb27a" stroke-width="1.6"/><path d="M24 19l5 5 9-10" fill="none" stroke="#2f9a57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 19h48" stroke="#9fd2b0" stroke-width="2.4" stroke-linecap="round"/><rect x="16" y="34" width="88" height="22" rx="5" fill="#e6f5ea" stroke="#5bb27a" stroke-width="1.6"/><path d="M24 45l5 5 9-10" fill="none" stroke="#2f9a57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 45h48" stroke="#9fd2b0" stroke-width="2.4" stroke-linecap="round"/><rect x="16" y="60" width="88" height="22" rx="5" fill="#fde8e5" stroke="#e06c5c" stroke-width="1.6"/><path d="M25 66l10 10M35 66l-10 10" stroke="#d2483a" stroke-width="3" stroke-linecap="round"/><path d="M46 71h30" stroke="#f0b0a8" stroke-width="2.4" stroke-linecap="round"/><path d="M84 76l14-14 4 4-14 14-6 2z" fill="#1583cf"/></svg>',
+ doc:'<svg viewBox="0 0 70 60" aria-hidden="true"><rect x="12" y="4" width="40" height="52" rx="3" fill="#fff" stroke="#9cc3e4" stroke-width="2"/><path d="M18 14h28M18 22h28M18 46h20" stroke="#b9cde0" stroke-width="2.2" stroke-linecap="round"/><rect x="16" y="28" width="32" height="12" rx="2" fill="#d8ecfb"/><text x="32" y="38" font-family="sans-serif" font-size="10" font-weight="800" fill="#0066ad" text-anchor="middle">5일</text></svg>',
+ ai:'<svg viewBox="0 0 70 60" aria-hidden="true"><path d="M10 10h46a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H30l-10 9v-9H10a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6z" fill="#fff" stroke="#e06c5c" stroke-width="2"/><text x="33" y="32" font-family="sans-serif" font-size="12" font-weight="800" fill="#d2483a" text-anchor="middle">3일</text><circle cx="58" cy="48" r="9" fill="#d2483a"/><path d="M54 44l8 8M62 44l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>'
+}
+function checkPics(st){
+ st.classList.add('checkStage')
+ const card=(art,n,t)=>'<div class="skillCard"><div class="pic">'+checkArt[art]+'</div><b><span>'+n+'</span>'+t+'</b></div>'
+ st.innerHTML='<div class="skillHead"><h1>스크립트가 <em>자료와 맞는지</em> 확인해요</h1></div>'
+  +'<div class="skillPics checkPics">'+card('paste','①','노란 괄호에 붙여 넣기')+'<i aria-hidden="true">→</i>'+card('send','②','PDF와 함께 보내기')+'<i aria-hidden="true">→</i>'+card('fix','③','불일치 장면만 고치기')+'</div>'
+  +'<div class="whyPic"><b>왜?</b><span class="pair">'+checkArt.doc+'<small>자료</small></span><span class="vs">≠</span><span class="pair">'+checkArt.ai+'<small>AI</small></span><p>AI도 틀려요.<br>틀린 영상은 학생이 그대로 믿어요.</p></div>'
+}
+// 074: 불일치가 있으면 한 문장만 보낸다. 글은 최소로, 보낼 문장을 크게.
+function fixOne(st){
+ st.classList.add('checkStage','fixStage')
+ st.innerHTML='<div class="skillHead"><h1><em>불일치</em>가 있으면 한 문장만 보내요</h1></div><div class="fixSay"><span class="bubble">불일치하는 부분 수정해줘</span>'+copyBtn('문장 복사',"'불일치하는 부분 수정해줘'")+'</div><p class="fixNext"><span>모두 일치</span>→ 다음 장으로</p>'
+}
+// 123: Gemini에 배지와 학교 로고를 함께 올려 한 장으로 합친다.
+const logoAsk='첫 번째 그림의 서울특별시교육청 로고 아래에, 두 번째 그림의 학교 로고와 학교 이름을 넣어줘. 나머지 글자와 모양은 그대로 둬.'
+function logoBadge(st){
+ st.classList.add('checkStage','logoStage')
+ st.innerHTML='<div class="skillHead"><h1>배지에 <em>우리 학교 로고</em>를 합쳐요</h1></div><div class="logoRow"><img src="'+screens['badge-school']+'" alt="학교 로고를 합친 배지 예시"><ol class="logoSteps"><li><b>①</b>'+button('배지 내려받기','downloadBadge()','gold')+'</li><li><b>②</b>Gemini에 배지 + 학교 로고 올리기</li><li><b>③</b>'+copyBtn('문장 복사','logoAsk')+'</li></ol></div>'
+}
+// 120: 스킬 예시 — 가정통신문 쓰기 스킬. 스킬 → 한 줄 → 완성 가정통신문
+// 122: 이미지 프롬프트와 영상 프롬프트를 카드로 보여 주고 따로 복사한다.
+const tryAsks=['눈 내리는 운동장에서 눈사람을 만드는 아이들','아이들이 웃으며 눈사람에 모자를 씌우는 5초 길이의 360P 동영상 하나를 만들어줘']
+function flowTry(st){
+ st.classList.add('checkStage','tryStage')
+ const card=(n,t,pre,i)=>'<div class="tryCard"><p class="cap">'+n+' '+t+'</p>'+(pre?'<small>'+pre+'</small>':'')+'<q>'+tryAsks[i]+'</q>'+copyBtn('복사','tryAsks['+i+']')+'</div>'
+ st.innerHTML='<div class="skillHead"><h1>이미지를 먼저 만들고 <em>영상으로 움직여요</em></h1></div><div class="tryRow">'+card('①','이미지 프롬프트','',0)+'<i aria-hidden="true">→</i>'+card('②','영상 프롬프트','',1)+'</div><p class="fixNext"><span>③</span>1~2분 기다려 재생해 봐요</p>'
+}
 function skillMean(st){
- const blank='<svg viewBox="0 0 120 100" aria-hidden="true"><rect x="26" y="6" width="64" height="88" rx="4" fill="#fff" stroke="#c3ccd8" stroke-width="2"/><path d="M36 22h30M36 32h44M36 42h38M36 52h44M36 62h26" stroke="#c3ccd8" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 5"/><path d="M84 78l20-30 6 4-20 30-8 3z" fill="#7a8597"/><path d="M14 16a9 9 0 1 1 3 9" fill="none" stroke="#e06c5c" stroke-width="2.6" stroke-linecap="round"/><path d="M12 22l5 3 2-6" fill="none" stroke="#e06c5c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
- const form='<svg viewBox="0 0 120 100" aria-hidden="true"><rect x="26" y="6" width="68" height="88" rx="4" fill="#fff" stroke="#9cc3e4" stroke-width="2"/><rect x="26" y="6" width="68" height="18" rx="4" fill="#1583cf"/><text x="60" y="19" font-family="sans-serif" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">가정통신문</text><circle cx="38" cy="34" r="5" fill="#d8ecfb" stroke="#5aa2d8" stroke-width="1.6"/><path d="M48 34h36M36 46h50" stroke="#9cc3e4" stroke-width="2.4" stroke-linecap="round"/><rect x="34" y="53" width="52" height="20" rx="3" fill="#ffe479" stroke="#f0b400" stroke-width="1.6"/><path d="M40 60h32M40 66h22" stroke="#a37a00" stroke-width="2" stroke-linecap="round"/><path d="M36 82h24M70 82h16" stroke="#9cc3e4" stroke-width="2.4" stroke-linecap="round"/></svg>'
- st.innerHTML='<div class="skillHead"><h1>스킬이란? <span>가정통신문 양식과 같아요</span></h1><p class="desc">자주 하는 일을 한 번 적어 두고, <mark>필요할 때마다 꺼내 쓰는 것</mark>이 스킬이에요.</p></div>'
-  +'<div class="skillCompare letters"><div class="without">'+blank+'<p><b>양식이 없으면</b>쓸 때마다 학교 이름, 인사말, 날짜, <br>담임 이름을 <u>처음부터</u> 다시 적어요.</p></div><div class="with">'+form+'<p><b>양식이 있으면</b>저장해 둔 양식을 열고 <br><u>노란 칸의 내용만</u> 바꾸면 끝!</p></div></div>'
-  +'<div class="skillMatch"><b>Gemini도 똑같아요</b><span><em>가정통신문 양식</em>= 스킬</span><i aria-hidden="true">+</i><span><em>이번에 바꿀 내용</em>= 수업 자료 한 컷</span><i aria-hidden="true">→</i><span><em>완성된 가정통신문</em>= 영상 스크립트</span></div>'
+ st.classList.add('letterStage')
+ st.innerHTML='<div class="skillHead"><h1>스킬이란? <span>예: 가정통신문 쓰기 스킬</span></h1><p class="desc">쓰는 방법을 Gemini에게 <mark>한 번 적어 두는 것</mark>이에요.</p></div>'
+  +'<div class="letterDemo">'
+  +'<div class="skillDoc"><p class="cap">① 저장해 둔 스킬</p><ul><li><b>말투</b>학부모님께 공손하게</li><li><b>순서</b>인사 → 안내 → 준비물 → 문의</li><li><b>꼭 넣기</b>날짜, 학교 이름, 담임 이름</li><li><b>길이</b>A4 반 장</li></ul></div>'
+  +'<i aria-hidden="true">+</i>'
+  +'<div class="oneLine"><p class="cap">② 내가 보내는 한 줄</p><span class="bubble"><b class="skillCall">@가정통신문-양식</b>현장체험학습, 5월 10일, 도시락</span></div>'
+  +'<i aria-hidden="true">→</i>'
+  +'<div class="letterOut"><p class="cap">③ 완성된 가정통신문</p><div class="paper"><b>현장체험학습 안내</b><p>학부모님, 안녕하십니까?<br>5월 10일(금) 현장체험학습을 갑니다.</p><p>준비물: <mark>도시락</mark>, 물</p><small>서울○○초등학교 6학년 담임</small></div></div>'
+  +'</div>'
+  +'<div class="skillMatch"><b>오늘 만들 스킬</b><span><em>영상 스크립트 쓰기</em>스킬</span><i aria-hidden="true">+</i><span><em>자료 한 컷</em>내가 보내는 것</span><i aria-hidden="true">→</i><span><em>영상 스크립트</em>완성</span></div>'
 }
 function skillWhy(st){
  const card=(art,n,t,d)=>'<div class="skillCard"><div class="pic">'+skillArt[art]+'</div><b><span>'+n+'</span>'+t+'</b><small>'+d+'</small></div>'

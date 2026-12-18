@@ -405,4 +405,52 @@ dialog .movieTop p{margin:0}
 .ruleChips b{grid-column:1/-1;color:#0066ad;font-size:.95em}
 .ruleChips span{display:flex;align-items:center;gap:.4em;padding:.35em .5em;border-radius:.6em;background:#fff;font-weight:700;font-size:.95em}
 .ruleChips i{font-style:normal}
+.guideCover{float:left;margin:.6em 1.4em .4em .3em;padding:0;border:0;background:none;cursor:pointer}.guideCover img{display:block;width:8.5em;border-radius:.4em;box-shadow:0 .4em 1.2em rgba(20,60,110,.25);rotate:-3deg}
+@media(max-width:800px){.guideCover img{width:6.5em}}
+#app .stage.checkStage{display:flex!important;flex-direction:column;justify-content:center;gap:1em!important}
+.checkStage h1 em{font-style:normal;color:#1583cf}
+.checkPics .skillCard{padding:.6em .6em .7em}.checkPics .skillCard b{font-size:1.2em}
+.whyPic{display:flex;align-items:center;gap:.8em;padding:.5em 1em;border-radius:1em;background:#fff6cc;border:1px solid #f2c938}
+.whyPic>b{font-size:1.4em;color:#7a5200}.whyPic .pair{display:grid;justify-items:center;font-weight:700;color:#5b6678}.whyPic svg{width:4.2em;height:3.6em}
+.whyPic .vs{font-size:1.8em;font-weight:800;color:#d2483a}.whyPic p{margin:0 0 0 .6em;font-size:1.15em;font-weight:700;line-height:1.45}
+@media(max-width:800px){.whyPic{flex-wrap:wrap;justify-content:center}.whyPic p{margin:0;text-align:center;flex-basis:100%}}
+.fixStage{align-items:center;text-align:center}#app .fixStage .skillHead{display:block!important;text-align:center}#app .fixStage .skillHead h1{text-align:center}
+.fixSay{display:flex;flex-direction:column;align-items:center;gap:1em;margin:.6em auto 0}
+.fixSay .bubble{position:relative;padding:.7em 1.4em;border-radius:1.2em;background:#ffe479;border:2px solid #f0b400;font-size:2em;font-weight:800;color:#3d2c00}
+.fixSay .bubble::after{content:'';position:absolute;left:2em;bottom:-.55em;border:.55em solid transparent;border-top-color:#f0b400;border-bottom:0}
+.fixSay button{font-size:1.2em;padding:.6em 2em}
+.fixNext{margin:.4em 0 0;font-size:1.2em;font-weight:700;color:#5b6678}.fixNext span{color:#2f9a57;margin-right:.4em}
+@media(max-width:800px){.fixSay .bubble{font-size:1.4em}}
+.logoStage{align-items:center;text-align:center}#app .logoStage .skillHead{display:block!important;text-align:center}
+.logoRow{display:flex;flex-direction:column;align-items:center;gap:1.1em;margin-top:.4em}
+.logoRow img{width:min(30em,100%);border-radius:1em;box-shadow:0 .6em 1.4em rgba(20,40,80,.15)}
+.logoSteps{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6em 1.6em;list-style:none;margin:0;padding:0;font-weight:800;font-size:1.1em}
+.logoSteps li{display:flex;align-items:center;gap:.4em}.logoSteps b{color:#1583cf}
+.letterDemo{display:flex;align-items:stretch;justify-content:center;gap:.8em;margin:.2em 0}
+.letterDemo>i{align-self:center;font-style:normal;font-size:1.8em;font-weight:800;color:#1583cf}
+.letterDemo>div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:.4em}
+.letterDemo .cap{margin:0;font-weight:800;color:#1583cf;font-size:.95em}
+.skillDoc{background:#f3f8fd;border:2px solid #9cc3e4;border-radius:1em;padding:.8em 1em}
+.skillDoc h3{margin:0 0 .4em;font-size:1.1em}
+.skillDoc ul{list-style:none;margin:0;padding:0;display:grid;gap:.35em;font-size:.92em}
+.skillDoc li b{display:inline-block;min-width:3.6em;color:#5b6678}
+.oneLine{justify-content:center}
+.oneLine .bubble{position:relative;display:block;padding:.8em 1em;border-radius:1.1em;background:#ffe479;border:2px solid #f0b400;font-weight:800;font-size:1.1em;color:#3d2c00;text-align:center}
+.letterOut .paper{flex:1;background:#fff;border:2px solid #c3ccd8;border-radius:.6em;padding:.8em 1em;box-shadow:0 .5em 1.2em rgba(20,40,80,.12);font-size:.88em;line-height:1.5}
+.letterOut .paper b{display:block;text-align:center;margin-bottom:.3em;font-size:1.1em}
+.letterOut .paper p{margin:.2em 0}.letterOut .paper small{display:block;text-align:right;color:#5b6678;margin-top:.3em}
+@media(max-width:800px){.letterDemo{flex-direction:column}.letterDemo>i{transform:rotate(90deg)}}
+#app .letterStage .skillHead h1 span{display:inline;margin-left:.3em}#app .letterStage{gap:.8em!important}
+.letterDemo{font-size:.95em}.letterStage .skillMatch{padding:.4em .8em;font-size:.92em}.letterStage .skillMatch span{padding:.35em .6em}
+.oneLine .bubble{font-size:1em;line-height:1.5}.oneLine .skillCall{display:block;width:max-content;margin:0 auto .35em;padding:.1em .6em;border-radius:.5em;background:#1583cf;color:#fff;font-size:.9em}
+.fixStage h1 em{font-style:normal;color:#d2483a}
+@media(max-width:800px){#app .letterStage .skillHead h1 span{display:block;margin:0}.letterStage .skillMatch{display:none}.letterDemo{gap:.4em}}
+.tryStage{align-items:center;text-align:center}#app .tryStage .skillHead{display:block!important;text-align:center}
+.tryRow{display:flex;align-items:stretch;justify-content:center;gap:1em;width:100%;margin-top:.6em}
+.tryRow>i{align-self:center;font-style:normal;font-size:2em;font-weight:800;color:#1583cf}
+.tryCard{flex:1 1 0;max-width:22em;display:flex;flex-direction:column;align-items:center;gap:.5em;padding:1em 1.2em;border-radius:1.2em;background:#fff8d6;border:2px solid #f0c400}
+.tryCard .cap{margin:0;font-weight:800;color:#1583cf}.tryCard small{color:#5b6678;font-weight:700}
+.tryCard q{display:block;margin:auto 0;font-size:1.35em;font-weight:800;color:#3d2c00;quotes:'“' '”'}
+@media(max-width:800px){.tryRow{flex-direction:column;align-items:center}.tryRow>i{transform:rotate(90deg)}.tryCard{max-width:none;width:100%}}
+.stage.route button.core{position:relative;outline:3px solid #f0b400;outline-offset:6px;border-radius:1em}.stage.route button.core::before{content:"1차시 핵심 · 스킬";position:absolute;z-index:2;top:.6em;left:.6em;padding:.25em .8em;border-radius:99em;background:#ffe479;color:#3d2c00;font-weight:800;font-size:.95em;box-shadow:0 .2em .6em rgba(0,0,0,.2)}
 /* /skillPics */

@@ -2,7 +2,7 @@
 const compositions={
   skillIntro:[16,120],routeArt:[7],chapter:[14],sequence:[],glossary:[],editor:[22],
   reverse:[13,45,51,90,92,93,94,100,106],panorama:[19,40,53,91,95,113,114],
-  spotlight:[58,63],journal:[105],illustrated:[42,55],
+  spotlight:[58,63],journal:[105],illustrated:[42],
   credits:[50],ledger:[74],directory:[59,60]
 }
 function composeSlide(id){
