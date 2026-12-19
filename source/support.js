@@ -111,8 +111,8 @@ function buildPanel(k){tipPanel(toolAsks[k].title,'',copyBtn('요청 '+'①②�
 function askView(k=0){const a=toolAsks[k];show(a.title,'<div class="askPair"><section><b>한국어 뜻</b><p></p></section><section lang="en"><b lang="ko">도구 빌더에 보낼 영어</b><p></p>'+copyBtn('영어 복사','toolAsks['+k+'].en')+'</section></div>');const [ko,en]=box.querySelectorAll('.askPair p');for(const [p,t] of [[ko,a.ko],[en,a.en]]){p.style.whiteSpace='pre-line';p.textContent=t}}
 function promptPanel(id){let q=promptOf(id),p=$('.panel p');if(!q||!p)return
 const n=ids.indexOf(id),blank=blanks[n];let use=p.textContent;p.className='preview';p.removeAttribute('title');p.innerHTML='<span class="use"><b>붙여 넣을 곳</b>　'+q.where+(use.trim()?'　·　'+use:'')+'　'+(blank?'<span class="blankHint" role="status"></span>':'<span class="editHint">✎ 바로 수정 가능</span>')+'<button type="button" class="undoEdit" onclick="undoEdit()" hidden>↺ 처음 내용으로</button></span>'+(blank?'<span class="srcWrap"><span class="srcBack" aria-hidden="true"></span>':'')+'<textarea class="src" spellcheck="false" aria-label="프롬프트 내용. 직접 고친 뒤 복사할 수 있습니다"></textarea>'+(blank?'</span>':'');const src=p.querySelector('.src');src.value=q.text();src.oninput=()=>{q.set(src.value);src.sync?.()};src.onblur=()=>{if(!src.value.trim()){src.value=q.text();src.sync?.()}};showEdited(q.edited());if(blank)markBlank(src,n)}
-// 연수 장소 와이파이 기본값. 장소마다 달라 비워 둔다. 칸에서 고친 값은 이 브라우저에만 저장된다.
-const wifiDefault={ssid:'',pass:''}
+// 연수 장소 와이파이 기본값. 칸에서 고친 값은 이 브라우저에만 저장된다.
+const wifiDefault={ssid:'Metakium_05_5G',pass:'12345678'}
 function wifiForm(){let e=$('.stage .entry');if(!e)return;let w=JSON.parse(localStorage.getItem('wifi')||'{}')
 e.innerHTML='<b>1. 와이파이 연결하기</b><div class="wifi"><label>네트워크 이름<input name="ssid" placeholder="앞의 화면에서 표시" autocomplete="off"></label><label>비밀번호<input name="pass" placeholder="앞의 화면에서 표시" autocomplete="off"></label></div>'
 e.querySelectorAll('input').forEach(i=>{i.value=w[i.name]||wifiDefault[i.name];i.oninput=()=>{w[i.name]=i.value;localStorage.setItem('wifi',JSON.stringify(w))}})}
